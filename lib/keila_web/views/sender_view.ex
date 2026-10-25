@@ -24,6 +24,7 @@ defmodule KeilaWeb.SenderView do
 
   def sender_adapter_name("smtp"), do: "SMTP"
   def sender_adapter_name("ahasend"), do: "AhaSend"
+  def sender_adapter_name("cloudflare"), do: "Cloudflare"
   def sender_adapter_name("mailgun"), do: "Mailgun"
   def sender_adapter_name("postmark"), do: "Postmark"
   def sender_adapter_name("sendgrid"), do: "Sendgrid"
@@ -49,6 +50,10 @@ defmodule KeilaWeb.SenderView do
 
   def render_sender_adapter_form(form, "ahasend") do
     render("_ahasend_config.html", form: form)
+  end
+
+  def render_sender_adapter_form(form, "cloudflare") do
+    render("_cloudflare_config.html", form: form)
   end
 
   def render_sender_adapter_form(form, "mailgun") do

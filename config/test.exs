@@ -45,6 +45,7 @@ config :keila, Keila.Mailings.SenderAdapters,
     Keila.Mailings.SenderAdapters.SMTP,
     Keila.Mailings.SenderAdapters.AhaSend,
     Keila.Mailings.SenderAdapters.SES,
+    Keila.Mailings.SenderAdapters.Cloudflare,
     Keila.TestSenderAdapter
   ]
 
