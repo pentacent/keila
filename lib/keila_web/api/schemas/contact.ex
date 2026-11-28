@@ -34,6 +34,12 @@ defmodule KeilaWeb.Api.Schemas.Contact do
       description: "Custom data fields",
       example: %{"interests" => ["chess", "books"], "city" => "Munich"}
     },
+    double_opt_in_at: %{
+      type: :utc_datetime,
+      nullable: true,
+      description: "Time the Contact confirmed the double opt-in. Read-only.",
+      example: DateTime.utc_now() |> DateTime.to_iso8601()
+    },
     inserted_at: %{
       type: :string,
       format: :utc_datetime,

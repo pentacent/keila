@@ -27,6 +27,7 @@ defmodule KeilaWeb.ApiContactView do
     :external_id,
     :data,
     :status,
+    :double_opt_in_at,
     :updated_at,
     :inserted_at
   ]

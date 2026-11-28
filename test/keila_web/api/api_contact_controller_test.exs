@@ -21,7 +21,8 @@ defmodule KeilaWeb.ApiContactControllerTest do
   describe "GET /api/v1/contacts" do
     @tag :api_contact_controller
     test "list contacts", %{authorized_conn: conn, project: project} do
-      contact = insert!(:contact, project_id: project.id)
+      contact =
+        insert!(:contact, project_id: project.id, double_opt_in_at: DateTime.utc_now(:second))
 
       conn = get(conn, Routes.api_contact_path(conn, :index))
       assert %{"data" => [contact_json]} = json_response(conn, 200)
@@ -31,6 +32,7 @@ defmodule KeilaWeb.ApiContactControllerTest do
       assert contact_json["last_name"] == contact.last_name
       assert contact_json["status"] |> String.to_atom() == contact.status
       assert contact_json["data"] == contact.data
+      assert contact_json["double_opt_in_at"] |> from_iso8601!() == contact.double_opt_in_at
       assert contact_json["inserted_at"] |> from_iso8601!() == contact.inserted_at
       assert contact_json["updated_at"] |> from_iso8601!() == contact.updated_at
     end
