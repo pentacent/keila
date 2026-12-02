@@ -265,6 +265,22 @@ defmodule KeilaWeb.PublicFormControllerDoubleOptInTest do
 
       assert html_response(conn, 200) =~ "submit the form again"
     end
+
+    test "shows failure message when the HMAC is invalid", %{conn: conn} do
+      {conn, project} = with_login_and_project(conn)
+      form = insert_doi_form(project.id)
+
+      {:ok, form_params} = Contacts.create_form_params(form.id, %{email: "test@example.com"})
+
+      conn =
+        post(
+          conn,
+          Routes.public_form_path(conn, :double_opt_in, form.id, form_params.id, "invalid")
+        )
+
+      assert html_response(conn, 200) =~
+               "This confirmation link has expired or has already been used"
+    end
   end
 
   describe "GET /double-opt-in/cancel" do
@@ -309,6 +325,30 @@ defmodule KeilaWeb.PublicFormControllerDoubleOptInTest do
 
       assert [] = Contacts.get_project_contacts(project.id)
       assert nil == Repo.reload(form_params)
+    end
+
+    test "shows failure message when the HMAC is invalid", %{conn: conn} do
+      {conn, project} = with_login_and_project(conn)
+      form = insert_doi_form(project.id)
+
+      {:ok, form_params} = Contacts.create_form_params(form.id, %{email: "test@example.com"})
+
+      conn =
+        post(
+          conn,
+          Routes.public_form_path(
+            conn,
+            :cancel_double_opt_in,
+            form.id,
+            form_params.id,
+            "invalid"
+          )
+        )
+
+      assert html_response(conn, 200) =~
+               "This confirmation link has expired or has already been used"
+
+      assert Repo.reload(form_params)
     end
   end
 

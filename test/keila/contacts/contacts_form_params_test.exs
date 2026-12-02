@@ -75,4 +75,20 @@ defmodule Keila.Contacts.ContactsFormParamsTest do
       refute Contacts.valid_double_opt_in_hmac?(hmac2, form.id, form_params1.id)
     end
   end
+
+  describe "perform_double_opt_in/3" do
+    @describetag :double_opt_in
+    test "returns error when the HMAC is invalid", %{form: form} do
+      form =
+        insert!(:contacts_form,
+          project_id: form.project_id,
+          settings: %{double_opt_in_required: true}
+        )
+
+      {:ok, form_params} = Contacts.create_form_params(form.id, @params)
+
+      assert {:error, changeset} = Contacts.perform_double_opt_in(form, form_params, "invalid")
+      assert %{double_opt_in: ["Invalid HMAC"]} = errors_on(changeset)
+    end
+  end
 end

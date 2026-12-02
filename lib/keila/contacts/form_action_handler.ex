@@ -46,6 +46,29 @@ defmodule Keila.Contacts.FormActionHandler do
     end
   end
 
+  @doc """
+  If the provided `hmac` is correct, creates or updates the Contact from the
+  given `FormParams` and sets its double opt-in date.
+  """
+  @spec perform_double_opt_in(Contacts.Form.t(), FormParams.t(), String.t()) ::
+          {:ok, Contact.t()} | {:error, Changeset.t(Contact.t())}
+  def perform_double_opt_in(form, form_params, hmac) do
+    opts = [form_params_id: form_params.id, double_opt_in_hmac: hmac]
+
+    maybe_get_existing_contact(form, form_params.params)
+    |> Contact.changeset_from_form(form_params.params, form, opts)
+    |> EctoStringMap.finalize_string_map(:data)
+    |> Repo.insert_or_update()
+    |> case do
+      {:ok, contact} ->
+        maybe_send_welcome_email(contact, form)
+        {:ok, contact}
+
+      {:error, changeset} ->
+        {:error, postprocess_error_changeset(changeset, form)}
+    end
+  end
+
   defp maybe_get_existing_contact(form, params) do
     email = params["email"] || params[:email]
 

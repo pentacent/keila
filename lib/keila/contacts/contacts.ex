@@ -61,6 +61,7 @@ defmodule Keila.Contacts do
 
   defdelegate perform_form_action(form, params, opts), to: __MODULE__.FormActionHandler
   defdelegate perform_form_action(form, params), to: __MODULE__.FormActionHandler
+  defdelegate perform_double_opt_in(form, form_params, hmac), to: __MODULE__.FormActionHandler
 
   @doc """
   Updates the specified Contact.
