@@ -33,6 +33,14 @@ defmodule Keila.Contacts.FormParams do
     |> maybe_put_expires_at()
   end
 
+  @doc """
+  Returns a changeset that sets `cancelled_at` to the current time.
+  """
+  @spec cancel_changeset(t()) :: Ecto.Changeset.t(t())
+  def cancel_changeset(struct) do
+    change(struct, cancelled_at: DateTime.utc_now(:second))
+  end
+
   defp maybe_put_expires_at(changeset) do
     case get_field(changeset, :expires_at) do
       nil -> put_change(changeset, :expires_at, expires_at())

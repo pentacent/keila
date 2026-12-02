@@ -6,6 +6,7 @@ defmodule Keila.Contacts.FormActionHandler do
   use Keila.Repo
   alias Keila.Contacts
   alias Keila.Contacts.Contact
+  alias Keila.Contacts.DoubleOptInLimiter
   alias Keila.Contacts.EctoStringMap
   alias Keila.Contacts.Form
   alias Keila.Contacts.FormParams
@@ -17,7 +18,9 @@ defmodule Keila.Contacts.FormActionHandler do
   validations based on the given form.
 
   If the Form settings specify that Double Opt-in is required for form contacts,
-  creates a `FormParams` entity instead and sends the opt-in email.
+  creates a `FormParams` entity instead and sends the opt-in email. The email
+  is only sent if `Keila.Contacts.DoubleOptInLimiter.sending_message_allowed?/2`
+  returns `true`.
 
   ## Options:
   - `:changeset_transform` - function to transform the changeset before
@@ -87,7 +90,9 @@ defmodule Keila.Contacts.FormActionHandler do
     attrs = changeset.changes |> Map.put(:email, get_field(changeset, :email))
     {:ok, form_params} = Contacts.create_form_params(form.id, attrs, ip: ip)
 
-    DoubleOptInMessage.deliver(form_params.id)
+    if DoubleOptInLimiter.sending_message_allowed?(form_params.form_id, form_params.email) do
+      DoubleOptInMessage.deliver(form_params.id)
+    end
 
     {:ok, form_params}
   end

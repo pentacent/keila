@@ -59,6 +59,21 @@ defmodule KeilaWeb.PublicFormControllerDoubleOptInTest do
       conn = post(conn, Routes.public_form_path(conn, :show, form.id), contact: params)
       assert redirected_to(conn, 302) == form.settings.double_opt_in_url
     end
+
+    test "stores the request without sending the opt-in email if sending is not allowed",
+         %{conn: conn} do
+      {conn, project} = with_login_and_project(conn, cloud_activate: true)
+      form = insert_doi_form(project.id)
+
+      email = "stewie@example.com"
+      insert_n!(:contacts_form_params, 2, fn _n -> %{form_id: form.id, email: email} end)
+
+      conn = post(conn, Routes.public_form_path(conn, :show, form.id), contact: %{email: email})
+
+      assert html_response(conn, 200) =~ ~r{Please confirm your email}
+      assert 3 == Repo.aggregate(Contacts.FormParams, :count)
+      refute Repo.exists?(from m in Message, where: m.form_id == ^form.id)
+    end
   end
 
   describe "GET /double-opt-in" do
@@ -126,6 +141,45 @@ defmodule KeilaWeb.PublicFormControllerDoubleOptInTest do
       assert html_response(conn, 200)
       assert [contact = %Contact{email: ^email}] = Contacts.get_project_contacts(project.id)
       assert contact.double_opt_in_at
+    end
+
+    test "deletes all FormParams with an email address for a form", %{conn: conn} do
+      {conn, project} = with_login_and_project(conn)
+      form = insert_doi_form(project.id)
+
+      {:ok, form_params1} = Contacts.create_form_params(form.id, %{email: "stewie@example.com"})
+      {:ok, form_params2} = Contacts.create_form_params(form.id, %{email: "stewie@example.com"})
+      {:ok, form_params3} = Contacts.create_form_params(form.id, %{email: "brian@example.com"})
+      hmac = Contacts.double_opt_in_hmac(form.id, form_params2.id)
+
+      conn =
+        post(conn, Routes.public_form_path(conn, :double_opt_in, form.id, form_params2.id, hmac),
+          hmac: hmac
+        )
+
+      assert html_response(conn, 200)
+      assert nil == Repo.reload(form_params1)
+      assert nil == Repo.reload(form_params2)
+      assert Repo.reload(form_params3)
+    end
+
+    test "shows failure page when FormParams were cancelled", %{conn: conn} do
+      {conn, project} = with_login_and_project(conn)
+      form = insert_doi_form(project.id)
+
+      {:ok, form_params} = Contacts.create_form_params(form.id, %{email: "stewie@example.com"})
+      :ok = Contacts.cancel_form_params(form_params.id)
+      hmac = Contacts.double_opt_in_hmac(form.id, form_params.id)
+
+      conn =
+        post(conn, Routes.public_form_path(conn, :double_opt_in, form.id, form_params.id, hmac),
+          hmac: hmac
+        )
+
+      assert html_response(conn, 200) =~
+               "This confirmation link has expired or has already been used"
+
+      assert [] = Contacts.get_project_contacts(project.id)
     end
 
     test "also works with custom data fields", %{conn: conn} do
@@ -307,7 +361,7 @@ defmodule KeilaWeb.PublicFormControllerDoubleOptInTest do
 
   describe "POST /double-opt-in/cancel" do
     @describetag :double_opt_in
-    test "deletes FormParams", %{conn: conn} do
+    test "marks FormParams as cancelled", %{conn: conn} do
       {conn, project} = with_login_and_project(conn)
       form = insert_doi_form(project.id)
 
@@ -325,7 +379,7 @@ defmodule KeilaWeb.PublicFormControllerDoubleOptInTest do
       assert html_response(conn, 200) =~ "You will not be subscribed to this list."
 
       assert [] = Contacts.get_project_contacts(project.id)
-      assert nil == Repo.reload(form_params)
+      assert Repo.reload(form_params).cancelled_at
     end
 
     test "shows failure message when the HMAC is invalid", %{conn: conn} do

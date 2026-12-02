@@ -3,6 +3,7 @@ defmodule KeilaWeb.PublicFormController do
   require Logger
   alias Keila.{Contacts, Mailings, Tracking}
   alias Keila.Contacts.Contact
+  alias Keila.Contacts.Form
   alias Keila.Contacts.FormParams
   import Ecto.Changeset
   import Keila.Mailings.Renderer.LiquidRenderer, only: [render_liquid: 2, process_assigns: 1]
@@ -99,7 +100,7 @@ defmodule KeilaWeb.PublicFormController do
       {:ok, contact} ->
         data = %{"double_opt_in" => true}
         Tracking.log_event("subscribe", contact.id, data)
-        Contacts.delete_form_params(form_params.id)
+        Contacts.delete_form_params_by_email(form.id, contact.email)
 
         conn
         |> assign(:contact, contact)
@@ -169,7 +170,7 @@ defmodule KeilaWeb.PublicFormController do
   end
 
   defp perform_cancel_double_opt_in(conn, form, form_params) do
-    :ok = Contacts.delete_form_params(form_params.id)
+    :ok = Contacts.cancel_form_params(form_params.id)
 
     conn
     |> assign(:form, form)
@@ -249,9 +250,10 @@ defmodule KeilaWeb.PublicFormController do
     form = conn.path_params["form_id"] |> Contacts.get_form()
     form_params = conn.path_params["form_params_id"] |> Contacts.get_form_params()
     hmac = conn.path_params["hmac"]
+    cancelled? = form_params && form_params.cancelled_at
 
     cond do
-      form && form_params && Contacts.valid_double_opt_in_hmac?(hmac, form.id, form_params.id) ->
+      valid_hmac?(hmac, form, form_params) && !cancelled? ->
         conn |> assign(:form, form) |> assign(:form_params, form_params)
 
       form ->
@@ -261,6 +263,12 @@ defmodule KeilaWeb.PublicFormController do
         raise KeilaWeb.NotFoundError
     end
   end
+
+  defp valid_hmac?(hmac, %Form{} = form, %FormParams{} = form_params) when is_binary(hmac) do
+    Contacts.valid_double_opt_in_hmac?(hmac, form.id, form_params.id)
+  end
+
+  defp valid_hmac?(_, _, _), do: false
 
   defp maybe_put_protect_from_forgery(conn, _) do
     form = conn.assigns.form
