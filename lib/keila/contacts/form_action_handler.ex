@@ -7,6 +7,7 @@ defmodule Keila.Contacts.FormActionHandler do
   alias Keila.Contacts
   alias Keila.Contacts.Contact
   alias Keila.Contacts.EctoStringMap
+  alias Keila.Contacts.Form
   alias Keila.Contacts.FormParams
   alias Keila.Mailings.DoubleOptInMessage
   alias Keila.Mailings.WelcomeMessage
@@ -22,11 +23,14 @@ defmodule Keila.Contacts.FormActionHandler do
   - `:changeset_transform` - function to transform the changeset before
     `Repo.insert/1` is called. This is primarily used to add CAPTCHA checking
     from the controller layer
+  - `:ip` - IP address of the client that submitted the form. It is stored
+    with the `FormParams` entity.
   """
-  @spec perform_form_action(Form.t(), map()) ::
+  @spec perform_form_action(Form.t(), map(), Keyword.t()) ::
           {:ok, Contact.t() | FormParams.t()} | {:error, Changeset.t(Contact.t())}
   def perform_form_action(form, params, opts \\ []) do
     changeset_transform = Keyword.get(opts, :changeset_transform, & &1)
+    ip = Keyword.get(opts, :ip)
 
     maybe_get_existing_contact(form, params)
     |> Contact.changeset_from_form(params, form)
@@ -39,7 +43,7 @@ defmodule Keila.Contacts.FormActionHandler do
         {:ok, contact}
 
       {:error, changeset = %{errors: [double_opt_in: {"HMAC missing", _}]}} ->
-        create_form_params_from_changeset(form, changeset)
+        create_form_params_from_changeset(form, changeset, ip)
 
       {:error, changeset} ->
         {:error, postprocess_error_changeset(changeset, form)}
@@ -75,13 +79,13 @@ defmodule Keila.Contacts.FormActionHandler do
     (email && Contacts.get_project_contact_by_email(form.project_id, email)) || %Contact{}
   end
 
-  defp create_form_params_from_changeset(form, changeset = %{errors: [double_opt_in: _]}) do
+  defp create_form_params_from_changeset(form, changeset = %{errors: [double_opt_in: _]}, ip) do
     changeset =
       %{changeset | valid?: true, errors: []}
       |> EctoStringMap.finalize_string_map(:data)
 
     attrs = changeset.changes |> Map.put(:email, get_field(changeset, :email))
-    {:ok, form_params} = Contacts.create_form_params(form.id, attrs)
+    {:ok, form_params} = Contacts.create_form_params(form.id, attrs, ip: ip)
 
     DoubleOptInMessage.deliver(form_params.id)
 

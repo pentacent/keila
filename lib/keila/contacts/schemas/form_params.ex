@@ -8,16 +8,28 @@ defmodule Keila.Contacts.FormParams do
 
   schema "contacts_form_params" do
     field :params, :map
+    field :email, :string
+    field :ip, Keila.Repo.IpAddress
+    field :cancelled_at, :utc_datetime
     field :expires_at, :utc_datetime
     belongs_to :form, Form, type: Form.Id
     timestamps()
   end
 
-  def changeset(struct \\ %__MODULE__{}, form_id, params) do
-    struct
+  @doc """
+  Returns a changeset for new FormParams. `email` is taken from `params`.
+
+  ## Options
+  - `:ip` - IP address of the client that submitted the form
+  """
+  @spec changeset(Form.id(), map(), Keyword.t()) :: Ecto.Changeset.t(t())
+  def changeset(form_id, params, opts \\ []) do
+    %__MODULE__{}
     |> change()
     |> put_change(:form_id, form_id)
     |> put_change(:params, params)
+    |> put_change(:email, params[:email] || params["email"])
+    |> put_change(:ip, Keyword.get(opts, :ip))
     |> maybe_put_expires_at()
   end
 

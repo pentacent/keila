@@ -25,6 +25,7 @@ defmodule Keila.Contacts.ContactsFormParamsTest do
 
       assert DateTime.diff(form_params.expires_at, expected_expires_at) in -5..0
       assert form_params.params == @params
+      assert form_params.email == "test@example.com"
     end
   end
 

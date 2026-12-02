@@ -385,11 +385,14 @@ defmodule Keila.Contacts do
   `FormParams` are used to implement the double opt-in mechanism; they are an
   intermediate storage for the attributes submitted by a contact who has
   submitted a signup form.
+
+  ## Options
+  - `:ip` - IP address of the client that submitted the form
   """
-  @spec create_form_params(Form.id(), map()) ::
+  @spec create_form_params(Form.id(), map(), Keyword.t()) ::
           {:ok, FormParams.t()} | {:error, Changeset.t(FormParams.t())}
-  def create_form_params(form_id, attrs) do
-    FormParams.changeset(form_id, attrs)
+  def create_form_params(form_id, attrs, opts \\ []) do
+    FormParams.changeset(form_id, attrs, opts)
     |> Repo.insert()
   end
 

@@ -22,6 +22,7 @@ defmodule KeilaWeb.PublicFormControllerDoubleOptInTest do
       assert [] = Contacts.get_project_contacts(project.id)
       assert form_params = Repo.one(Contacts.FormParams)
       assert form_params.params["email"] == params["email"]
+      assert form_params.ip == {127, 0, 0, 1}
 
       assert Repo.one(
                from m in Message,

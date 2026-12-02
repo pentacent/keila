@@ -34,6 +34,8 @@ defmodule KeilaWeb.PublicFormController do
         do: [changeset_transform: check_captcha_changeset_transform(params)],
         else: []
 
+    opts = Keyword.put(opts, :ip, conn.remote_ip)
+
     case Contacts.perform_form_action(form, contact_params, opts) do
       {:ok, contact = %Contact{}} ->
         data = if form.settings.captcha_required, do: %{"captcha" => true}, else: %{}
