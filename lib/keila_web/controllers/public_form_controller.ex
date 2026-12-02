@@ -3,6 +3,7 @@ defmodule KeilaWeb.PublicFormController do
   require Logger
   alias Keila.{Contacts, Mailings, Tracking}
   alias Keila.Contacts.Contact
+  alias Keila.Contacts.Form
   alias Keila.Contacts.FormParams
   import Ecto.Changeset
   import Keila.Mailings.Renderer.LiquidRenderer, only: [render_liquid: 2, process_assigns: 1]
@@ -33,6 +34,8 @@ defmodule KeilaWeb.PublicFormController do
       if form.settings.captcha_required,
         do: [changeset_transform: check_captcha_changeset_transform(params)],
         else: []
+
+    opts = Keyword.put(opts, :ip, conn.remote_ip)
 
     case Contacts.perform_form_action(form, contact_params, opts) do
       {:ok, contact = %Contact{}} ->
@@ -93,25 +96,15 @@ defmodule KeilaWeb.PublicFormController do
   end
 
   defp perform_double_opt_in(conn, form, form_params, hmac) do
-    params =
-      form_params.params
-      |> Map.put("form_params_id", form_params.id)
-      |> Map.put("double_opt_in_hmac", hmac)
-
-    case Contacts.perform_form_action(form, params) do
-      {:ok, contact = %Contact{}} ->
+    case Contacts.perform_double_opt_in(form, form_params, hmac) do
+      {:ok, contact} ->
         data = %{"double_opt_in" => true}
         Tracking.log_event("subscribe", contact.id, data)
-        Contacts.delete_form_params(form_params.id)
+        Contacts.delete_form_params_by_email(form.id, contact.email)
 
         conn
         |> assign(:contact, contact)
         |> render_success_or_redirect()
-
-      {:ok, form_params = %FormParams{}} ->
-        conn
-        |> assign(:email, form_params.params[:email])
-        |> render_double_opt_in_required_or_redirect()
 
       {:error, changeset} ->
         render_form(conn, 400, changeset, form)
@@ -156,7 +149,7 @@ defmodule KeilaWeb.PublicFormController do
     end
   end
 
-  def cancel_double_opt_in(conn, %{"hmac" => hmac}) do
+  def cancel_double_opt_in(conn, _params) do
     form = conn.assigns.form
     form_params = conn.assigns.form_params
 
@@ -172,20 +165,16 @@ defmodule KeilaWeb.PublicFormController do
       |> put_meta(:title, gettext("Unsubscribing ..."))
       |> render_confirmation()
     else
-      perform_cancel_double_opt_in(conn, form, form_params, hmac)
+      perform_cancel_double_opt_in(conn, form, form_params)
     end
   end
 
-  defp perform_cancel_double_opt_in(conn, form, form_params, hmac) do
-    if Contacts.valid_double_opt_in_hmac?(hmac, form.id, form_params.id) do
-      :ok = Contacts.delete_form_params(form_params.id)
+  defp perform_cancel_double_opt_in(conn, form, form_params) do
+    :ok = Contacts.cancel_form_params(form_params.id)
 
-      conn
-      |> assign(:form, form)
-      |> render("double_opt_in_cancelled.html")
-    else
-      conn |> redirect(to: Routes.public_form_path(conn, :show, form.id))
-    end
+    conn
+    |> assign(:form, form)
+    |> render("double_opt_in_cancelled.html")
   end
 
   @default_unsubscribe_form %Contacts.Form{settings: %Contacts.Form.Settings{}}
@@ -260,9 +249,11 @@ defmodule KeilaWeb.PublicFormController do
   defp fetch_form_params(conn, _) do
     form = conn.path_params["form_id"] |> Contacts.get_form()
     form_params = conn.path_params["form_params_id"] |> Contacts.get_form_params()
+    hmac = conn.path_params["hmac"]
+    cancelled? = form_params && form_params.cancelled_at
 
     cond do
-      form && form_params ->
+      valid_hmac?(hmac, form, form_params) && !cancelled? ->
         conn |> assign(:form, form) |> assign(:form_params, form_params)
 
       form ->
@@ -272,6 +263,12 @@ defmodule KeilaWeb.PublicFormController do
         raise KeilaWeb.NotFoundError
     end
   end
+
+  defp valid_hmac?(hmac, %Form{} = form, %FormParams{} = form_params) when is_binary(hmac) do
+    Contacts.valid_double_opt_in_hmac?(hmac, form.id, form_params.id)
+  end
+
+  defp valid_hmac?(_, _, _), do: false
 
   defp maybe_put_protect_from_forgery(conn, _) do
     form = conn.assigns.form

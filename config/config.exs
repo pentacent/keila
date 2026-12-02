@@ -65,6 +65,13 @@ config :keila, Keila.Contacts,
   # Unconfirmed double opt-in requests are retained for 30 days by default
   double_opt_in_retention_days: 30
 
+config :keila, Keila.Contacts.DoubleOptInLimiter,
+  # Maximum number of double opt-in messages sent to an email address per form
+  max_messages_per_email_and_form: 2,
+  # Maximum number of forms with unconfirmed double opt-in requests for an
+  # email address
+  max_forms_per_email: 3
+
 config :keila, Keila.Mailings.SenderAdapters,
   adapters: [
     Keila.Mailings.SenderAdapters.SMTP,

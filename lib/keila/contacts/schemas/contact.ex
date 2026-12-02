@@ -51,10 +51,21 @@ defmodule Keila.Contacts.Contact do
     |> maybe_remove_double_opt_in_at()
   end
 
-  @spec changeset_from_form(t(), Ecto.Changeset.data(), Form.t()) :: Ecto.Changeset.t(t())
-  def changeset_from_form(struct \\ %__MODULE__{}, params, form) do
-    form_params_id = get_param(params, :form_params_id)
-    double_opt_in_hmac = get_param(params, :double_opt_in_hmac)
+  @doc """
+  Changeset for a Contact created from a form submission.
+
+  Adds a `:double_opt_in` error if the form requires double opt-in and the
+  `form_params_id` and `double_opt_in_hmac` are missing or the HMAC is invalid.
+
+  ## Options
+  - `:form_params_id` - ID of the `FormParams` confirmed with double opt-in
+  - `:double_opt_in_hmac` - double opt-in HMAC of the `FormParams`
+  """
+  @spec changeset_from_form(t(), Ecto.Changeset.data(), Form.t(), Keyword.t()) ::
+          Ecto.Changeset.t(t())
+  def changeset_from_form(struct \\ %__MODULE__{}, params, form, opts \\ []) do
+    form_params_id = Keyword.get(opts, :form_params_id)
+    double_opt_in_hmac = Keyword.get(opts, :double_opt_in_hmac)
 
     cast_fields =
       form.field_settings
@@ -83,10 +94,6 @@ defmodule Keila.Contacts.Contact do
     |> put_change(:project_id, form.project_id)
     |> put_change(:status, :active)
     |> EctoStringMap.cast_string_map(:data, field_mapping)
-  end
-
-  defp get_param(params, param) do
-    params[param] || params[to_string(param)]
   end
 
   defp validate_dynamic_required(changeset, required_fields)

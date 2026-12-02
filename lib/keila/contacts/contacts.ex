@@ -61,6 +61,7 @@ defmodule Keila.Contacts do
 
   defdelegate perform_form_action(form, params, opts), to: __MODULE__.FormActionHandler
   defdelegate perform_form_action(form, params), to: __MODULE__.FormActionHandler
+  defdelegate perform_double_opt_in(form, form_params, hmac), to: __MODULE__.FormActionHandler
 
   @doc """
   Updates the specified Contact.
@@ -384,11 +385,14 @@ defmodule Keila.Contacts do
   `FormParams` are used to implement the double opt-in mechanism; they are an
   intermediate storage for the attributes submitted by a contact who has
   submitted a signup form.
+
+  ## Options
+  - `:ip` - IP address of the client that submitted the form
   """
-  @spec create_form_params(Form.id(), map()) ::
+  @spec create_form_params(Form.id(), map(), Keyword.t()) ::
           {:ok, FormParams.t()} | {:error, Changeset.t(FormParams.t())}
-  def create_form_params(form_id, attrs) do
-    FormParams.changeset(form_id, attrs)
+  def create_form_params(form_id, attrs, opts \\ []) do
+    FormParams.changeset(form_id, attrs, opts)
     |> Repo.insert()
   end
 
@@ -407,7 +411,7 @@ defmodule Keila.Contacts do
   """
   @spec get_and_delete_form_params(FormParams.id()) :: FormParams.t() | nil
   def get_and_delete_form_params(id) do
-    from(fa in FormParams, where: fa.id == ^id, select: fa)
+    from(fp in FormParams, where: fp.id == ^id, select: fp)
     |> Repo.delete_all()
     |> case do
       {1, [form_params]} -> form_params
@@ -420,8 +424,37 @@ defmodule Keila.Contacts do
   """
   @spec delete_form_params(FormParams.id()) :: :ok
   def delete_form_params(id) do
-    from(fa in FormParams, where: fa.id == ^id)
+    from(fp in FormParams, where: fp.id == ^id)
     |> Repo.delete_all()
+
+    :ok
+  end
+
+  @doc """
+  Deletes all `FormParams` entities with `email` for the Form with the given
+  `form_id`. Always returns `:ok`.
+  """
+  @spec delete_form_params_by_email(Form.id(), String.t()) :: :ok
+  def delete_form_params_by_email(form_id, email) do
+    from(fp in FormParams, where: fp.form_id == ^form_id and fp.email == ^email)
+    |> Repo.delete_all()
+
+    :ok
+  end
+
+  @doc """
+  Sets `cancelled_at` of the `FormParams` entity with the given `id` to the
+  current time. Returns `:ok` and raises if no such entity exists.
+
+  Cancelled `FormParams` are kept until they are pruned so that they still
+  count towards the limits of `Keila.Contacts.DoubleOptInLimiter`.
+  """
+  @spec cancel_form_params(FormParams.id()) :: :ok
+  def cancel_form_params(id) do
+    FormParams
+    |> Repo.get!(id)
+    |> FormParams.cancel_changeset()
+    |> Repo.update!()
 
     :ok
   end
@@ -441,7 +474,7 @@ defmodule Keila.Contacts do
     cutoff = DateTime.utc_now() |> DateTime.add(-FormParams.retention_days(), :day)
 
     prunable_ids_query =
-      from(fa in FormParams, where: fa.inserted_at < ^cutoff, select: fa.id)
+      from(fp in FormParams, where: fp.inserted_at < ^cutoff, select: fp.id)
       |> then(fn query ->
         case limit do
           limit when is_integer(limit) -> limit(query, ^limit)
@@ -449,7 +482,7 @@ defmodule Keila.Contacts do
         end
       end)
 
-    from(fa in FormParams, where: fa.id in subquery(prunable_ids_query))
+    from(fp in FormParams, where: fp.id in subquery(prunable_ids_query))
     |> Repo.delete_all()
   end
 
