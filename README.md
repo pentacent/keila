@@ -33,6 +33,10 @@ in this repo.
 Follow the [Installation Docs](https://www.keila.io/docs/installation)
 for more details.
 
+You can also deploy Keila on your own server with Appdonia:
+
+[![Deploy on Appdonia](https://appdonia.com/images/badges/deploy-on-appdonia.svg)](https://appdonia.com/self-host/keila)
+
 ## Contributing
 
 You can contribute to the Keila project with translations or code! Learn more
