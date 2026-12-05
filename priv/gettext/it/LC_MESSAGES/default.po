@@ -186,7 +186,7 @@ msgstr "Annulla"
 #: lib/keila_web/templates/sender/_mailgun_config.html.heex:40
 #: lib/keila_web/templates/sender/_postmark_config.html.heex:19
 #: lib/keila_web/templates/sender/_sendgrid_config.html.heex:19
-#: lib/keila_web/templates/sender/_ses_config.html.heex:48
+#: lib/keila_web/templates/sender/_ses_config.html.heex:49
 #: lib/keila_web/templates/sender/_smtp_config.html.heex:67
 #, elixir-autogen, elixir-format
 msgid "Change"
@@ -2867,76 +2867,81 @@ msgstr "US Ovest (Oregon)"
 
 #: lib/keila_web/templates/sender/_ses_config.html.heex:9
 #, elixir-autogen, elixir-format
+msgid "Asia Pacific (Auckland)"
+msgstr "Asia Pacifico (Auckland)"
+
+#: lib/keila_web/templates/sender/_ses_config.html.heex:10
+#, elixir-autogen, elixir-format
 msgid "Asia Pacific (Mumbai)"
 msgstr "Asia Pacifico (Mumbai)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:10
+#: lib/keila_web/templates/sender/_ses_config.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Asia Pacific (Seoul)"
 msgstr "Asia Pacifico (Seoul)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:11
+#: lib/keila_web/templates/sender/_ses_config.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Asia Pacific (Singapore)"
 msgstr "Asia Pacifico (Singapore)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:12
+#: lib/keila_web/templates/sender/_ses_config.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Asia Pacific (Sydney)"
 msgstr "Asia Pacifico (Sydney)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:13
+#: lib/keila_web/templates/sender/_ses_config.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Asia Pacific (Tokyo)"
 msgstr "Asia Pacifico (Tokyo)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:14
+#: lib/keila_web/templates/sender/_ses_config.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Canada (Central)"
 msgstr "Canada (Centrale)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:15
+#: lib/keila_web/templates/sender/_ses_config.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Europe (Frankfurt)"
 msgstr "Europa (Francoforte)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:16
+#: lib/keila_web/templates/sender/_ses_config.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Europe (Ireland)"
 msgstr "Europa (Irlanda)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:17
+#: lib/keila_web/templates/sender/_ses_config.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Europe (London)"
 msgstr "Europa (Londra)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:18
+#: lib/keila_web/templates/sender/_ses_config.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Europe (Paris)"
 msgstr "Europa (Parigi)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:19
+#: lib/keila_web/templates/sender/_ses_config.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Europe (Stockholm)"
 msgstr "Europa (Stoccolma)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:20
+#: lib/keila_web/templates/sender/_ses_config.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "South America (São Paulo)"
 msgstr "America del Sud (São Paulo)"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:25
+#: lib/keila_web/templates/sender/_ses_config.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Access Key"
 msgstr "Chiave Accesso"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:33
-#: lib/keila_web/templates/sender/_ses_config.html.heex:45
+#: lib/keila_web/templates/sender/_ses_config.html.heex:34
+#: lib/keila_web/templates/sender/_ses_config.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Secret"
 msgstr "Segreto"
 
-#: lib/keila_web/templates/sender/_ses_config.html.heex:61
+#: lib/keila_web/templates/sender/_ses_config.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Configuration Set"
 msgstr "Set di configurazione"
