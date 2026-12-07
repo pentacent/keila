@@ -80,6 +80,28 @@ Keila.if_cloud do
     end
 
     @tag :paddle_webhook_controller
+    test "payment_succeeded webhook adds credits of a custom plan", %{conn: conn} do
+      account = get_account()
+
+      {:ok, _account} =
+        Billing.update_custom_plan(account.id, %{
+          paddle_id: "990001",
+          name: "Custom",
+          monthly_credits: 500_000,
+          billing_interval: :month
+        })
+
+      _subscription = get_subscription(conn, account.id, "990001")
+
+      data = get_data("payment_succeeded.json", account.id, "990001")
+
+      conn = post(conn, Routes.cloud_paddle_webhook_path(conn, :webhook), data)
+      assert 200 == conn.status
+
+      assert {500_000, 500_000} == Accounts.get_credits(account.id)
+    end
+
+    @tag :paddle_webhook_controller
     test "payment_failed webhook", %{conn: conn} do
       account = get_account()
       _subscription = get_subscription(conn, account.id, @plan.paddle_id)

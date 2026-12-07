@@ -15,8 +15,10 @@ Keila.if_cloud do
     # attr :account, Keila.Accounts.Account, required: true
 
     def subscription_status(assigns) do
-      subscription = Billing.get_account_subscription(assigns.account.id)
-      plan = if subscription, do: Billing.get_plan(subscription.paddle_plan_id)
+      account_id = assigns.account.id
+      subscription = Billing.get_account_subscription(account_id)
+      plan = if subscription, do: Billing.get_plan(account_id, subscription.paddle_plan_id)
+      custom_plan = Billing.get_custom_plan(account_id)
 
       subscription_expiry_date =
         with %{next_billed_on: %Date{} = date} <- subscription,
@@ -31,6 +33,7 @@ Keila.if_cloud do
         |> assign(:subscription, subscription)
         |> assign(:plans, Billing.get_plans())
         |> assign(:plan, plan)
+        |> assign(:custom_plan, custom_plan)
         |> assign(:subscription_expiry_date, subscription_expiry_date)
 
       ~H"""
@@ -120,34 +123,42 @@ Keila.if_cloud do
         <% else %>
           {dgettext("cloud", "Subscribe now and start sending emails!")}
 
-          <div x-data="{annual: false}" class="my-8">
-            <label class="flex gap-2 cursor-pointer items-center justify-center">
-              <input type="checkbox" class="hidden" x-model="annual" />
-              <div
-                class="relative h-6 w-11 rounded-full transition-colors"
-                x-bind:class="{ 'bg-gray-300': !annual, 'bg-emerald-600': annual }"
-              >
-                <span
-                  class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform"
-                  x-bind:class="{ 'translate-x-full': annual }"
-                >
-                </span>
+          <%= if @custom_plan do %>
+            <div class="flex flex-row my-8">
+              <div class="text-center flex flex-col gap-4 items-center bg-gray-800 rounded">
+                <.plan_card plan={@custom_plan} account={@account} current_user={@current_user} />
               </div>
-              <span>{dgettext("cloud", "Subscribe for a year and get one month for free!")}</span>
-            </label>
-
-            <div x-show="annual" class="grid grid-cols-2 md:grid-cols-3 gap-8">
-              <%= for plan <- @plans, plan.billing_interval == :year and plan.active? do %>
-                <.plan_card plan={plan} account={@account} current_user={@current_user} />
-              <% end %>
             </div>
+          <% else %>
+            <div x-data="{annual: false}" class="my-8">
+              <label class="flex gap-2 cursor-pointer items-center justify-center">
+                <input type="checkbox" class="hidden" x-model="annual" />
+                <div
+                  class="relative h-6 w-11 rounded-full transition-colors"
+                  x-bind:class="{ 'bg-gray-300': !annual, 'bg-emerald-600': annual }"
+                >
+                  <span
+                    class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform"
+                    x-bind:class="{ 'translate-x-full': annual }"
+                  >
+                  </span>
+                </div>
+                <span>{dgettext("cloud", "Subscribe for a year and get one month for free!")}</span>
+              </label>
 
-            <div x-show="!annual" class="grid grid-cols-2 md:grid-cols-3 gap-8">
-              <%= for plan <- @plans, plan.billing_interval == :month and plan.active? do %>
-                <.plan_card plan={plan} account={@account} current_user={@current_user} />
-              <% end %>
+              <div x-show="annual" class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                <%= for plan <- @plans, plan.billing_interval == :year and plan.active? do %>
+                  <.plan_card plan={plan} account={@account} current_user={@current_user} />
+                <% end %>
+              </div>
+
+              <div x-show="!annual" class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                <%= for plan <- @plans, plan.billing_interval == :month and plan.active? do %>
+                  <.plan_card plan={plan} account={@account} current_user={@current_user} />
+                <% end %>
+              </div>
             </div>
-          </div>
+          <% end %>
         <% end %>
       </div>
 
