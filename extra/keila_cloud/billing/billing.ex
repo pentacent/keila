@@ -83,12 +83,20 @@ Keila.if_cloud do
           end
         end)
 
-      changeset
-      |> Repo.insert(
-        conflict_target: [:account_id],
-        on_conflict: {:replace, replace_fields}
-      )
+      Repo.transact(fn ->
+        lock_account(account_id)
+
+        Repo.insert(changeset,
+          conflict_target: [:account_id],
+          on_conflict: {:replace, replace_fields}
+        )
+      end)
       |> tap(&maybe_add_credits(&1, add_credits?))
+    end
+
+    defp lock_account(account_id) do
+      from(a in Account, where: a.id == ^account_id, lock: "FOR UPDATE")
+      |> Repo.one()
     end
 
     defp maybe_add_credits({:ok, subscription}, true) do
