@@ -166,6 +166,12 @@ Keila.if_cloud do
       </script>
       <script>
         window.addEventListener('DOMContentLoaded', function() {
+            const locale = document.documentElement.lang.replace('_', '-')
+
+            document.querySelectorAll('[data-number]').forEach(element => {
+            element.textContent = Number(element.dataset.number).toLocaleString(locale)
+            })
+
             Paddle.Environment.set('<%= Application.get_env(:keila, KeilaCloud.Billing) |> Keyword.fetch!(:paddle_environment) %>')
             Paddle.Setup({
             vendor: <%= Application.get_env(:keila, KeilaCloud.Billing) |> Keyword.fetch!(:paddle_vendor) %>
@@ -177,18 +183,18 @@ Keila.if_cloud do
             products.add(element.dataset.product)
             })
 
-            const annualToMonthly = (price) => {
-            const prefixMatch = price.match(/^([^\d.]+)/)
-            const prefix = prefixMatch ? prefixMatch[1] : ''
-            const suffixMatch = price.match(/([^\d.]+)$/)
-            const suffix = suffixMatch ? suffixMatch[1] : ''
+            const currencies = { '€': 'EUR', 'US$': 'USD', '$': 'USD', '£': 'GBP' }
 
-            const number = price.replace(prefix, '').replace(suffix, '')
-            const amount = parseFloat(number)
+            const formatPrice = (price, months) => {
+            const symbol = price.replace(/[\d.,]/g, '').trim()
+            const monthlyAmount = parseFloat(price.replace(/[^\d.]/g, '')) / months
+            const currency = currencies[symbol]
 
-            const monthlyAmount = (amount / 12).toFixed(2)
+            if (!currency) {
+                return symbol + monthlyAmount.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            }
 
-            return prefix + monthlyAmount + suffix
+            return monthlyAmount.toLocaleString(locale, { style: 'currency', currency: currency })
             }
 
             products.forEach(product => {
@@ -197,11 +203,9 @@ Keila.if_cloud do
                 document.querySelectorAll(`.price[data-product="${product}"]`).forEach(element => {
                 const price = element.classList.contains("price-gross") ? result.price.gross : result.price.net
 
-                if (element.classList.contains("price-year")) {
-                    element.textContent = annualToMonthly(price)
-                } else {
-                    element.textContent = price
-                }
+                const months = element.classList.contains("price-year") ? 12 : 1
+
+                element.textContent = formatPrice(price, months)
                 })
                 console.log(result)
             })
@@ -258,7 +262,14 @@ Keila.if_cloud do
           <%= if @plan.billing_interval == :one_time do %>
             <li class="flex items-center gap-1">
               <span class="inline-flex w-4 h-4">{render_icon(:check)}</span>
-              {dgettext("cloud", "%{monthly_emails} emails", monthly_emails: @plan.monthly_credits)}
+              <span>
+                {raw(
+                  dgettext("cloud", "%{monthly_emails} emails",
+                    monthly_emails:
+                      ~s{<span data-number="#{@plan.monthly_credits}">#{@plan.monthly_credits}</span>}
+                  )
+                )}
+              </span>
             </li>
             <li class="flex items-center gap-1">
               <span class="inline-flex w-4 h-4">{render_icon(:check)}</span>
@@ -271,10 +282,14 @@ Keila.if_cloud do
           <% else %>
             <li class="flex items-center gap-1">
               <span class="inline-flex w-4 h-4">{render_icon(:check)}</span>
-
-              {dgettext("cloud", "%{monthly_emails} emails/month",
-                monthly_emails: @plan.monthly_credits
-              )}
+              <span>
+                {raw(
+                  dgettext("cloud", "%{monthly_emails} emails/month",
+                    monthly_emails:
+                      ~s{<span data-number="#{@plan.monthly_credits}">#{@plan.monthly_credits}</span>}
+                  )
+                )}
+              </span>
             </li>
           <% end %>
           <li class="flex items-center gap-1">
