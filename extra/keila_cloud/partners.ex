@@ -405,7 +405,7 @@ Keila.if_cloud do
            subscription when not is_nil(subscription) <-
              KeilaCloud.Billing.get_account_subscription(partner_account_id),
            plan when not is_nil(plan) <-
-             KeilaCloud.Billing.get_plan(subscription.paddle_plan_id) do
+             KeilaCloud.Billing.get_plan(partner_account_id, subscription.paddle_plan_id) do
         allocations = credit_allocations(account)
         allocated = allocations |> Map.values() |> Enum.sum()
 

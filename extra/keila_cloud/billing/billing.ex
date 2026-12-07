@@ -8,6 +8,7 @@ Keila.if_cloud do
 
     use Keila.Repo
     alias Keila.Accounts.Account
+    alias KeilaCloud.Accounts.Account, as: CloudAccount
     alias __MODULE__.{Subscription, Plan, Plans}
 
     @doc """
@@ -83,17 +84,25 @@ Keila.if_cloud do
           end
         end)
 
-      changeset
-      |> Repo.insert(
-        conflict_target: [:account_id],
-        on_conflict: {:replace, replace_fields}
-      )
+      Repo.transact(fn ->
+        lock_account(account_id)
+
+        Repo.insert(changeset,
+          conflict_target: [:account_id],
+          on_conflict: {:replace, replace_fields}
+        )
+      end)
       |> tap(&maybe_add_credits(&1, add_credits?))
     end
 
+    defp lock_account(account_id) do
+      from(a in Account, where: a.id == ^account_id, lock: "FOR UPDATE")
+      |> Repo.one()
+    end
+
     defp maybe_add_credits({:ok, subscription}, true) do
-      plan = get_plan(subscription.paddle_plan_id)
       account_id = subscription.account_id
+      plan = get_plan(account_id, subscription.paddle_plan_id)
 
       case plan.billing_interval do
         :month ->
@@ -182,12 +191,53 @@ Keila.if_cloud do
     end
 
     @doc """
-    Returns `Plan` by its ID from the Paddle API.
+    Returns `Plan` by its Paddle API ID. This may be the account's custom plan or
+    one of the regular plans.
     """
-    @spec get_plan(String.t()) :: Plan.t() | nil
-    def get_plan(paddle_plan_id) do
-      Plans.all()
-      |> Enum.find(&(&1.paddle_id == paddle_plan_id))
+    @spec get_plan(Account.id(), String.t()) :: Plan.t() | nil
+    def get_plan(account_id, paddle_plan_id) do
+      case get_custom_plan(account_id) do
+        %Plan{paddle_id: ^paddle_plan_id} = custom_plan ->
+          custom_plan
+
+        _other ->
+          Plans.all()
+          |> Enum.find(&(&1.paddle_id == paddle_plan_id))
+      end
+    end
+
+    @doc """
+    Returns the custom `Plan` of the `Account` with given `account_id`.
+    If the `Account` has no custom plan, returns `nil`.
+    """
+    @spec get_custom_plan(Account.id()) :: Plan.t() | nil
+    def get_custom_plan(account_id) do
+      account = Keila.Accounts.get_account(account_id)
+      account.custom_plan
+    end
+
+    @doc """
+    Sets the custom plan of the `Account` with given `account_id`.
+    """
+    @spec update_custom_plan(Account.id(), map()) ::
+            {:ok, Account.t()} | {:error, Changeset.t(Account.t())}
+    def update_custom_plan(account_id, params) do
+      account_id
+      |> Keila.Accounts.get_account()
+      |> CloudAccount.custom_plan_changeset(params)
+      |> Repo.update()
+    end
+
+    @doc """
+    Removes the custom plan of the `Account` with given `account_id`.
+    """
+    @spec delete_custom_plan(Account.id()) ::
+            {:ok, Account.t()} | {:error, Changeset.t(Account.t())}
+    def delete_custom_plan(account_id) do
+      account_id
+      |> Keila.Accounts.get_account()
+      |> CloudAccount.delete_custom_plan_changeset()
+      |> Repo.update()
     end
 
     defdelegate feature_available?(project_id, feature), to: __MODULE__.Features

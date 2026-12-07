@@ -89,6 +89,8 @@ defmodule KeilaWeb.Router do
       get "/admin/users/:id/status", CloudAdminController, :show_user_account_status
       post "/admin/users/:id/status", CloudAdminController, :update_user_account_status
       post "/admin/users/:id/partner", CloudAdminController, :update_user_partner_mode
+      post "/admin/users/:id/custom-plan", CloudAdminController, :update_user_custom_plan
+      delete "/admin/users/:id/custom-plan", CloudAdminController, :delete_user_custom_plan
 
       get "/partner", CloudPartnerController, :index
       get "/partner/new", CloudPartnerController, :new
