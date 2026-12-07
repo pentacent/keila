@@ -78,4 +78,94 @@
       {dgettext("cloud", "Update partner mode")}
     </button>
   </.form>
+
+  <.form
+    :let={_f}
+    method="POST"
+    for={@conn}
+    as="custom_plan"
+    action={Routes.cloud_admin_path(@conn, :update_user_custom_plan, @user.id)}
+    class="w-1/3 mt-8"
+  >
+    <h2 class="text-2xl font-light">
+      {dgettext("cloud", "Custom plan")}
+    </h2>
+    <p class="text-gray-400">
+      {dgettext(
+        "cloud",
+        "A plan that is only available to this account. Create the plan in Paddle first."
+      )}
+    </p>
+    <div class="flex flex-col mt-4">
+      <label class="font-bold">{dgettext("cloud", "Paddle plan ID")}</label>
+      <input
+        name="custom_plan[paddle_id]"
+        class="bg-white hover:bg-emerald-100 text-black"
+        type="text"
+        required
+        value={@account.custom_plan && @account.custom_plan.paddle_id}
+      />
+    </div>
+    <div class="flex flex-col mt-4">
+      <label class="font-bold">{dgettext("cloud", "Name")}</label>
+      <input
+        name="custom_plan[name]"
+        class="bg-white hover:bg-emerald-100 text-black"
+        type="text"
+        required
+        value={@account.custom_plan && @account.custom_plan.name}
+      />
+    </div>
+    <div class="flex flex-col mt-4">
+      <label class="font-bold">{dgettext("cloud", "Emails per month")}</label>
+      <input
+        name="custom_plan[monthly_credits]"
+        class="bg-white hover:bg-emerald-100 text-black"
+        type="number"
+        step="1"
+        min="1"
+        required
+        value={@account.custom_plan && @account.custom_plan.monthly_credits}
+      />
+    </div>
+    <div class="flex flex-col mt-4">
+      <label class="font-bold">{dgettext("cloud", "Billing interval")}</label>
+      <select
+        name="custom_plan[billing_interval]"
+        class="bg-white hover:bg-emerald-100 text-black"
+      >
+        <option
+          value="month"
+          selected={
+            is_nil(@account.custom_plan) or @account.custom_plan.billing_interval == :month
+          }
+        >
+          {dgettext("cloud", "Monthly")}
+        </option>
+        <option
+          value="year"
+          selected={@account.custom_plan && @account.custom_plan.billing_interval == :year}
+        >
+          {dgettext("cloud", "Annually")}
+        </option>
+      </select>
+    </div>
+    <button class="button button--large button--cta mt-4">
+      {dgettext("cloud", "Save custom plan")}
+    </button>
+  </.form>
+
+  <%= if @account.custom_plan do %>
+    <.form
+      :let={_f}
+      method="delete"
+      for={@conn}
+      action={Routes.cloud_admin_path(@conn, :delete_user_custom_plan, @user.id)}
+      class="mt-4"
+    >
+      <button class="button">
+        {dgettext("cloud", "Remove custom plan")}
+      </button>
+    </.form>
+  <% end %>
 </div>
