@@ -9,7 +9,7 @@ defmodule Keila.Mailings.RateLimiterTest do
 
   setup do
     table = RateLimiter.new_table()
-    on_exit(fn -> Application.put_env(:keila, Keila.TestSenderAdapter, rate_limit: nil) end)
+    on_exit(fn -> Application.delete_env(:keila, Keila.TestSenderAdapter) end)
     %{table: table}
   end
 
@@ -96,20 +96,88 @@ defmodule Keila.Mailings.RateLimiterTest do
 
       assert RateLimiter.get_sender_tokens(table, sender) == 5
     end
+
+    test "tokens are shared by senders with the same rate limit scope", %{table: table} do
+      Application.put_env(:keila, Keila.TestSenderAdapter, sender_rate_limits: [second: 5])
+
+      sender1 = %Keila.Mailings.Sender{
+        id: Ecto.UUID.generate(),
+        config: %Keila.Mailings.Sender.Config{type: "test", test_rate_limit_scope: "shared"}
+      }
+
+      sender2 = %Keila.Mailings.Sender{
+        id: Ecto.UUID.generate(),
+        config: %Keila.Mailings.Sender.Config{type: "test", test_rate_limit_scope: "shared"}
+      }
+
+      assert RateLimiter.consume_sender_tokens(table, sender1, 3) == :ok
+      assert RateLimiter.consume_sender_tokens(table, sender2, 3) == :error
+      assert RateLimiter.consume_sender_tokens(table, sender2, 2) == :ok
+    end
   end
 
-  describe "get_adapter_tokens/2" do
-    test "returns number of available tokens if adapter implements rate limits", %{table: table} do
-      Application.put_env(:keila, Keila.TestSenderAdapter, rate_limit: [second: 5])
-      assert RateLimiter.get_adapter_tokens(table, Keila.TestSenderAdapter) == 5
-    end
-
-    test "returns :infinity if there are no rate limits configured for the adapter", %{
+  describe "get_partition_tokens/2" do
+    test "returns number of available tokens if adapter implements partition rate limits", %{
       table: table
     } do
-      Application.put_env(:keila, Keila.TestSenderAdapter, rate_limit: [])
+      Application.put_env(:keila, Keila.TestSenderAdapter, partition_rate_limits: [second: 5])
 
-      assert RateLimiter.get_adapter_tokens(table, Keila.TestSenderAdapter) == :infinity
+      sender = %Keila.Mailings.Sender{
+        id: Ecto.UUID.generate(),
+        config: %Keila.Mailings.Sender.Config{type: "test"}
+      }
+
+      assert RateLimiter.get_partition_tokens(table, sender) == 5
+    end
+
+    test "returns :infinity if there are no partition rate limits configured", %{
+      table: table
+    } do
+      Application.put_env(:keila, Keila.TestSenderAdapter, partition_rate_limits: [])
+
+      sender = %Keila.Mailings.Sender{
+        id: Ecto.UUID.generate(),
+        config: %Keila.Mailings.Sender.Config{type: "test"}
+      }
+
+      assert RateLimiter.get_partition_tokens(table, sender) == :infinity
+    end
+
+    test "tokens are separate from sender tokens with the same rate limit scope", %{
+      table: table
+    } do
+      Application.put_env(:keila, Keila.TestSenderAdapter,
+        sender_rate_limits: [second: 5],
+        partition_rate_limits: [second: 5]
+      )
+
+      sender = %Keila.Mailings.Sender{
+        id: Ecto.UUID.generate(),
+        config: %Keila.Mailings.Sender.Config{type: "test", test_rate_limit_scope: "shared"}
+      }
+
+      assert RateLimiter.consume_sender_tokens(table, sender, 3) == :ok
+      assert RateLimiter.get_partition_tokens(table, sender) == 5
+    end
+  end
+
+  describe "consume_partition_tokens/3" do
+    test "tokens are consumed per partition", %{table: table} do
+      Application.put_env(:keila, Keila.TestSenderAdapter, partition_rate_limits: [second: 5])
+
+      sender1 = %Keila.Mailings.Sender{
+        id: Ecto.UUID.generate(),
+        config: %Keila.Mailings.Sender.Config{type: "test", test_rate_limit_scope: "scope1"}
+      }
+
+      sender2 = %Keila.Mailings.Sender{
+        id: Ecto.UUID.generate(),
+        config: %Keila.Mailings.Sender.Config{type: "test", test_rate_limit_scope: "scope2"}
+      }
+
+      assert RateLimiter.consume_partition_tokens(table, sender1, 5) == :ok
+      assert RateLimiter.consume_partition_tokens(table, sender1, 1) == :error
+      assert RateLimiter.consume_partition_tokens(table, sender2, 5) == :ok
     end
   end
 

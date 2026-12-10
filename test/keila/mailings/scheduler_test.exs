@@ -117,6 +117,45 @@ defmodule Keila.Mailings.SchedulerTest do
       assert length(ready) == 7
     end
 
+    test "respects rate limits per partition", %{project: project} do
+      Application.put_env(:keila, Keila.TestSenderAdapter, partition_rate_limits: [second: 2])
+      on_exit(fn -> Application.delete_env(:keila, Keila.TestSenderAdapter) end)
+
+      sender1 =
+        insert!(:mailings_sender,
+          project_id: project.id,
+          config: %Mailings.Sender.Config{type: "test", test_rate_limit_scope: "scope1"}
+        )
+
+      sender2 =
+        insert!(:mailings_sender,
+          project_id: project.id,
+          config: %Mailings.Sender.Config{type: "test", test_rate_limit_scope: "scope2"}
+        )
+
+      for sender <- [sender1, sender2], i <- 1..5 do
+        insert_ready_message!(%{
+          project_id: project.id,
+          sender_id: sender.id,
+          subject: "Message #{i}",
+          html_body: "<p>Hello</p>",
+          text_body: "Hello"
+        })
+      end
+
+      scheduler = start_scheduler!()
+      Scheduler.schedule(scheduler)
+
+      queued1 =
+        Repo.all(from m in Message, where: m.sender_id == ^sender1.id and m.status == :queued)
+
+      queued2 =
+        Repo.all(from m in Message, where: m.sender_id == ^sender2.id and m.status == :queued)
+
+      assert length(queued1) == 2
+      assert length(queued2) == 2
+    end
+
     test "prioritizes higher priority messages", %{project: project} do
       # Use a rate limit of 1 per second so only one message is scheduled
       sender =
