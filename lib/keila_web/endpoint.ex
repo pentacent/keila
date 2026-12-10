@@ -46,6 +46,8 @@ defmodule KeilaWeb.Endpoint do
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
+    body_reader:
+      {KeilaWeb.BodyReader, :read_body, [[keep_raw: ~w(/api/webhooks/senders/ahasend)]]},
     json_decoder: Phoenix.json_library()
 
   plug Plug.MethodOverride

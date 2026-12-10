@@ -204,12 +204,19 @@ defmodule Keila.Mailings.SenderAdapters.Adapter do
   @callback adapter_rate_limit() ::
               [{:second | :minute | :hour, non_neg_integer()}] | nil
 
+  @doc """
+  Optional callback that returns a keyword list with configuration for verifying
+  webhook requests for the Sender.
+  """
+  @callback webhook_config(Sender.t()) :: keyword()
+
   @optional_callbacks [
     deliver_verification_email: 3,
     after_from_email_verification: 1,
     from: 1,
     reply_to: 1,
     rate_limit: 1,
-    adapter_rate_limit: 0
+    adapter_rate_limit: 0,
+    webhook_config: 1
   ]
 end

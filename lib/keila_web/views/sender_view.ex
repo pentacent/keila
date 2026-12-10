@@ -23,10 +23,11 @@ defmodule KeilaWeb.SenderView do
   end
 
   def sender_adapter_name("smtp"), do: "SMTP"
-  def sender_adapter_name("ses"), do: "SES"
-  def sender_adapter_name("sendgrid"), do: "Sendgrid"
+  def sender_adapter_name("ahasend"), do: "AhaSend"
   def sender_adapter_name("mailgun"), do: "Mailgun"
   def sender_adapter_name("postmark"), do: "Postmark"
+  def sender_adapter_name("sendgrid"), do: "Sendgrid"
+  def sender_adapter_name("ses"), do: "SES"
   def sender_adapter_name("shared_ses"), do: "Shared SES"
 
   Keila.if_cloud do
@@ -46,12 +47,8 @@ defmodule KeilaWeb.SenderView do
     render("_smtp_config.html", form: form)
   end
 
-  def render_sender_adapter_form(form, "ses") do
-    render("_ses_config.html", form: form)
-  end
-
-  def render_sender_adapter_form(form, "sendgrid") do
-    render("_sendgrid_config.html", form: form)
+  def render_sender_adapter_form(form, "ahasend") do
+    render("_ahasend_config.html", form: form)
   end
 
   def render_sender_adapter_form(form, "mailgun") do
@@ -60,6 +57,14 @@ defmodule KeilaWeb.SenderView do
 
   def render_sender_adapter_form(form, "postmark") do
     render("_postmark_config.html", form: form)
+  end
+
+  def render_sender_adapter_form(form, "sendgrid") do
+    render("_sendgrid_config.html", form: form)
+  end
+
+  def render_sender_adapter_form(form, "ses") do
+    render("_ses_config.html", form: form)
   end
 
   if Mix.env() == :test do
