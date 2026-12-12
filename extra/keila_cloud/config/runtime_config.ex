@@ -42,16 +42,41 @@ Keila.if_cloud do
           dkim_private_key: System.get_env("SWK_SES_DKIM_PRIVATE_KEY")
         )
 
-        rate_limits =
-          [
-            {:hour, System.get_env("SWK_RATE_LIMIT_HOUR")},
-            {:minute, System.get_env("SWK_RATE_LIMIT_MINUTE")},
-            {:second, System.get_env("SWK_RATE_LIMIT_SECOND")}
-          ]
+        parse_rate_limits = fn rate_limits ->
+          rate_limits
           |> Enum.reject(fn {_unit, limit} -> limit in [nil, ""] end)
           |> Enum.map(fn {unit, limit} -> {unit, String.to_integer(limit)} end)
+        end
 
-        config(:keila, KeilaCloud.Mailings.SendWithKeila, adapter_rate_limits: rate_limits)
+        # Default rate limits for Accounts without custom rate limits
+        config(:keila, KeilaCloud.Mailings.SendWithKeila,
+          default_rate_limits:
+            parse_rate_limits.(
+              hour: System.get_env("SWK_RATE_LIMIT_HOUR"),
+              minute: System.get_env("SWK_RATE_LIMIT_MINUTE"),
+              second: System.get_env("SWK_RATE_LIMIT_SECOND")
+            )
+        )
+
+        # Rate limits for all unverified senders within an Account
+        config(:keila, KeilaCloud.Mailings.SendWithKeila,
+          unverified_rate_limits:
+            parse_rate_limits.(
+              hour: System.get_env("SWK_UNVERIFIED_RATE_LIMIT_HOUR"),
+              minute: System.get_env("SWK_UNVERIFIED_RATE_LIMIT_MINUTE"),
+              second: System.get_env("SWK_UNVERIFIED_RATE_LIMIT_SECOND")
+            )
+        )
+
+        # Global MX2 rate limits
+        config(:keila, KeilaCloud.Mailings.SendWithKeila.Mx2,
+          rate_limits:
+            parse_rate_limits.(
+              hour: System.get_env("SWK_MX2_RATE_LIMIT_HOUR"),
+              minute: System.get_env("SWK_MX2_RATE_LIMIT_MINUTE"),
+              second: System.get_env("SWK_MX2_RATE_LIMIT_SECOND")
+            )
+        )
       end
     end
   end

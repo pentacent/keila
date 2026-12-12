@@ -5,51 +5,151 @@ Keila.if_cloud do
     use Keila.DataCase, async: true
     alias KeilaCloud.Mailings.SendWithKeila
 
-    describe "use_fallback_domain/1" do
+    describe "use_fallback_domain?/1" do
       @describetag :send_with_keila
 
       test "returns true for sender with shared/unverified domain" do
         sender = insert_sender!(known_shared_domain: true)
-        assert SendWithKeila.use_fallback_domain(sender)
+        assert SendWithKeila.use_fallback_domain?(sender)
       end
 
       test "returns false for sender with verified custom domain" do
         sender = insert_sender!(verified: true, mx2_set_up: true)
-        refute SendWithKeila.use_fallback_domain(sender)
+        refute SendWithKeila.use_fallback_domain?(sender)
       end
 
       test "returns true for sender with unverified custom domain" do
         sender = insert_sender!()
-        assert SendWithKeila.use_fallback_domain(sender)
+        assert SendWithKeila.use_fallback_domain?(sender)
       end
 
       test "returns true for sender with domain verified but MX2 not set up" do
         sender = insert_sender!(verified: true)
-        assert SendWithKeila.use_fallback_domain(sender)
+        assert SendWithKeila.use_fallback_domain?(sender)
       end
     end
 
-    describe "rate_limit/1" do
+    describe "sender_rate_limits/1" do
       @describetag :send_with_keila
 
-      test "returns lower rate limit for sender with shared/unverified domain" do
-        sender = insert_sender!(known_shared_domain: true)
-        assert [{:hour, 2500}, {:second, 5}] = SendWithKeila.rate_limit(sender)
+      setup do
+        user = insert!(:user)
+        account = insert!(:account)
+        :ok = Keila.Accounts.set_user_account(user.id, account.id)
+        {:ok, project1} = Keila.Projects.create_project(user.id, params(:project))
+        {:ok, project2} = Keila.Projects.create_project(user.id, params(:project))
+
+        config = Application.get_env(:keila, SendWithKeila, [])
+        on_exit(fn -> Application.put_env(:keila, SendWithKeila, config) end)
+
+        Application.put_env(
+          :keila,
+          SendWithKeila,
+          Keyword.merge(config,
+            default_rate_limits: [hour: 15000, second: 15],
+            unverified_rate_limits: [hour: 2500, second: 5]
+          )
+        )
+
+        %{account: account, project1: project1, project2: project2}
       end
 
-      test "returns higher rate limit for sender with verified custom domain" do
+      test "returns lower rate limits for sender with shared/unverified domain", %{
+        account: account,
+        project1: project
+      } do
+        sender = insert_sender!(project: project, known_shared_domain: true)
+
+        assert {{:account, account.id, :unverified}, [hour: 2500, second: 5]} ==
+                 SendWithKeila.sender_rate_limits(sender)
+      end
+
+      test "returns higher rate limits for sender with verified custom domain", %{
+        account: account,
+        project1: project
+      } do
+        sender = insert_sender!(project: project, verified: true, mx2_set_up: true)
+
+        assert {{:account, account.id}, [hour: 15000, second: 15]} ==
+                 SendWithKeila.sender_rate_limits(sender)
+      end
+
+      test "returns lower rate limits for sender with unverified custom domain", %{
+        account: account,
+        project1: project
+      } do
+        sender = insert_sender!(project: project)
+
+        assert {{:account, account.id, :unverified}, [hour: 2500, second: 5]} ==
+                 SendWithKeila.sender_rate_limits(sender)
+      end
+
+      test "returns lower rate limits for sender with domain verified but MX2 not set up", %{
+        account: account,
+        project1: project
+      } do
+        sender = insert_sender!(project: project, verified: true)
+
+        assert {{:account, account.id, :unverified}, [hour: 2500, second: 5]} ==
+                 SendWithKeila.sender_rate_limits(sender)
+      end
+
+      test "returns rate limits from account settings", %{account: account, project1: project} do
+        sender = insert_sender!(project: project, verified: true, mx2_set_up: true)
+
+        {:ok, _account} =
+          SendWithKeila.update_account_settings(account.id, %{
+            rate_limit_per_hour: 100_000,
+            rate_limit_per_second: 50
+          })
+
+        assert {{:account, account.id}, [hour: 100_000, second: 50]} ==
+                 SendWithKeila.sender_rate_limits(sender)
+      end
+
+      test "returns same scope for all senders of an account", %{
+        project1: project1,
+        project2: project2
+      } do
+        sender1 =
+          insert_sender!(
+            project: project1,
+            from_email: "peter@example.com",
+            verified: true,
+            mx2_set_up: true
+          )
+
+        sender2 =
+          insert_sender!(
+            project: project2,
+            from_email: "lois@example.com",
+            verified: true,
+            mx2_set_up: true
+          )
+
+        assert {scope, _limits} = SendWithKeila.sender_rate_limits(sender1)
+        assert {^scope, _limits} = SendWithKeila.sender_rate_limits(sender2)
+      end
+    end
+
+    describe "partition_rate_limits/1" do
+      @describetag :send_with_keila
+
+      setup do
+        config = Application.get_env(:keila, SendWithKeila.Mx2, [])
+        on_exit(fn -> Application.put_env(:keila, SendWithKeila.Mx2, config) end)
+
+        Application.put_env(
+          :keila,
+          SendWithKeila.Mx2,
+          Keyword.put(config, :rate_limits, second: 80)
+        )
+      end
+
+      test "returns MX2 rate limits" do
         sender = insert_sender!(verified: true, mx2_set_up: true)
-        assert [{:hour, 15000}, {:second, 15}] = SendWithKeila.rate_limit(sender)
-      end
 
-      test "returns lower rate limit for sender with unverified custom domain" do
-        sender = insert_sender!()
-        assert [{:hour, 2500}, {:second, 5}] = SendWithKeila.rate_limit(sender)
-      end
-
-      test "returns lower rate limit for sender with domain verified but MX2 not set up" do
-        sender = insert_sender!(verified: true)
-        assert [{:hour, 2500}, {:second, 5}] = SendWithKeila.rate_limit(sender)
+        assert {SendWithKeila.Mx2, [second: 80]} == SendWithKeila.partition_rate_limits(sender)
       end
     end
 
@@ -117,9 +217,11 @@ Keila.if_cloud do
       known_shared_domain = Keyword.get(opts, :known_shared_domain, false)
       now = DateTime.utc_now(:second)
 
-      group = insert!(:group)
-      project = insert!(:project, group: group)
-      email = if known_shared_domain, do: "test@mailbox.org", else: "test@example.com"
+      project =
+        Keyword.get_lazy(opts, :project, fn -> insert!(:project, group: insert!(:group)) end)
+
+      default_email = if known_shared_domain, do: "test@mailbox.org", else: "test@example.com"
+      email = Keyword.get(opts, :from_email, default_email)
 
       insert!(:mailings_sender,
         project: project,

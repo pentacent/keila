@@ -4,6 +4,7 @@ defmodule Keila.Application do
   @moduledoc false
 
   use Application
+  require Keila
   @env Mix.env()
 
   def start(_type, _args) do
@@ -30,7 +31,7 @@ defmodule Keila.Application do
           id: Keila.Id.Cache,
           start: {Agent, :start_link, [&Keila.Id.hashid_config/0, [name: Keila.Id.Cache]]}
         }
-      ] ++ scheduler_spec() ++ tz_updates_spec()
+      ] ++ cloud_specs() ++ scheduler_spec() ++ tz_updates_spec()
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
@@ -56,6 +57,14 @@ defmodule Keila.Application do
   defp maybe_run_migrations() do
     unless Application.get_env(:keila, :skip_migrations) do
       Keila.ReleaseTasks.init()
+    end
+  end
+
+  defp cloud_specs() do
+    Keila.if_cloud do
+      KeilaCloud.Application.child_specs()
+    else
+      []
     end
   end
 

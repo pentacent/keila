@@ -254,14 +254,12 @@ Keila.if_cloud do
     end
 
     @doc """
-    Returns rate limits based on domain verification status.
+    Returns the global MX2 rate limits.
     """
-    def rate_limit(sender) do
-      if use_fallback_domain?(sender) do
-        [hour: 2500, second: 5]
-      else
-        [hour: 15000, second: 15]
-      end
+    @spec rate_limits() :: keyword()
+    def rate_limits() do
+      Application.get_env(:keila, __MODULE__, [])
+      |> Keyword.get(:rate_limits, [])
     end
 
     @doc """

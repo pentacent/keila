@@ -3,7 +3,9 @@ require Keila
 Keila.if_cloud do
   defmodule KeilaCloud.Mailings.SendWithKeila do
     use Keila.Mailings.SenderAdapters.Adapter
+    alias KeilaCloud.Accounts.Account, as: CloudAccount
     alias KeilaCloud.DNS
+    alias __MODULE__.AccountSettingsCache
     alias __MODULE__.Mx2
     import Ecto.Changeset
 
@@ -30,6 +32,7 @@ Keila.if_cloud do
     ]
 
     @fallback_domain "keilamails.com"
+    @no_account_rate_limits [minute: 1]
 
     @external_resource "priv/extra/known-shared-domains.txt"
     @known_shared_domains File.read!("priv/extra/known-shared-domains.txt") |> String.split("\n")
@@ -147,14 +150,23 @@ Keila.if_cloud do
     end
 
     @impl true
-    def rate_limit(sender) do
-      Mx2.rate_limit(sender)
+    def sender_rate_limits(sender) do
+      case AccountSettingsCache.get(sender.project_id) do
+        {account_id, settings} ->
+          if use_fallback_domain?(sender) do
+            {{:account, account_id, :unverified}, unverified_rate_limits()}
+          else
+            {{:account, account_id}, account_rate_limits(settings)}
+          end
+
+        nil ->
+          {sender.id, @no_account_rate_limits}
+      end
     end
 
     @impl true
-    def adapter_rate_limit() do
-      Application.get_env(:keila, __MODULE__, [])
-      |> Keyword.get(:adapter_rate_limits, nil)
+    def partition_rate_limits(_sender) do
+      {Mx2, Mx2.rate_limits()}
     end
 
     @impl true
@@ -168,6 +180,21 @@ Keila.if_cloud do
       })
 
       {:ok, sender}
+    end
+
+    @doc """
+    Updates the Send with Keila settings of the Account specified by `account_id`.
+
+    Other nodes use the updated settings once their cached settings have expired.
+    """
+    @spec update_account_settings(Keila.Accounts.Account.id(), map()) ::
+            {:ok, Keila.Accounts.Account.t()} | {:error, Ecto.Changeset.t()}
+    def update_account_settings(account_id, params) do
+      account_id
+      |> Keila.Accounts.get_account()
+      |> CloudAccount.swk_settings_changeset(params)
+      |> Keila.Repo.update()
+      |> tap(fn _result -> AccountSettingsCache.clear() end)
     end
 
     @doc """
@@ -267,6 +294,31 @@ Keila.if_cloud do
       ])
     end
 
+    defp default_rate_limits() do
+      Application.get_env(:keila, __MODULE__, [])
+      |> Keyword.get(:default_rate_limits, [])
+    end
+
+    defp account_rate_limits(nil), do: default_rate_limits()
+
+    defp account_rate_limits(settings) do
+      [
+        hour: settings.rate_limit_per_hour,
+        minute: settings.rate_limit_per_minute,
+        second: settings.rate_limit_per_second
+      ]
+      |> Enum.reject(fn {_unit, limit} -> is_nil(limit) end)
+      |> case do
+        [] -> default_rate_limits()
+        rate_limits -> rate_limits
+      end
+    end
+
+    defp unverified_rate_limits() do
+      Application.get_env(:keila, __MODULE__, [])
+      |> Keyword.get(:unverified_rate_limits, [])
+    end
+
     defp verify_domain_is_not_shared(sender, domain) do
       if domain in @known_shared_domains do
         {:ok, sender} =
@@ -350,7 +402,7 @@ Keila.if_cloud do
       end
     end
 
-    def use_fallback_domain(sender) do
+    def use_fallback_domain?(sender) do
       Mx2.use_fallback_domain?(sender)
     end
 
