@@ -52,6 +52,7 @@ defmodule Keila.Mailings do
     |> stringize_params()
     |> Map.put("project_id", project_id)
     |> Sender.creation_changeset()
+    |> validate_sender_creation_enabled()
     |> create_sender_with_callback()
   end
 
@@ -81,6 +82,28 @@ defmodule Keila.Mailings do
     do: {:action_required, sender}
 
   defp unwrap_transaction_result({:error, changeset}), do: {:error, changeset}
+
+  # When sender creation is disabled, new Senders must use a SharedSender and
+  # existing Senders can't be switched to an adapter that doesn't use one.
+  defp validate_sender_creation_enabled(changeset) do
+    sender = apply_changes(changeset)
+
+    if Application.get_env(:keila, :sender_creation_disabled) &&
+         sender_type(sender) != sender_type(changeset.data) &&
+         !uses_shared_sender?(sender) do
+      add_error(changeset, :config, "sender creation is disabled")
+    else
+      changeset
+    end
+  end
+
+  defp uses_shared_sender?(sender) do
+    not is_nil(sender.shared_sender_id) and
+      sender_type(sender) in SenderAdapters.shared_adapter_names()
+  end
+
+  defp sender_type(%Sender{config: %{type: type}}), do: type
+  defp sender_type(%Sender{}), do: nil
 
   @doc """
   Returns the Sender from line in the form of `"Name <test@example.com>"`
@@ -121,6 +144,7 @@ defmodule Keila.Mailings do
     sender
     |> Sender.update_changeset(params, opts)
     |> adapter.update_changeset()
+    |> validate_sender_creation_enabled()
     |> update_sender_with_callback(opts)
     |> unwrap_transaction_result()
     |> tap(&maybe_send_update_message/1)
