@@ -1,6 +1,7 @@
 defmodule KeilaWeb.AhaSendWebhookController do
   use KeilaWeb, :controller
   use Keila.Repo
+  require Logger
   alias Keila.Mailings
   alias Keila.Mailings.Message
   alias Keila.Mailings.SenderAdapters
@@ -10,15 +11,14 @@ defmodule KeilaWeb.AhaSendWebhookController do
   plug :authorize
 
   @spec webhook(Plug.Conn.t(), map()) :: Plug.Conn.t()
+  @complaint_reason "FBL Complaint Report"
 
-  def webhook(conn, %{"type" => "message.bounced", "data" => %{"complaint" => complaint = %{}}}) do
-    data = %{
-      "type" => "ahasend",
-      "ahasend_feedback_type" => complaint["feedback_type"],
-      "ahasend_reporter" => complaint["reporter"]
-    }
+  @hard_bounce_classifications ["InvalidRecipient", "BadDomain", "InactiveMailbox"]
 
-    Mailings.handle_message_complaint(conn.assigns.message.id, data)
+  @spec webhook(Plug.Conn.t(), map()) :: Plug.Conn.t()
+
+  def webhook(conn, %{"type" => "suppression.created", "data" => %{"reason" => @complaint_reason}}) do
+    Mailings.handle_message_complaint(conn.assigns.message.id, %{"type" => "ahasend"})
 
     conn |> send_resp(200, "")
   end
@@ -46,9 +46,15 @@ defmodule KeilaWeb.AhaSendWebhookController do
     conn |> send_resp(200, "")
   end
 
-  defp hard_bounce?(%{"classification" => classification}) when is_binary(classification),
-    do: classification in ["InvalidRecipient", "BadDomain", "InactiveMailbox"]
+  defp hard_bounce?(%{"classification" => classification})
+       when classification in @hard_bounce_classifications,
+       do: true
 
+  defp hard_bounce?(%{"classification" => classification})
+       when is_binary(classification) and classification != "Uncategorized",
+       do: false
+
+  # Bounces with `Uncategorized` or no classification are classified by their SMTP code.
   defp hard_bounce?(%{"smtp_code" => smtp_code}) when smtp_code in 400..499, do: false
   defp hard_bounce?(%{"enhanced_status_code" => "4." <> _}), do: false
   defp hard_bounce?(_delivery_attempt), do: true
@@ -64,22 +70,48 @@ defmodule KeilaWeb.AhaSendWebhookController do
 
   defp put_resource(conn = %{body_params: %{"data" => %{"id" => receipt}}}, _opts)
        when is_binary(receipt) do
-    message =
-      from(m in Message, where: m.receipt == ^receipt, preload: :sender)
-      |> Repo.one()
+    from(m in Message, where: m.receipt == ^receipt, preload: :sender)
+    |> Repo.one()
+    |> assign_message(conn)
+  end
 
-    case message do
-      %Message{} -> assign(conn, :message, message)
-      nil -> conn |> send_resp(200, "") |> halt()
-    end
+  # Suppression events don't have a message ID. We look up the latest message sent
+  # to the recipient from the sending domain.
+  defp put_resource(
+         conn = %{
+           body_params: %{
+             "type" => "suppression.created",
+             "data" => %{
+               "reason" => @complaint_reason,
+               "recipient" => recipient,
+               "sending_domain" => sending_domain
+             }
+           }
+         },
+         _opts
+       )
+       when is_binary(recipient) and is_binary(sending_domain) do
+    from(m in Message,
+      join: c in assoc(m, :contact),
+      join: s in assoc(m, :sender),
+      where: c.email == ^recipient,
+      where: fragment("split_part(?, '@', 2)", s.from_email) == ^sending_domain,
+      where: not is_nil(m.sent_at),
+      order_by: [desc: m.sent_at],
+      limit: 1,
+      preload: [sender: s]
+    )
+    |> Repo.one()
+    |> assign_message(conn)
   end
 
   defp put_resource(conn, _opts) do
     conn |> send_resp(200, "") |> halt()
   end
 
-  # The request is verified with the webhook secret that the adapter of the
-  # sender of the message returns.
+  defp assign_message(message = %Message{}, conn), do: assign(conn, :message, message)
+  defp assign_message(nil, conn), do: conn |> send_resp(200, "") |> halt()
+
   defp authorize(conn, _opts) do
     with secret when is_binary(secret) <- webhook_secret(conn.assigns.message.sender),
          [webhook_id] <- get_req_header(conn, "webhook-id"),
@@ -90,9 +122,14 @@ defmodule KeilaWeb.AhaSendWebhookController do
            AhaSend.valid_webhook_signature?(signatures, secret, webhook_id, timestamp, raw_body) do
       conn
     else
-      _ -> conn |> send_resp(403, "") |> halt()
+      _ ->
+        Logger.warning("Ignored AhaSend webhook for message #{conn.assigns.message.id}")
+
+        conn |> send_resp(200, "") |> halt()
     end
   end
+
+  defp webhook_secret(nil), do: nil
 
   defp webhook_secret(sender) do
     adapter = SenderAdapters.get_adapter(sender.config.type)

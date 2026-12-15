@@ -143,7 +143,8 @@ Keila.if_cloud do
         "scope" => "global",
         "on_bounced" => true,
         "on_failed" => true,
-        "on_suppressed" => true
+        "on_suppressed" => true,
+        "on_suppression_created" => true
       }
 
       case Mx1.request(ahasend_account_id, api_key, :post, "/webhooks", json: data) do

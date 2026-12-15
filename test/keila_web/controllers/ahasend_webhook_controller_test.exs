@@ -12,6 +12,7 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
     sender =
       insert!(:mailings_sender,
         project: project,
+        from_email: "peter@example.com",
         config: %{
           type: "ahasend",
           ahasend_api_key: "aha-sk-test",
@@ -20,14 +21,15 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
         }
       )
 
-    contact = insert!(:contact, project_id: project.id)
+    contact = insert!(:contact, project_id: project.id, email: "lois@example.com")
 
     message =
       insert!(:message,
         project: project,
         sender_id: sender.id,
         contact_id: contact.id,
-        receipt: @receipt
+        receipt: @receipt,
+        sent_at: DateTime.utc_now(:second)
       )
 
     %{message: message}
@@ -43,7 +45,8 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
       "command" => "RCPT TO"
     }
 
-    conn = post_webhook(conn, "message.bounced", %{"delivery_attempt" => delivery_attempt})
+    conn =
+      post_message_webhook(conn, "message.bounced", %{"delivery_attempt" => delivery_attempt})
 
     assert 200 == conn.status
     assert %{status: :unreachable} = Keila.Repo.get(Keila.Contacts.Contact, message.contact_id)
@@ -52,11 +55,31 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
   @tag :ahasend_webhook_controller
   test "handles bounces for policy reasons as soft bounces", %{conn: conn, message: message} do
     delivery_attempt = %{"classification" => "PolicyRelated", "smtp_code" => 550}
-    conn = post_webhook(conn, "message.bounced", %{"delivery_attempt" => delivery_attempt})
+
+    conn =
+      post_message_webhook(conn, "message.bounced", %{"delivery_attempt" => delivery_attempt})
 
     assert 200 == conn.status
     assert %{soft_bounce_received_at: %DateTime{}} = Keila.Repo.reload(message)
     assert %{status: :active} = Keila.Repo.get(Keila.Contacts.Contact, message.contact_id)
+  end
+
+  @tag :ahasend_webhook_controller
+  test "handles uncategorized bounces with a permanent SMTP code as hard bounces", %{
+    conn: conn,
+    message: message
+  } do
+    delivery_attempt = %{
+      "classification" => "Uncategorized",
+      "smtp_code" => 550,
+      "enhanced_status_code" => "5.1.1"
+    }
+
+    conn =
+      post_message_webhook(conn, "message.bounced", %{"delivery_attempt" => delivery_attempt})
+
+    assert 200 == conn.status
+    assert %{status: :unreachable} = Keila.Repo.get(Keila.Contacts.Contact, message.contact_id)
   end
 
   @tag :ahasend_webhook_controller
@@ -65,7 +88,9 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
     message: message
   } do
     delivery_attempt = %{"smtp_code" => 452, "enhanced_status_code" => "4.2.2"}
-    conn = post_webhook(conn, "message.bounced", %{"delivery_attempt" => delivery_attempt})
+
+    conn =
+      post_message_webhook(conn, "message.bounced", %{"delivery_attempt" => delivery_attempt})
 
     assert 200 == conn.status
     assert %{soft_bounce_received_at: %DateTime{}} = Keila.Repo.reload(message)
@@ -73,30 +98,41 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
   end
 
   @tag :ahasend_webhook_controller
-  test "handles bounces with a complaint as complaints", %{conn: conn, message: message} do
-    complaint = %{"feedback_type" => "abuse", "reporter" => "yahoo"}
-    conn = post_webhook(conn, "message.bounced", %{"complaint" => complaint})
+  test "handles suppressions for complaints as complaints", %{conn: conn, message: message} do
+    data = %{
+      "account_id" => "00000000-aaaa-bbbb-cccc-000000000002",
+      "origin" => "recipient",
+      "reason" => "FBL Complaint Report",
+      "recipient" => "lois@example.com",
+      "sending_domain" => "example.com",
+      "created_at" => "2026-12-03T09:50:16.687031Z",
+      "expires_at" => "2036-12-03T09:50:16.687031Z"
+    }
+
+    conn = post_webhook(conn, "suppression.created", data)
 
     assert 200 == conn.status
+    assert %{complaint_received_at: %DateTime{}} = Keila.Repo.reload(message)
     assert %{status: :unsubscribed} = Keila.Repo.get(Keila.Contacts.Contact, message.contact_id)
   end
 
   @tag :ahasend_webhook_controller
   test "handles failed deliveries from AhaSend as soft bounces", %{conn: conn, message: message} do
-    conn = post_webhook(conn, "message.failed")
+    conn = post_message_webhook(conn, "message.failed")
 
     assert 200 == conn.status
     assert %{soft_bounce_received_at: %DateTime{}} = Keila.Repo.reload(message)
   end
 
   @tag :ahasend_webhook_controller
-  test "rejects requests signed with another secret", %{conn: conn} do
-    conn = post_webhook(conn, "message.bounced", %{}, "aha-whsec-other")
+  test "ignores requests signed with another secret", %{conn: conn, message: message} do
+    conn = post_message_webhook(conn, "message.bounced", %{}, "aha-whsec-other")
 
-    assert 403 == conn.status
+    assert 200 == conn.status
+    assert %{status: :active} = Keila.Repo.get(Keila.Contacts.Contact, message.contact_id)
   end
 
-  defp post_webhook(conn, type, data \\ %{}, secret \\ @webhook_secret) do
+  defp post_message_webhook(conn, type, data \\ %{}, secret \\ @webhook_secret) do
     data =
       Map.merge(
         %{
@@ -111,6 +147,10 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
         data
       )
 
+    post_webhook(conn, type, data, secret)
+  end
+
+  defp post_webhook(conn, type, data, secret \\ @webhook_secret) do
     body =
       Jason.encode!(%{
         "type" => type,
