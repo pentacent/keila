@@ -99,21 +99,40 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
 
   @tag :ahasend_webhook_controller
   test "handles suppressions for complaints as complaints", %{conn: conn, message: message} do
-    data = %{
-      "account_id" => "00000000-aaaa-bbbb-cccc-000000000002",
-      "origin" => "recipient",
-      "reason" => "FBL Complaint Report",
-      "recipient" => "lois@example.com",
-      "sending_domain" => "example.com",
-      "created_at" => "2026-12-03T09:50:16.687031Z",
-      "expires_at" => "2036-12-03T09:50:16.687031Z"
-    }
-
-    conn = post_webhook(conn, "suppression.created", data)
+    conn = post_complaint_webhook(conn)
 
     assert 200 == conn.status
     assert %{complaint_received_at: %DateTime{}} = Keila.Repo.reload(message)
     assert %{status: :unsubscribed} = Keila.Repo.get(Keila.Contacts.Contact, message.contact_id)
+  end
+
+  @tag :ahasend_webhook_controller
+  test "handles complaints for the sender with the matching webhook secret",
+       %{conn: conn, message: message1} do
+    sender2 =
+      insert!(:mailings_sender,
+        project_id: message1.project_id,
+        from_email: "brian@example.com",
+        config: %{
+          type: "ahasend",
+          ahasend_api_key: "aha-sk-test",
+          ahasend_account_id: "00000000-aaaa-bbbb-cccc-000000000004",
+          ahasend_webhook_secret: "aha-whsec-other"
+        }
+      )
+
+    message2 =
+      insert!(:message,
+        project_id: message1.project_id,
+        sender_id: sender2.id,
+        contact_id: message1.contact_id,
+        sent_at: DateTime.add(message1.sent_at, -1, :hour)
+      )
+
+    conn = post_complaint_webhook(conn, "aha-whsec-other")
+
+    assert 200 == conn.status
+    assert %{complaint_received_at: %DateTime{}} = Keila.Repo.reload(message2)
   end
 
   @tag :ahasend_webhook_controller
@@ -150,7 +169,21 @@ defmodule KeilaWeb.AhaSendWebhookControllerTest do
     post_webhook(conn, type, data, secret)
   end
 
-  defp post_webhook(conn, type, data, secret \\ @webhook_secret) do
+  defp post_complaint_webhook(conn, secret \\ @webhook_secret) do
+    data = %{
+      "account_id" => "00000000-aaaa-bbbb-cccc-000000000002",
+      "origin" => "recipient",
+      "reason" => "FBL Complaint Report",
+      "recipient" => "lois@example.com",
+      "sending_domain" => "example.com",
+      "created_at" => "2026-12-03T09:50:16.687031Z",
+      "expires_at" => "2036-12-03T09:50:16.687031Z"
+    }
+
+    post_webhook(conn, "suppression.created", data, secret)
+  end
+
+  defp post_webhook(conn, type, data, secret) do
     body =
       Jason.encode!(%{
         "type" => type,

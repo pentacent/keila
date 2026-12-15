@@ -71,12 +71,13 @@ defmodule KeilaWeb.AhaSendWebhookController do
   defp put_resource(conn = %{body_params: %{"data" => %{"id" => receipt}}}, _opts)
        when is_binary(receipt) do
     from(m in Message, where: m.receipt == ^receipt, preload: :sender)
-    |> Repo.one()
-    |> assign_message(conn)
+    |> Repo.all()
+    |> assign_messages(conn)
   end
 
   # Suppression events don't have a message ID. We look up the latest message sent
-  # to the recipient from the sending domain.
+  # to the recipient by every sender of the sending domain. The message of the
+  # sender whose webhook secret matches the request is selected in `authorize/2`.
   defp put_resource(
          conn = %{
            body_params: %{
@@ -97,35 +98,48 @@ defmodule KeilaWeb.AhaSendWebhookController do
       where: c.email == ^recipient,
       where: fragment("split_part(?, '@', 2)", s.from_email) == ^sending_domain,
       where: not is_nil(m.sent_at),
+      distinct: m.sender_id,
       order_by: [desc: m.sent_at],
-      limit: 1,
       preload: [sender: s]
     )
-    |> Repo.one()
-    |> assign_message(conn)
+    |> Repo.all()
+    |> Enum.sort_by(& &1.sent_at, {:desc, DateTime})
+    |> assign_messages(conn)
   end
 
   defp put_resource(conn, _opts) do
     conn |> send_resp(200, "") |> halt()
   end
 
-  defp assign_message(message = %Message{}, conn), do: assign(conn, :message, message)
-  defp assign_message(nil, conn), do: conn |> send_resp(200, "") |> halt()
+  defp assign_messages([], conn), do: conn |> send_resp(200, "") |> halt()
+  defp assign_messages(messages, conn), do: assign(conn, :messages, messages)
 
+  # Assigns the first message with a sender whose webhook secret matches the
+  # signature of the request.
   defp authorize(conn, _opts) do
-    with secret when is_binary(secret) <- webhook_secret(conn.assigns.message.sender),
+    messages = conn.assigns.messages
+
+    case Enum.find(messages, &valid_signature?(conn, &1.sender)) do
+      message = %Message{} ->
+        assign(conn, :message, message)
+
+      nil ->
+        message_ids = Enum.map_join(messages, ", ", & &1.id)
+        Logger.warning("Ignored AhaSend webhook for messages #{message_ids}")
+
+        conn |> send_resp(200, "") |> halt()
+    end
+  end
+
+  defp valid_signature?(conn, sender) do
+    with secret when is_binary(secret) <- webhook_secret(sender),
          [webhook_id] <- get_req_header(conn, "webhook-id"),
          [timestamp] <- get_req_header(conn, "webhook-timestamp"),
          [signatures] <- get_req_header(conn, "webhook-signature"),
-         raw_body when is_binary(raw_body) <- conn.private[:keila_raw_body],
-         true <-
-           AhaSend.valid_webhook_signature?(signatures, secret, webhook_id, timestamp, raw_body) do
-      conn
+         raw_body when is_binary(raw_body) <- conn.private[:keila_raw_body] do
+      AhaSend.valid_webhook_signature?(signatures, secret, webhook_id, timestamp, raw_body)
     else
-      _ ->
-        Logger.warning("Ignored AhaSend webhook for message #{conn.assigns.message.id}")
-
-        conn |> send_resp(200, "") |> halt()
+      _ -> false
     end
   end
 
