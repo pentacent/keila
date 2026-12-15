@@ -17,21 +17,24 @@ defmodule Keila.Application do
         # Start the Telemetry supervisor
         KeilaWeb.Telemetry,
         # Start the PubSub system
-        {Phoenix.PubSub, name: Keila.PubSub},
-        # Start the Endpoint (http/https)
-        KeilaWeb.Endpoint,
-        # Liquid cache,
-        Keila.Mailings.Renderer.LiquidCache,
-        # Start Oban
-        {Oban, oban_config()},
-        # Keila Task Supervisor
-        {Task.Supervisor, name: Keila.TaskSupervisor},
-        # Keila Hashid Config cache
-        %{
-          id: Keila.Id.Cache,
-          start: {Agent, :start_link, [&Keila.Id.hashid_config/0, [name: Keila.Id.Cache]]}
-        }
-      ] ++ cloud_specs() ++ scheduler_spec() ++ tz_updates_spec()
+        {Phoenix.PubSub, name: Keila.PubSub}
+      ] ++
+        cloud_specs() ++
+        [
+          # Start the Endpoint (http/https)
+          KeilaWeb.Endpoint,
+          # Liquid cache,
+          Keila.Mailings.Renderer.LiquidCache,
+          # Start Oban
+          {Oban, oban_config()},
+          # Keila Task Supervisor
+          {Task.Supervisor, name: Keila.TaskSupervisor},
+          # Keila Hashid Config cache
+          %{
+            id: Keila.Id.Cache,
+            start: {Agent, :start_link, [&Keila.Id.hashid_config/0, [name: Keila.Id.Cache]]}
+          }
+        ] ++ scheduler_spec() ++ tz_updates_spec()
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
