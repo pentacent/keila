@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+- Added support for Lettermint senders
+- Added support for Lettermint as the system mailer with `MAILER_TYPE=lettermint`,
+  `MAILER_LETTERMINT_TOKEN`, and `MAILER_LETTERMINT_FROM_EMAIL`
+
 ## Version 0.40.2
 
 > 🔒 Updated dependencies to address security advisories. Updating is recommended for all instances.
