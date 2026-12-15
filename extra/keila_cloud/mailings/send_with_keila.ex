@@ -6,6 +6,7 @@ Keila.if_cloud do
     alias KeilaCloud.Accounts.Account, as: CloudAccount
     alias KeilaCloud.DNS
     alias __MODULE__.AccountSettingsCache
+    alias __MODULE__.Mx1
     alias __MODULE__.Mx2
     import Ecto.Changeset
 
@@ -58,6 +59,7 @@ Keila.if_cloud do
         swk_dkim2_value: :string,
         swk_dmarc_value: :string,
         swk_mx1_set_up_at: :utc_datetime,
+        swk_mx1_sub_account_id: Mx1.SubAccount.Id,
         swk_mx2_set_up_at: :utc_datetime,
         swk_is_legacy: :boolean
       ]
@@ -70,8 +72,7 @@ Keila.if_cloud do
         :swk_custom_mx1,
         :swk_custom_mx2,
         :swk_custom_dkim1,
-        :swk_custom_dkim2,
-        :swk_preferred_server
+        :swk_custom_dkim2
       ])
     end
 
@@ -91,6 +92,7 @@ Keila.if_cloud do
             swk_domain_checked_at: nil,
             swk_domain_is_known_shared_domain: nil,
             swk_mx1_set_up_at: nil,
+            swk_mx1_sub_account_id: nil,
             swk_mx2_set_up_at: nil
           })
 
@@ -122,37 +124,31 @@ Keila.if_cloud do
 
     @impl true
     def to_swoosh_config(
-          %{verified_from_email: verified_from_email, from_email: from_email, config: config} =
-            sender
+          %{verified_from_email: verified_from_email, from_email: from_email} = sender
         )
         when verified_from_email == from_email and not is_nil(from_email) do
-      # TODO: This is where MX1 can be used in the future
-      case config.swk_preferred_server do
-        _default -> Mx2.to_swoosh_config(sender)
-      end
+      server(sender).to_swoosh_config(sender)
     end
 
     @impl true
     def put_provider_options(email, sender) do
-      case sender.config.swk_preferred_server do
-        _default -> Mx2.put_provider_options(email, sender)
-      end
+      server(sender).put_provider_options(email, sender)
     end
 
     @impl true
     def from(sender) do
-      Mx2.from(sender)
+      server(sender).from(sender)
     end
 
     @impl true
     def reply_to(sender) do
-      Mx2.reply_to(sender)
+      server(sender).reply_to(sender)
     end
 
     @impl true
     def sender_rate_limits(sender) do
       case AccountSettingsCache.get(sender.project_id) do
-        {account_id, settings} ->
+        {account_id, settings, _sub_account} ->
           if use_fallback_domain?(sender) do
             {{:account, account_id, :unverified}, unverified_rate_limits()}
           else
@@ -165,8 +161,18 @@ Keila.if_cloud do
     end
 
     @impl true
-    def partition_rate_limits(_sender) do
-      {Mx2, Mx2.rate_limits()}
+    def partition_rate_limits(sender) do
+      server = server(sender)
+      {server, server.rate_limits()}
+    end
+
+    @impl true
+    def webhook_config(sender) do
+      # Webhooks are currently only implemented for MX1.
+      case server(sender) do
+        Mx1 -> Mx1.webhook_config(sender)
+        Mx2 -> []
+      end
     end
 
     @impl true
@@ -206,7 +212,8 @@ Keila.if_cloud do
       with {:ok, domain} <- email_domain(sender.from_email),
            {:ok, sender} <- verify_domain_is_not_shared(sender, domain),
            {:ok, sender} <- verify_dns_entries(sender, domain),
-           {:ok, sender} <- __MODULE__.Mx2.maybe_set_up_domain(sender) do
+           {:ok, sender} <- Mx1.maybe_set_up_domain(sender),
+           {:ok, sender} <- Mx2.maybe_set_up_domain(sender) do
         {:ok, sender}
       else
         {:shared_domain, sender} -> {:ok, sender}
@@ -289,7 +296,9 @@ Keila.if_cloud do
         :swk_is_legacy,
         :swk_custom_mx2,
         :swk_custom_dkim2,
+        :swk_preferred_server,
         :swk_mx1_set_up_at,
+        :swk_mx1_sub_account_id,
         :swk_mx2_set_up_at
       ])
     end
@@ -402,9 +411,36 @@ Keila.if_cloud do
       end
     end
 
-    def use_fallback_domain?(sender) do
-      Mx2.use_fallback_domain?(sender)
+    @doc """
+    Returns `true` if the domain of the sender is set up on MX2 and, if MX1 is
+    enabled for the sender, on MX1.
+    """
+    @spec domain_set_up?(Sender.t()) :: boolean()
+    def domain_set_up?(sender) do
+      if Mx1.enabled?(sender) do
+        Mx1.domain_set_up?(sender) and Mx2.domain_set_up?(sender)
+      else
+        Mx2.domain_set_up?(sender)
+      end
     end
+
+    def use_fallback_domain?(sender) do
+      case server(sender) do
+        Mx1 -> false
+        Mx2 -> Mx2.use_fallback_domain?(sender)
+      end
+    end
+
+    # Returns server module used for the given Sender.
+    defp server(sender) do
+      case preferred_server(sender) do
+        Mx1 -> if Mx1.domain_set_up?(sender), do: Mx1, else: Mx2
+        Mx2 -> Mx2
+      end
+    end
+
+    defp preferred_server(%{config: %{swk_preferred_server: 2}}), do: Mx2
+    defp preferred_server(_sender), do: Mx1
 
     def fallback_from_email(sender) do
       String.replace(sender.from_email, "@", ".") <> "@" <> @fallback_domain

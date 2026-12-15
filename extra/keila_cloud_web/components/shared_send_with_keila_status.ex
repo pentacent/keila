@@ -81,7 +81,7 @@ Keila.if_cloud do
           <% true -> %>
         <% end %>
 
-        <%= if @sender.config.swk_domain_verified_at && is_nil(@sender.config.swk_mx2_set_up_at) do %>
+        <%= if @sender.config.swk_domain_verified_at && not SendWithKeila.domain_set_up?(@sender) do %>
           <div class="px-4 rounded">
             <div class="flex gap-4 items-center prose prose-invert">
               <div class="w-8 h-8 flex animate-spin" style="animation-duration: 4000ms;">

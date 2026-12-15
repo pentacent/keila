@@ -27,6 +27,40 @@ Keila.if_cloud do
         sender = insert_sender!(verified: true)
         assert SendWithKeila.use_fallback_domain?(sender)
       end
+
+      test "returns false for sender with MX1 set up" do
+        sender = insert_mx1_sender!()
+        refute SendWithKeila.use_fallback_domain?(sender)
+      end
+
+      test "returns true for sender pinned to MX1 with no server set up" do
+        sender = insert_sender!(verified: true, preferred_server: 1)
+        assert SendWithKeila.use_fallback_domain?(sender)
+      end
+    end
+
+    describe "domain_set_up?/1" do
+      @describetag :send_with_keila
+
+      test "returns true for sender with MX2 set up" do
+        sender = insert_sender!(verified: true, mx2_set_up: true)
+        assert SendWithKeila.domain_set_up?(sender)
+      end
+
+      test "returns true for sender with MX1 enabled and both servers set up" do
+        sender = insert_mx1_sender!(mx2_set_up: true)
+        assert SendWithKeila.domain_set_up?(sender)
+      end
+
+      test "returns false for sender with MX1 enabled and only MX2 set up" do
+        sender = insert_mx1_sender!(mx1_set_up: false, mx2_set_up: true)
+        refute SendWithKeila.domain_set_up?(sender)
+      end
+
+      test "returns true for legacy sender with only MX2 set up" do
+        sender = insert_mx1_sender!(mx1_set_up: false, mx2_set_up: true, legacy: true)
+        assert SendWithKeila.domain_set_up?(sender)
+      end
     end
 
     describe "sender_rate_limits/1" do
@@ -136,13 +170,24 @@ Keila.if_cloud do
       @describetag :send_with_keila
 
       setup do
-        config = Application.get_env(:keila, SendWithKeila.Mx2, [])
-        on_exit(fn -> Application.put_env(:keila, SendWithKeila.Mx2, config) end)
+        mx1_config = Application.get_env(:keila, SendWithKeila.Mx1, [])
+        mx2_config = Application.get_env(:keila, SendWithKeila.Mx2, [])
+
+        on_exit(fn ->
+          Application.put_env(:keila, SendWithKeila.Mx1, mx1_config)
+          Application.put_env(:keila, SendWithKeila.Mx2, mx2_config)
+        end)
+
+        Application.put_env(
+          :keila,
+          SendWithKeila.Mx1,
+          Keyword.put(mx1_config, :rate_limits, second: 100)
+        )
 
         Application.put_env(
           :keila,
           SendWithKeila.Mx2,
-          Keyword.put(config, :rate_limits, second: 80)
+          Keyword.put(mx2_config, :rate_limits, second: 80)
         )
       end
 
@@ -150,6 +195,12 @@ Keila.if_cloud do
         sender = insert_sender!(verified: true, mx2_set_up: true)
 
         assert {SendWithKeila.Mx2, [second: 80]} == SendWithKeila.partition_rate_limits(sender)
+      end
+
+      test "returns MX1 rate limits for sender with MX1 set up" do
+        sender = insert_mx1_sender!()
+
+        assert {SendWithKeila.Mx1, [second: 100]} == SendWithKeila.partition_rate_limits(sender)
       end
     end
 
@@ -192,6 +243,43 @@ Keila.if_cloud do
         assert config[:adapter] == Swoosh.Adapters.AmazonSES
       end
 
+      test "returns MX1 config for sender with MX1 set up" do
+        sender = insert_mx1_sender!()
+
+        config = SendWithKeila.to_swoosh_config(sender)
+        assert config[:adapter] == Swoosh.Adapters.AhaSend
+        assert config[:api_key] == "aha-sk-test"
+        assert config[:account_id] == "00000000-aaaa-bbbb-cccc-000000000002"
+      end
+
+      test "returns MX2 config for sender pinned to MX2" do
+        sender = insert_mx1_sender!(preferred_server: 2)
+
+        config = SendWithKeila.to_swoosh_config(sender)
+        assert config[:adapter] == Swoosh.Adapters.AmazonSES
+      end
+
+      test "returns MX2 config for sender with MX1 set up in another sub-account" do
+        sender = insert_mx1_sender!()
+        account = Keila.Accounts.get_project_account(sender.project_id)
+        sub_account = insert_sub_account!()
+
+        {:ok, _account} =
+          SendWithKeila.update_account_settings(account.id, %{
+            mx1_sub_account_id: sub_account.id
+          })
+
+        config = SendWithKeila.to_swoosh_config(sender)
+        assert config[:adapter] == Swoosh.Adapters.AmazonSES
+      end
+
+      test "returns MX2 config for sender pinned to MX1 without MX1 set up" do
+        sender = insert_sender!(verified: true, mx2_set_up: true, preferred_server: 1)
+
+        config = SendWithKeila.to_swoosh_config(sender)
+        assert config[:adapter] == Swoosh.Adapters.AmazonSES
+      end
+
       test "raises error for unverified from_email" do
         sender = insert_sender!() |> Map.put(:verified_from_email, nil)
 
@@ -211,10 +299,42 @@ Keila.if_cloud do
       end
     end
 
+    # Inserts a sender of an account with an MX1 sub-account. The domain of the
+    # sender is set up in the sub-account unless `mx1_set_up: false` is given.
+    defp insert_mx1_sender!(opts \\ []) do
+      {mx1_set_up, opts} = Keyword.pop(opts, :mx1_set_up, true)
+      user = insert!(:user)
+      account = insert!(:account)
+      :ok = Keila.Accounts.set_user_account(user.id, account.id)
+      {:ok, project} = Keila.Projects.create_project(user.id, params(:project))
+      sub_account = insert_sub_account!()
+
+      {:ok, _account} =
+        SendWithKeila.update_account_settings(account.id, %{mx1_sub_account_id: sub_account.id})
+
+      mx1_sub_account = if mx1_set_up, do: sub_account
+
+      insert_sender!([project: project, verified: true, mx1_sub_account: mx1_sub_account] ++ opts)
+    end
+
+    defp insert_sub_account!() do
+      Keila.Repo.insert!(%SendWithKeila.Mx1.SubAccount{
+        name: "pilot",
+        ahasend_account_id: "00000000-aaaa-bbbb-cccc-000000000002",
+        api_key: "aha-sk-test",
+        api_key_id: "00000000-aaaa-bbbb-cccc-000000000003",
+        webhook_secret: "aha-whsec-test",
+        webhook_id: "00000000-aaaa-bbbb-cccc-000000000004"
+      })
+    end
+
     defp insert_sender!(opts \\ []) do
       verified = Keyword.get(opts, :verified, false)
+      mx1_sub_account = Keyword.get(opts, :mx1_sub_account)
       mx2_set_up = Keyword.get(opts, :mx2_set_up, false)
+      preferred_server = Keyword.get(opts, :preferred_server)
       known_shared_domain = Keyword.get(opts, :known_shared_domain, false)
+      legacy = Keyword.get(opts, :legacy, false)
       now = DateTime.utc_now(:second)
 
       project =
@@ -233,7 +353,11 @@ Keila.if_cloud do
           swk_domain_is_known_shared_domain: known_shared_domain,
           swk_domain_verified_at: if(verified, do: now, else: nil),
           swk_domain_checked_at: now,
-          swk_mx2_set_up_at: if(mx2_set_up, do: now, else: nil)
+          swk_mx1_set_up_at: if(mx1_sub_account, do: now, else: nil),
+          swk_mx1_sub_account_id: if(mx1_sub_account, do: mx1_sub_account.id, else: nil),
+          swk_mx2_set_up_at: if(mx2_set_up, do: now, else: nil),
+          swk_preferred_server: preferred_server,
+          swk_is_legacy: legacy
         }
       )
     end

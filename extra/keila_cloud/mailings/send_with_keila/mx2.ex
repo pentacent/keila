@@ -249,8 +249,16 @@ Keila.if_cloud do
       end
     end
 
-    def use_fallback_domain?(%{config: config}) do
-      is_nil(config.swk_domain_verified_at) or is_nil(config.swk_mx2_set_up_at)
+    @doc """
+    Returns `true` if the domain of the sender has been verified and set up in AWS SES.
+    """
+    @spec domain_set_up?(Sender.t()) :: boolean()
+    def domain_set_up?(%{config: config}) do
+      not is_nil(config.swk_domain_verified_at) and not is_nil(config.swk_mx2_set_up_at)
+    end
+
+    def use_fallback_domain?(sender) do
+      not domain_set_up?(sender)
     end
 
     @doc """

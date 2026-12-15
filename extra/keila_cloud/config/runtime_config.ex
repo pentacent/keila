@@ -35,11 +35,17 @@ Keila.if_cloud do
         if paddle_api_key not in [nil, ""],
           do: config(:keila, KeilaCloud.Billing, paddle_api_key: paddle_api_key)
 
+        config(:keila, KeilaCloud.Mailings.SendWithKeila.Mx1,
+          api_key: System.get_env("SWK_AHASEND_API_KEY"),
+          account_id: System.get_env("SWK_AHASEND_ACCOUNT_ID"),
+          dkim_private_key: System.get_env("SWK_DKIM1_PRIVATE_KEY")
+        )
+
         config(:keila, KeilaCloud.Mailings.SendWithKeila.Mx2,
           access_key: System.get_env("SWK_SES_ACCESS_KEY"),
           secret: System.get_env("SWK_SES_SECRET"),
           region: System.get_env("SWK_SES_REGION"),
-          dkim_private_key: System.get_env("SWK_SES_DKIM_PRIVATE_KEY")
+          dkim_private_key: System.get_env("SWK_DKIM2_PRIVATE_KEY")
         )
 
         parse_rate_limits = fn rate_limits ->
@@ -65,6 +71,16 @@ Keila.if_cloud do
               hour: System.get_env("SWK_UNVERIFIED_RATE_LIMIT_HOUR"),
               minute: System.get_env("SWK_UNVERIFIED_RATE_LIMIT_MINUTE"),
               second: System.get_env("SWK_UNVERIFIED_RATE_LIMIT_SECOND")
+            )
+        )
+
+        # Global MX1 rate limits
+        config(:keila, KeilaCloud.Mailings.SendWithKeila.Mx1,
+          rate_limits:
+            parse_rate_limits.(
+              hour: System.get_env("SWK_MX1_RATE_LIMIT_HOUR"),
+              minute: System.get_env("SWK_MX1_RATE_LIMIT_MINUTE"),
+              second: System.get_env("SWK_MX1_RATE_LIMIT_SECOND")
             )
         )
 
