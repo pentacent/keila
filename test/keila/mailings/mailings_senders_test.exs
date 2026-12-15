@@ -201,4 +201,32 @@ defmodule Keila.Mailings.SenderTest do
       assert "is invalid" in errors_on(changeset).config.smtp_tls_mode
     end
   end
+
+  describe "Lettermint senders" do
+    @describetag :mailings
+    test "can be created with an API token" do
+      group = insert!(:group)
+      project = insert!(:project, group: group)
+
+      params =
+        params(:mailings_sender,
+          config: %{"type" => "lettermint", "lettermint_api_token" => "lm-token"}
+        )
+
+      assert {:ok, %Sender{config: config}} = Mailings.create_sender(project.id, params)
+      assert config.lettermint_api_token == "lm-token"
+
+      assert Keila.Mailings.SenderAdapters.Lettermint.to_swoosh_config(%Sender{config: config}) ==
+               [adapter: Swoosh.Adapters.Lettermint, api_token: "lm-token"]
+    end
+
+    test "require an API token" do
+      group = insert!(:group)
+      project = insert!(:project, group: group)
+      params = params(:mailings_sender, config: %{"type" => "lettermint"})
+
+      assert {:error, changeset} = Mailings.create_sender(project.id, params)
+      assert "can't be blank" in errors_on(changeset).config.lettermint_api_token
+    end
+  end
 end

@@ -189,6 +189,14 @@ if config_env() == :prod do
                 |> Keyword.put(:ssl, false)
             end
           end)
+
+        "lettermint" ->
+          [
+            adapter: Swoosh.Adapters.Lettermint,
+            api_token: System.fetch_env!("MAILER_LETTERMINT_TOKEN"),
+            # Not used by Swoosh, but required by Keila.Auth.Emails
+            from_email: System.fetch_env!("MAILER_LETTERMINT_FROM_EMAIL")
+          ]
       end
 
     config(:keila, Keila.Auth.Emails, config)
@@ -198,7 +206,9 @@ if config_env() == :prod do
       You must configure a mailer for system emails.
 
       Use the following environment variables:
-      - MAILER_TYPE (defaults to "smtp")
+      - MAILER_TYPE (defaults to "smtp", options: "smtp", "lettermint")
+
+      With MAILER_TYPE=smtp:
       - MAILER_SMTP_HOST (required)
       - MAILER_SMTP_FROM_EMAIL (required)
       - MAILER_SMTP_USER (optional, defaults to MAILER_SMTP_FROM_EMAIL)
@@ -209,6 +219,10 @@ if config_env() == :prod do
         "auto" uses "tls" on port 465 and "starttls" on all other ports
       - MAILER_SMTP_VERIFY_SSL_HOST (optional, defaults to "TRUE")
       - MAILER_SMTP_CA_CERT (optional, PEM-encoded CA certificate for verifying the SMTP server)
+
+      With MAILER_TYPE=lettermint:
+      - MAILER_LETTERMINT_TOKEN (required)
+      - MAILER_LETTERMINT_FROM_EMAIL (required)
       """)
   end
 
