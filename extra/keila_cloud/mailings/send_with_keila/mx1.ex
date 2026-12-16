@@ -106,7 +106,7 @@ Keila.if_cloud do
       data = %{
         "domain" => sender.config.swk_domain,
         "return_path_subdomain" => SendWithKeila.subdomain(sender, :mx1),
-        "dkim_private_key" => dkim_private_key(),
+        "dkim_private_key" => dkim_private_key_pem(),
         "dkim_selector" => selector,
         "sending_type" => "marketing"
       }
@@ -116,6 +116,12 @@ Keila.if_cloud do
         {:ok, %{status: 409}} -> :ok
         other -> {:error, {"failed to create domain", other}}
       end
+    end
+
+    defp dkim_private_key_pem() do
+      der = Base.decode64!(dkim_private_key())
+
+      :public_key.pem_encode([{:RSAPrivateKey, der, :not_encrypted}])
     end
 
     defp dkim_private_key() do
