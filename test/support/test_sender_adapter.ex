@@ -6,7 +6,11 @@ defmodule Keila.TestSenderAdapter do
 
   @impl true
   def schema_fields,
-    do: [test_string: :string, test_verification_callback_success_at: :utc_datetime]
+    do: [
+      test_string: :string,
+      test_verification_callback_success_at: :utc_datetime,
+      test_rate_limit_scope: :string
+    ]
 
   @impl true
   def changeset(changeset, params) do
@@ -62,10 +66,18 @@ defmodule Keila.TestSenderAdapter do
   def requires_verification?(), do: true
 
   @impl true
-  def adapter_rate_limit() do
-    case Application.get_env(:keila, __MODULE__, [])[:rate_limit] do
-      nil -> []
-      rate_limit -> rate_limit
+  def sender_rate_limits(sender) do
+    case Application.get_env(:keila, __MODULE__, [])[:sender_rate_limits] do
+      nil -> nil
+      limits -> {sender.config.test_rate_limit_scope, limits}
+    end
+  end
+
+  @impl true
+  def partition_rate_limits(sender) do
+    case Application.get_env(:keila, __MODULE__, [])[:partition_rate_limits] do
+      nil -> nil
+      limits -> {sender.config.test_rate_limit_scope, limits}
     end
   end
 end

@@ -5,7 +5,7 @@ defmodule Keila.Mailings.Scheduler do
 
   This module is designed to support running across multiple nodes with one
   automatically selected leader node. Rate limits are enforced per-sender and
-  per-adapter, persisted to the database, and restored on restart.
+  per-partition, persisted to the database, and restored on restart.
   """
 
   use GenServer
@@ -16,7 +16,6 @@ defmodule Keila.Mailings.Scheduler do
 
   alias Keila.Mailings.Message
   alias Keila.Mailings.Sender
-  alias Keila.Mailings.SenderAdapters
   alias Keila.Mailings.RateLimiter
 
   @lock_id 3114
@@ -199,46 +198,46 @@ defmodule Keila.Mailings.Scheduler do
 
     partitions = fetch_partitions()
 
-    for {adapter, senders} <- partitions do
-      schedule_partition_messages(state.table, adapter, senders, rr_offset)
+    for {scope, senders} <- partitions do
+      schedule_partition_messages(state.table, scope, senders, rr_offset)
     end
 
     %{state | rr_offset: rr_offset}
   end
 
-  defp schedule_partition_messages(table, adapter, senders, rr_offset) do
+  defp schedule_partition_messages(table, scope, senders, rr_offset) do
     tokens =
-      case RateLimiter.get_adapter_tokens(table, adapter) do
+      case RateLimiter.get_partition_tokens(table, hd(senders)) do
         :infinity -> @max_partition_tokens
         n when is_integer(n) -> n
       end
 
-    Logger.debug("Got #{tokens} partition tokens for #{adapter}")
-    schedule_partition_messages(table, adapter, senders, rr_offset, tokens)
+    Logger.debug("Got #{tokens} partition tokens for #{inspect(scope)}")
+    schedule_partition_messages(table, scope, senders, rr_offset, tokens)
   end
 
-  defp schedule_partition_messages(_table, adapter, _, _, 0) do
-    Logger.debug("No partition tokens left for #{adapter}")
+  defp schedule_partition_messages(_table, scope, _, _, 0) do
+    Logger.debug("No partition tokens left for #{inspect(scope)}")
   end
 
-  defp schedule_partition_messages(_table, adapter, [], _, _) do
-    Logger.debug("No senders with tokens left for #{adapter}")
+  defp schedule_partition_messages(_table, scope, [], _, _) do
+    Logger.debug("No senders with tokens left for #{inspect(scope)}")
   end
 
-  defp schedule_partition_messages(table, adapter, senders, rr_offset, partition_tokens) do
+  defp schedule_partition_messages(table, scope, senders, rr_offset, partition_tokens) do
     sender = Enum.at(senders, rem(rr_offset, length(senders)))
 
     with :ok <- RateLimiter.consume_sender_tokens(table, sender),
          :ok <- insert_delivery_job(sender),
-         :ok <- RateLimiter.consume_adapter_tokens(table, adapter) do
-      schedule_partition_messages(table, adapter, senders, rr_offset + 1, partition_tokens - 1)
+         :ok <- RateLimiter.consume_partition_tokens(table, sender) do
+      schedule_partition_messages(table, scope, senders, rr_offset + 1, partition_tokens - 1)
     else
       :error ->
         Logger.debug("Error scheduling a message for sender #{sender.id}")
 
         schedule_partition_messages(
           table,
-          adapter,
+          scope,
           senders -- [sender],
           rr_offset,
           partition_tokens
@@ -306,10 +305,7 @@ defmodule Keila.Mailings.Scheduler do
 
     senders
     |> reject_senders_above_capacity()
-    |> Enum.reduce(%{}, fn sender, partitions ->
-      adapter = SenderAdapters.get_adapter(sender.config.type)
-      Map.update(partitions, adapter, [sender], &[sender | &1])
-    end)
+    |> Enum.group_by(&RateLimiter.get_sender_partition_scope/1)
   end
 
   defp reject_senders_above_capacity([]), do: []
@@ -340,11 +336,9 @@ defmodule Keila.Mailings.Scheduler do
   end
 
   defp sender_capacity(sender) do
-    adapter = SenderAdapters.get_adapter(sender.config.type)
-
     [
       RateLimiter.get_sender_capacity(sender),
-      RateLimiter.get_adapter_capacity(adapter),
+      RateLimiter.get_partition_capacity(sender),
       @max_sender_tokens
     ]
     |> Enum.reject(&(&1 == :infinity))

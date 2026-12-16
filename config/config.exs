@@ -75,10 +75,11 @@ config :keila, Keila.Contacts.DoubleOptInLimiter,
 config :keila, Keila.Mailings.SenderAdapters,
   adapters: [
     Keila.Mailings.SenderAdapters.SMTP,
-    Keila.Mailings.SenderAdapters.Sendgrid,
-    Keila.Mailings.SenderAdapters.SES,
+    Keila.Mailings.SenderAdapters.AhaSend,
     Keila.Mailings.SenderAdapters.Mailgun,
-    Keila.Mailings.SenderAdapters.Postmark
+    Keila.Mailings.SenderAdapters.Postmark,
+    Keila.Mailings.SenderAdapters.Sendgrid,
+    Keila.Mailings.SenderAdapters.SES
   ],
   shared_adapters: [
     Keila.Mailings.SenderAdapters.Shared.SES

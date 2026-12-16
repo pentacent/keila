@@ -5,6 +5,7 @@ Keila.if_cloud do
     import Ecto.Changeset
 
     alias KeilaCloud.Billing.Plan
+    alias KeilaCloud.Mailings.SendWithKeila.AccountSettings, as: SendWithKeilaSettings
     alias KeilaCloud.Partners.PartnerSettings
 
     defmacro __using__(_opts) do
@@ -21,6 +22,12 @@ Keila.if_cloud do
         embeds_one(:partner_settings, KeilaCloud.Partners.PartnerSettings, on_replace: :update)
 
         embeds_one(:custom_plan, KeilaCloud.Billing.Plan, on_replace: :delete)
+
+        embeds_one(
+          :swk_settings,
+          KeilaCloud.Mailings.SendWithKeila.AccountSettings,
+          on_replace: :update
+        )
 
         field :is_partner, :boolean, default: false
 
@@ -51,6 +58,11 @@ Keila.if_cloud do
 
     def delete_custom_plan_changeset(account) do
       change(account, %{custom_plan: nil})
+    end
+
+    def swk_settings_changeset(account, params) do
+      settings = account.swk_settings || %SendWithKeilaSettings{}
+      change(account, %{swk_settings: SendWithKeilaSettings.changeset(settings, params)})
     end
   end
 end

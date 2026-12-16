@@ -264,6 +264,7 @@ defmodule KeilaWeb.Router do
     pipe_through :api
 
     post "/senders/ses", SESWebhookController, :webhook
+    post "/senders/ahasend", AhaSendWebhookController, :webhook, as: :ahasend_webhook
 
     Keila.if_cloud do
       post "/paddle", CloudPaddleWebhookController, :webhook

@@ -1,5 +1,6 @@
 defmodule Keila.Mailings.SenderAdapters.Adapter do
   alias Keila.Mailings.Sender
+  alias Keila.Mailings.RateLimiter
 
   @moduledoc """
   Defines a sender adapter.
@@ -91,6 +92,12 @@ defmodule Keila.Mailings.SenderAdapters.Adapter do
       end
 
       defoverridable reply_to: 1
+
+      def sender_rate_limits(_sender), do: nil
+      defoverridable sender_rate_limits: 1
+
+      def partition_rate_limits(_sender), do: nil
+      defoverridable partition_rate_limits: 1
     end
   end
 
@@ -188,28 +195,35 @@ defmodule Keila.Mailings.SenderAdapters.Adapter do
   @callback after_from_email_verification(Sender.t()) :: :ok
 
   @doc """
-  Optional callback for implementing rate limits at the adapter level.
-  Returns rate limit configuration as keyword list with units as keys
-  and limits as values.
+  Optional callback for implementing the Sender rate limits.
+  Senders with the same scope share their rate limits.
+  Returns `nil` to use the rate limits from the Sender config.
   """
-  @callback rate_limit(Sender.t() | SharedSender.t()) :: [
-              {:second | :minute | :hour, non_neg_integer() | nil}
-            ]
+  @callback sender_rate_limits(Sender.t()) ::
+              {RateLimiter.scope(), [RateLimiter.rate_limit()]} | nil
 
   @doc """
-  Optional callback for implementing global rate limits
-  for all Senders using the adapter.
-  Returns rate limit configuration as a list of tuples with unit and limit.
+  Optional callback for implementing partition rate limits.
+  They apply to every message in addition to the Sender rate limits.
+  Senders with the same scope are scheduled as one partition and share its rate limits.
+
+  If the callback is not implemented or returns `nil`, the Sender is scheduled in
+  the default partition of the adapter with no rate limits.
   """
-  @callback adapter_rate_limit() ::
-              [{:second | :minute | :hour, non_neg_integer()}] | nil
+  @callback partition_rate_limits(Sender.t()) ::
+              {RateLimiter.scope(), [RateLimiter.rate_limit()]} | nil
+
+  @doc """
+  Optional callback that returns a keyword list with configuration for verifying
+  webhook requests for the Sender.
+  """
+  @callback webhook_config(Sender.t()) :: keyword()
 
   @optional_callbacks [
     deliver_verification_email: 3,
     after_from_email_verification: 1,
     from: 1,
     reply_to: 1,
-    rate_limit: 1,
-    adapter_rate_limit: 0
+    webhook_config: 1
   ]
 end

@@ -1,7 +1,6 @@
 defmodule Keila.Mailings.RateLimiter do
   @moduledoc """
-  Module for enforcing Sender-based and Adapter-based rate limits implemented
-  using the token bucket algorithm.
+  Module for enforcing rate limits implemented using the token bucket algorithm.
 
   The module supports persisting and restoring its state to/from the database.
   Restoring the persisted state does not take into account time that may have
@@ -10,10 +9,11 @@ defmodule Keila.Mailings.RateLimiter do
   """
 
   require Logger
-  alias Keila.Mailings.{Sender, RateLimiterState}
+  alias Keila.Mailings.{Sender, SenderAdapters, RateLimiterState}
 
   @type unit :: :second | :minute | :hour
   @type rate_limit :: {unit(), capacity :: integer()}
+  @type scope :: term()
   @type tokens :: integer() | :infinity
   @type table :: :ets.table()
 
@@ -48,9 +48,8 @@ defmodule Keila.Mailings.RateLimiter do
   """
   @spec get_sender_tokens(table(), Sender.t()) :: tokens()
   def get_sender_tokens(table, sender) do
-    id = get_id(sender)
-    limits = get_sender_limits(sender)
-    get_tokens(table, id, limits) |> Enum.map(&elem(&1, 0)) |> Enum.min()
+    {scope, limits} = get_sender_limits(sender)
+    get_tokens(table, {:sender, scope}, limits) |> Enum.map(&elem(&1, 0)) |> Enum.min()
   end
 
   @doc """
@@ -58,53 +57,57 @@ defmodule Keila.Mailings.RateLimiter do
   """
   @spec consume_sender_tokens(table(), Sender.t(), amount :: integer()) :: :ok | :error
   def consume_sender_tokens(table, sender, amount \\ 1) do
-    id = get_id(sender)
-    limits = get_sender_limits(sender)
-    consume_tokens(table, id, limits, amount)
+    {scope, limits} = get_sender_limits(sender)
+    consume_tokens(table, {:sender, scope}, limits, amount)
   end
 
   @doc """
-  Returns the number of tokens available for the given adapter module.
+  Returns the partition scope for the given sender.
   """
-  @spec get_adapter_tokens(table(), adapter :: atom()) :: tokens()
-  def get_adapter_tokens(table, adapter) do
-    id = get_id(adapter)
-    limits = get_adapter_limits(adapter)
-    get_tokens(table, id, limits) |> Enum.map(&elem(&1, 0)) |> Enum.min()
+  @spec get_sender_partition_scope(Sender.t()) :: scope()
+  def get_sender_partition_scope(sender) do
+    {scope, _limits} = get_partition_limits(sender)
+    scope
   end
 
   @doc """
-  Returns the bucket capacity configured for the given sender.
+  Returns the number of tokens available for the partition of the given sender.
+  """
+  @spec get_partition_tokens(table(), Sender.t()) :: tokens()
+  def get_partition_tokens(table, sender) do
+    {scope, limits} = get_partition_limits(sender)
+    get_tokens(table, {:partition, scope}, limits) |> Enum.map(&elem(&1, 0)) |> Enum.min()
+  end
 
-  Returns `:infinity` if the sender has no rate limits configured.
+  @doc """
+  Returns the bucket capacity for the given sender.
+
+  Returns `:infinity` if there are no rate limits for the sender.
   """
   @spec get_sender_capacity(Sender.t()) :: tokens()
   def get_sender_capacity(sender) do
-    get_sender_limits(sender)
-    |> Enum.map(fn {_unit, capacity} -> capacity end)
-    |> Enum.min()
+    {_scope, limits} = get_sender_limits(sender)
+    limits |> Enum.map(fn {_unit, capacity} -> capacity end) |> Enum.min()
   end
 
   @doc """
-  Returns the bucket capacity configured for the given adapter module.
+  Returns the bucket capacity for the partition of the given sender.
 
-  Returns `:infinity` if the adapter has no rate limits configured.
+  Returns `:infinity` if there are no rate limits for the partition.
   """
-  @spec get_adapter_capacity(adapter :: atom()) :: tokens()
-  def get_adapter_capacity(adapter) do
-    get_adapter_limits(adapter)
-    |> Enum.map(fn {_unit, capacity} -> capacity end)
-    |> Enum.min()
+  @spec get_partition_capacity(Sender.t()) :: tokens()
+  def get_partition_capacity(sender) do
+    {_scope, limits} = get_partition_limits(sender)
+    limits |> Enum.map(fn {_unit, capacity} -> capacity end) |> Enum.min()
   end
 
   @doc """
-  Consumes the given number of tokens for the given adapter module.
+  Consumes the given number of tokens for the partition of the given sender.
   """
-  @spec consume_adapter_tokens(table(), adapter :: atom(), amount :: integer()) :: :ok | :error
-  def consume_adapter_tokens(table, adapter, amount \\ 1) do
-    id = get_id(adapter)
-    limits = get_adapter_limits(adapter)
-    consume_tokens(table, id, limits, amount)
+  @spec consume_partition_tokens(table(), Sender.t(), amount :: integer()) :: :ok | :error
+  def consume_partition_tokens(table, sender, amount \\ 1) do
+    {scope, limits} = get_partition_limits(sender)
+    consume_tokens(table, {:partition, scope}, limits, amount)
   end
 
   @doc """
@@ -164,28 +167,34 @@ defmodule Keila.Mailings.RateLimiter do
     end
   end
 
-  defp get_id(%{id: id}) when not is_nil(id), do: id
-  defp get_id(term), do: :erlang.phash2(term)
+  defp get_sender_limits(sender = %Sender{config: config}) do
+    adapter = SenderAdapters.get_adapter(config.type)
 
-  defp get_sender_limits(%Sender{config: config}) do
+    case adapter && adapter.sender_rate_limits(sender) do
+      {scope, limits} -> {scope, normalize_limits(limits)}
+      nil -> {sender.id, normalize_limits(get_sender_config_limits(config))}
+    end
+  end
+
+  defp get_sender_config_limits(config) do
     [
       {:hour, config.rate_limit_per_hour},
       {:minute, config.rate_limit_per_minute},
       {:second, config.rate_limit_per_second}
     ]
-    |> Enum.reject(fn {_unit, limit} -> is_nil(limit) end)
-    |> then(fn
-      [] -> [{:second, :infinity}]
-      limits -> limits
-    end)
   end
 
-  defp get_adapter_limits(adapter) do
-    if function_exported?(adapter, :adapter_rate_limit, 0) do
-      adapter.adapter_rate_limit()
-    else
-      []
+  defp get_partition_limits(sender = %Sender{config: config}) do
+    adapter = SenderAdapters.get_adapter(config.type)
+
+    case adapter && adapter.partition_rate_limits(sender) do
+      {scope, limits} -> {scope, normalize_limits(limits)}
+      nil -> {adapter, [{:second, :infinity}]}
     end
+  end
+
+  defp normalize_limits(limits) do
+    limits
     |> Enum.reject(fn {_unit, limit} -> is_nil(limit) end)
     |> then(fn
       [] -> [{:second, :infinity}]

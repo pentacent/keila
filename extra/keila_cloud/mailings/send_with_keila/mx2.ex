@@ -249,19 +249,25 @@ Keila.if_cloud do
       end
     end
 
-    def use_fallback_domain?(%{config: config}) do
-      is_nil(config.swk_domain_verified_at) or is_nil(config.swk_mx2_set_up_at)
+    @doc """
+    Returns `true` if the domain of the sender has been verified and set up in AWS SES.
+    """
+    @spec domain_set_up?(Sender.t()) :: boolean()
+    def domain_set_up?(%{config: config}) do
+      not is_nil(config.swk_domain_verified_at) and not is_nil(config.swk_mx2_set_up_at)
+    end
+
+    def use_fallback_domain?(sender) do
+      not domain_set_up?(sender)
     end
 
     @doc """
-    Returns rate limits based on domain verification status.
+    Returns the global MX2 rate limits.
     """
-    def rate_limit(sender) do
-      if use_fallback_domain?(sender) do
-        [hour: 2500, second: 5]
-      else
-        [hour: 15000, second: 15]
-      end
+    @spec rate_limits() :: keyword()
+    def rate_limits() do
+      Application.get_env(:keila, __MODULE__, [])
+      |> Keyword.get(:rate_limits, [])
     end
 
     @doc """

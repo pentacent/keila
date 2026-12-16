@@ -16,8 +16,8 @@ With Keila you can easily send out newsletter campaigns and create sign-up
 forms.
 
 For smaller newsletters, you can use your own email inbox to send out campaigns.
-For larger newsletter projects, AWS SES, Sendgrid, Mailgun, and Postmark are supported in addition
-to SMTP.
+For larger newsletter projects, AhaSend, Mailgun, Postmark, Sendgrid, and AWS SES are supported in
+addition to SMTP.
 
 ![Screenshot of the Keila campaign editor showing the WYSIWYG editor and the default template](https://www.keila.io/_astro/keila-2024-05-01.BUp8L2VZ.png)
 
