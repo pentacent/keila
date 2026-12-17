@@ -1,0 +1,84 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "can't be blank"
+msgstr "不可為空白"
+
+msgid "has already been taken"
+msgstr "已被使用"
+
+msgid "is invalid"
+msgstr "無效"
+
+msgid "must be accepted"
+msgstr "必須勾選同意"
+
+msgid "has invalid format"
+msgstr "格式不正確"
+
+msgid "has an invalid entry"
+msgstr "包含無效項目"
+
+msgid "is reserved"
+msgstr "為保留值，無法使用"
+
+msgid "does not match confirmation"
+msgstr "與確認內容不符"
+
+msgid "is still associated with this entry"
+msgstr "仍與此項目關聯，無法操作"
+
+msgid "are still associated with this entry"
+msgstr "仍與此項目關聯，無法操作"
+
+msgid "should be %{count} character(s)"
+msgid_plural "should be %{count} character(s)"
+msgstr[0] "長度必須為 %{count} 個字元"
+
+msgid "should have %{count} item(s)"
+msgid_plural "should have %{count} item(s)"
+msgstr[0] "必須包含 %{count} 個項目"
+
+msgid "should be at least %{count} character(s)"
+msgid_plural "should be at least %{count} character(s)"
+msgstr[0] "至少需要 %{count} 個字元"
+
+msgid "should have at least %{count} item(s)"
+msgid_plural "should have at least %{count} item(s)"
+msgstr[0] "至少需要 %{count} 個項目"
+
+msgid "should be at most %{count} character(s)"
+msgid_plural "should be at most %{count} character(s)"
+msgstr[0] "不可超過 %{count} 個字元"
+
+msgid "should have at most %{count} item(s)"
+msgid_plural "should have at most %{count} item(s)"
+msgstr[0] "最多只能包含 %{count} 個項目"
+
+msgid "must be less than %{number}"
+msgstr "必須小於 %{number}"
+
+msgid "must be greater than %{number}"
+msgstr "必須大於 %{number}"
+
+msgid "must be less than or equal to %{number}"
+msgstr "不可大於 %{number}"
+
+msgid "must be greater than or equal to %{number}"
+msgstr "不可小於 %{number}"
+
+msgid "must be equal to %{number}"
+msgstr "必須等於 %{number}"
+
+msgid "must be at least %{offset} seconds in the future"
+msgstr "必須晚於目前時間至少 %{offset} 秒"
