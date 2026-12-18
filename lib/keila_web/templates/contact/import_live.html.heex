@@ -68,6 +68,21 @@
             </fieldset>
           <% end %>
         </div>
+
+        <div>
+          <div class="form-row form-row-checkbox">
+            {checkbox(f, :allow_status_changes,
+              checked: @import_allow_status_changes,
+              class: "appearance-none checked:bg-emerald-600"
+            )}
+            {label(f, :allow_status_changes, gettext("Import contact status"))}
+          </div>
+          <p class="ml-6 mt-1 max-w-md text-sm text-gray-400">
+            {gettext(
+              "Set the status of contacts from the Status column and allow importing unsubscribed/unreachable contacts."
+            )}
+          </p>
+        </div>
       </.form>
     <% @import_total > @import_progress -> %>
       <h2 class="text-xl sm:text-3xl">

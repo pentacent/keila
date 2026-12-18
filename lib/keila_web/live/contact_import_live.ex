@@ -24,7 +24,12 @@ defmodule KeilaWeb.ContactImportLive do
 
   @impl true
   def handle_event("validate", %{"import" => import_options}, socket) do
-    {:noreply, assign(socket, :import_on_conflict, on_conflict(import_options))}
+    socket =
+      socket
+      |> assign(:import_on_conflict, on_conflict(import_options))
+      |> assign(:import_allow_status_changes, allow_status_changes?(import_options))
+
+    {:noreply, socket}
   end
 
   def handle_event("import", %{"import" => import_options}, socket) do
@@ -43,7 +48,8 @@ defmodule KeilaWeb.ContactImportLive do
           Task.async(fn ->
             Keila.Contacts.import_csv(socket.assigns.current_project.id, csv_filename,
               notify: pid,
-              on_conflict: on_conflict(import_options)
+              on_conflict: on_conflict(import_options),
+              allow_status_changes: allow_status_changes?(import_options)
             )
           end)
 
@@ -100,6 +106,7 @@ defmodule KeilaWeb.ContactImportLive do
     |> assign(:import_total, 0)
     |> assign(:import_error, nil)
     |> assign(:import_on_conflict, :merge)
+    |> assign(:import_allow_status_changes, false)
   end
 
   # The custom data choice is only shown while "Update existing contacts" is checked.
@@ -107,4 +114,7 @@ defmodule KeilaWeb.ContactImportLive do
   defp on_conflict(%{"update" => "false"}), do: :ignore
   defp on_conflict(%{"custom_data" => "replace"}), do: :replace
   defp on_conflict(_import_options), do: :merge
+
+  defp allow_status_changes?(import_options),
+    do: import_options["allow_status_changes"] == "true"
 end

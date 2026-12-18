@@ -624,6 +624,49 @@ defmodule Keila.ContactsTest do
   end
 
   @tag :contacts
+  test "Import with allow_status_changes: true updates the contact status", %{project: project} do
+    contact1 = insert!(:contact, project_id: project.id, email: "peter@example.com")
+
+    contact2 =
+      insert!(:contact,
+        project_id: project.id,
+        email: "stewie@example.com",
+        status: :unsubscribed
+      )
+
+    contact3 =
+      insert!(:contact, project_id: project.id, email: "brian@example.com", status: :unreachable)
+
+    assert :ok ==
+             Contacts.import_csv(project.id, "test/keila/contacts/import_status_changes.csv",
+               allow_status_changes: true
+             )
+
+    assert %{status: :unsubscribed} = Contacts.get_contact(contact1.id)
+    assert %{status: :unsubscribed} = Contacts.get_contact(contact2.id)
+    assert %{status: :active} = Contacts.get_contact(contact3.id)
+
+    assert %{status: :unreachable} =
+             Contacts.get_project_contact_by_email(project.id, "lois@example.com")
+
+    assert Enum.any?(
+             Tracking.get_contact_events(contact1.id),
+             &match?(%{type: :status_change, data: %{"status" => "unsubscribed"}}, &1)
+           )
+  end
+
+  @tag :contacts
+  test "Import with allow_status_changes: true rejects unknown statuses", %{project: project} do
+    assert {:error, message} =
+             Contacts.import_csv(project.id, "test/keila/contacts/import_status_invalid.csv",
+               allow_status_changes: true
+             )
+
+    assert message =~ "line 3"
+    assert message =~ "Field status: is invalid"
+  end
+
+  @tag :contacts
   test "custom data is limited to 8 KB", %{project: project} do
     params = params(:contact)
     data = %{"foo" => String.pad_trailing("", 7_000, "bar")}

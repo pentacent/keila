@@ -23,12 +23,19 @@ defmodule Keila.Contacts.Import do
       - `:replace`: replace fields of existing contacts with non-empty cells from the CSV
       - `:merge`: like `:replace`, but the keys of the `data` field are merged into the existing `data`
       - `:ignore`: ignore contacts that already exists on database and will do nothing
+    - `:allow_status_changes`:
+      - `false` (default): rows with a status other than "active" are not imported
+      - `true`: the status of new and existing contacts is set from the Status column
   """
   @spec import_csv(Keila.Projects.Project.id(), String.t(), Keyword.t()) ::
           :ok | {:error, String.t()}
   def import_csv(project_id, filename, opts) do
     notify_pid = Keyword.get(opts, :notify, self())
-    opts = Keyword.put_new(opts, :on_conflict, :replace)
+
+    opts =
+      opts
+      |> Keyword.put_new(:on_conflict, :replace)
+      |> Keyword.put_new(:allow_status_changes, false)
 
     Repo.transaction(
       fn ->
@@ -57,7 +64,7 @@ defmodule Keila.Contacts.Import do
   defp import_csv!(project_id, filename, notify_pid, opts) do
     first_line = read_first_line!(filename)
     parser = determine_parser(first_line)
-    row_function = build_row_function(parser, first_line)
+    row_function = build_row_function(parser, first_line, opts)
 
     lines = read_file_line_count!(filename)
     send(notify_pid, {:contacts_import_progress, 0, lines})
@@ -99,7 +106,7 @@ defmodule Keila.Contacts.Import do
     end
   end
 
-  defp build_row_function(parser, first_line) do
+  defp build_row_function(parser, first_line, opts) do
     headers =
       first_line
       |> parser.parse_string(skip_headers: false)
@@ -116,18 +123,27 @@ defmodule Keila.Contacts.Import do
       ]
       |> Enum.filter(fn {_key, column} -> not is_nil(column) end)
 
+    allow_status_changes? = Keyword.fetch!(opts, :allow_status_changes)
+
     fn row ->
       params =
         columns
         |> Map.new(fn {key, column} -> {key, Enum.at(row, column)} end)
         |> Map.update(:data, nil, &update_data_param/1)
 
-      if contact_not_active?(params) do
-        nil
-      else
-        params
-        |> Map.delete(:status)
-        |> remove_empty_fields()
+      cond do
+        allow_status_changes? ->
+          params
+          |> normalize_status()
+          |> remove_empty_fields()
+
+        contact_not_active?(params) ->
+          nil
+
+        true ->
+          params
+          |> Map.delete(:status)
+          |> remove_empty_fields()
       end
     end
   end
@@ -144,6 +160,11 @@ defmodule Keila.Contacts.Import do
   end
 
   defp update_data_param(_), do: nil
+
+  defp normalize_status(params = %{status: status}) when is_binary(status),
+    do: %{params | status: status |> String.trim() |> String.downcase()}
+
+  defp normalize_status(params), do: params
 
   # If the :status column is present, it must be "active"
   defp contact_not_active?(row)
@@ -273,6 +294,7 @@ defmodule Keila.Contacts.Import do
   defp create_contact!(params, line, project_id) do
     params
     |> Contact.creation_changeset(project_id)
+    |> Contact.update_status_changeset(params)
     |> Ecto.Changeset.apply_action(:insert)
     |> case do
       {:ok, contact} -> contact
@@ -282,7 +304,11 @@ defmodule Keila.Contacts.Import do
 
   defp get_replace_action!(contact, params, line) do
     params = without_identical_email(params, contact)
-    changeset = Contact.update_changeset(contact, params)
+
+    changeset =
+      contact
+      |> Contact.update_changeset(params)
+      |> Contact.update_status_changeset(params)
 
     cond do
       not changeset.valid? -> raise ImportError.invalid_row(changeset, line)
@@ -374,7 +400,7 @@ defmodule Keila.Contacts.Import do
     updates = for {:update, contact, changes} <- actions, do: {contact, changes}
     updated_contact_ids = update_contacts(updates, project_id)
 
-    log_import_events(new_contact_ids ++ updated_contact_ids)
+    log_import_events(new_contact_ids ++ updated_contact_ids, updates)
   rescue
     e in Postgrex.Error ->
       {_params, first_line} = List.first(rows)
@@ -406,7 +432,7 @@ defmodule Keila.Contacts.Import do
     entries =
       Enum.map(contacts, fn contact ->
         contact
-        |> Map.take([:email, :external_id, :first_name, :last_name, :data])
+        |> Map.take([:email, :external_id, :first_name, :last_name, :data, :status])
         |> Map.merge(%{
           project_id: {:placeholder, :project_id},
           inserted_at: {:placeholder, :now},
@@ -452,9 +478,14 @@ defmodule Keila.Contacts.Import do
     end)
   end
 
-  defp log_import_events(contact_ids) do
-    contact_ids
-    |> Enum.map(&%{type: :import, contact_id: &1, data: %{}})
-    |> Keila.Tracking.log_events()
+  defp log_import_events(contact_ids, updates) do
+    import_events = Enum.map(contact_ids, &%{type: :import, contact_id: &1, data: %{}})
+
+    status_change_events =
+      for {contact, %{status: status}} <- updates do
+        %{type: :status_change, contact_id: contact.id, data: %{"status" => to_string(status)}}
+      end
+
+    Keila.Tracking.log_events(import_events ++ status_change_events)
   end
 end

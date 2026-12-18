@@ -190,6 +190,38 @@ defmodule KeilaWeb.ContactControllerTest do
   end
 
   @tag :contact_controller
+  test "LV /projects/:p_id/import CSV upload with unsubscribed contacts", %{conn: conn} do
+    {conn, project} = with_login_and_project(conn)
+
+    conn = get(conn, Routes.contact_path(conn, :import, project.id))
+    {:ok, lv, _html} = live(conn)
+
+    import_file = "test/keila/contacts/import_status_changes.csv"
+
+    csv =
+      file_input(lv, "#import-form", :csv, [
+        %{
+          last_modified: 1_594_171_879_000,
+          name: "import.csv",
+          content: File.read!(import_file),
+          size: File.stat!(import_file).size,
+          type: "text/csv"
+        }
+      ])
+
+    assert render_upload(csv, "import.csv") =~ "100%"
+
+    lv
+    |> element("#import-form")
+    |> render_submit(%{csv: csv, import: %{allow_status_changes: "true"}})
+
+    assert await_import(lv) =~ "You have successfully imported 4 contacts!"
+
+    assert %{status: :unsubscribed} =
+             Keila.Contacts.get_project_contact_by_email(project.id, "peter@example.com")
+  end
+
+  @tag :contact_controller
   test "GET /projects/:p_id/export CSV export single contact", %{conn: conn} do
     {conn, project} = with_login_and_project(conn)
     contact = insert!(:contact, project_id: project.id, data: %{"age" => 42})

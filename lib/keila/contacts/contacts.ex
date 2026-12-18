@@ -255,6 +255,9 @@ defmodule Keila.Contacts do
     - `:replace` - Fields with a value in the CSV file are replaced.
     - `:merge` - Like `:replace`, but the keys of the `data` field are merged into the existing `data`.
     - `:ignore` - Existing Contacts are not changed.
+  - `:allow_status_changes` - When `true`, the status of new and existing Contacts is set
+    from the Status column. Otherwise, rows with a status other than "active" are skipped.
+    Defaults to `false`.
   """
   @spec import_csv(Keila.Projects.Project.id(), String.t(), Keyword.t()) ::
           :ok | {:error, String.t()}
