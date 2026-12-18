@@ -118,7 +118,7 @@ msgstr "Регистрация"
 msgid "Type in the shared sender name to confirm its deletion:"
 msgstr "Въведете името на общия подател, за да потвърдите изтриването му:"
 
-#: lib/keila_web/templates/user_admin/index.html.heex:77
+#: lib/keila_web/templates/user_admin/index.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Login as"
 msgstr "Вход като"

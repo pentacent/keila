@@ -121,7 +121,7 @@ msgstr "Regisztráció"
 msgid "Type in the shared sender name to confirm its deletion:"
 msgstr "A törlés megerősítéséhez írja be a megosztott feladó nevét:"
 
-#: lib/keila_web/templates/user_admin/index.html.heex:77
+#: lib/keila_web/templates/user_admin/index.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Login as"
 msgstr "Bejelentkezés mint"

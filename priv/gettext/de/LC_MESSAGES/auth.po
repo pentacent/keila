@@ -20,12 +20,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.0.1\n"
 
-#: lib/keila_web/controllers/auth_controller.ex:90
+#: lib/keila_web/controllers/auth_controller.ex:91
 #, elixir-autogen, elixir-format
 msgid "Activation required"
 msgstr "Aktivierung erforderlich"
 
-#: lib/keila_web/controllers/auth_controller.ex:78
+#: lib/keila_web/controllers/auth_controller.ex:79
 #, elixir-autogen, elixir-format
 msgid "Activation successful"
 msgstr "Aktivierung erfolgreich"
@@ -99,29 +99,29 @@ msgstr "Falls ein Account für %{email} registriert ist, haben wir dir eine Best
 msgid "It seems like your link has expired or is invalid."
 msgstr "Dieser Link ist abgelaufen oder ungültig."
 
-#: lib/keila_web/controllers/account_controller.ex:42
+#: lib/keila_web/controllers/account_controller.ex:44
 #, elixir-autogen, elixir-format
 msgid "Manage Account"
 msgstr "Account verwalten"
 
-#: lib/keila_web/controllers/account_controller.ex:18
+#: lib/keila_web/controllers/account_controller.ex:20
 #, elixir-autogen, elixir-format
 msgid "New password saved."
 msgstr "Neues Passwort gespeichert."
 
-#: lib/keila_web/controllers/auth_controller.ex:235
+#: lib/keila_web/controllers/auth_controller.ex:246
 #, elixir-autogen, elixir-format
 msgid "Not found"
 msgstr "Nicht gefunden"
 
-#: lib/keila_web/controllers/auth_controller.ex:132
-#: lib/keila_web/controllers/auth_controller.ex:159
-#: lib/keila_web/controllers/auth_controller.ex:192
+#: lib/keila_web/controllers/auth_controller.ex:137
+#: lib/keila_web/controllers/auth_controller.ex:164
+#: lib/keila_web/controllers/auth_controller.ex:195
 #, elixir-autogen, elixir-format
 msgid "Password reset"
 msgstr "Passwort-Zurücksetzung"
 
-#: lib/keila_web/controllers/auth_controller.ex:179
+#: lib/keila_web/controllers/auth_controller.ex:182
 #, elixir-autogen, elixir-format
 msgid "Password reset successful"
 msgstr "Passwort erfolgreich zurückgesetzt"
@@ -141,9 +141,9 @@ msgstr "Bitte bestätige deine E-Mail"
 msgid "Please activate your account first."
 msgstr "Bitte aktiviere erst noch deinen Account"
 
-#: lib/keila_web/controllers/auth_controller.ex:45
-#: lib/keila_web/controllers/auth_controller.ex:149
-#: lib/keila_web/controllers/public_form_controller.ex:64
+#: lib/keila_web/controllers/auth_controller.ex:46
+#: lib/keila_web/controllers/auth_controller.ex:154
+#: lib/keila_web/controllers/public_form_controller.ex:67
 #, elixir-autogen, elixir-format
 msgid "Please complete the captcha."
 msgstr "Bitte löse das Captcha."
@@ -158,7 +158,7 @@ msgstr "Aktivierungs-Link erneut senden"
 msgid "Reset your password."
 msgstr "Setze dein Passwort zurück."
 
-#: lib/keila_web/controllers/auth_controller.ex:215
+#: lib/keila_web/controllers/auth_controller.ex:225
 #: lib/keila_web/templates/auth/login.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Sign in"
@@ -174,12 +174,12 @@ msgstr "Logge dich hier mit deiner E-Mail-Adresse und deinem Passwort ein."
 msgid "Sign in."
 msgstr "Einloggen."
 
-#: lib/keila_web/controllers/auth_controller.ex:59
+#: lib/keila_web/controllers/auth_controller.ex:60
 #, elixir-autogen, elixir-format
 msgid "Sign up"
 msgstr "Registrieren"
 
-#: lib/keila_web/controllers/auth_controller.ex:34
+#: lib/keila_web/controllers/auth_controller.ex:35
 #, elixir-autogen, elixir-format
 msgid "Sign up successful"
 msgstr "Registrierung erfolgreich"
