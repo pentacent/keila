@@ -118,7 +118,7 @@ msgstr "Anmeldung"
 msgid "Type in the shared sender name to confirm its deletion:"
 msgstr "Gib den Namen des gemeinsamen Absenders ein, um seine Löschung zu bestätigen:"
 
-#: lib/keila_web/templates/user_admin/index.html.heex:77
+#: lib/keila_web/templates/user_admin/index.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Login as"
 msgstr "Anmelden als"

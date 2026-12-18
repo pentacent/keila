@@ -89,7 +89,7 @@ msgid "New Shared Sender"
 msgstr ""
 
 #: lib/keila_web/templates/shared_sender_admin/edit.html.heex:51
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Shared Sender Name"
 msgstr ""
 
@@ -118,7 +118,7 @@ msgstr ""
 msgid "Type in the shared sender name to confirm its deletion:"
 msgstr ""
 
-#: lib/keila_web/templates/user_admin/index.html.heex:77
+#: lib/keila_web/templates/user_admin/index.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Login as"
 msgstr ""

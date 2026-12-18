@@ -7,10 +7,6 @@
 </div>
 
 <div class="container flex-col">
-  <h2 class="text-2xl mb-4 font-light">
-    {gettext("Import")}
-  </h2>
-
   <%= cond do %>
     <% @import_total == 0 -> %>
       <.form
@@ -40,12 +36,52 @@
           </button>
         <% end %>
 
-        <div class="form-row form-row-checkbox">
-          {checkbox(f, :replace,
-            checked: @import_replace,
-            class: "appearance-none checked:bg-emerald-600"
-          )}
-          {label(f, :replace, gettext("Replace duplicates"))}
+        <div>
+          <div class="form-row form-row-checkbox">
+            {checkbox(f, :update,
+              checked: @import_on_conflict != :ignore,
+              class: "appearance-none checked:bg-emerald-600"
+            )}
+            {label(f, :update, gettext("Update existing contacts"))}
+          </div>
+
+          <%= if @import_on_conflict != :ignore do %>
+            <fieldset class="ml-6 mt-2">
+              <div class="form-row form-row-checkbox">
+                {radio_button(f, :custom_data, "merge",
+                  checked: @import_on_conflict == :merge,
+                  class: "appearance-none checked:bg-emerald-600"
+                )}
+                <label for={input_id(f, :custom_data, "merge")}>
+                  {gettext("Merge custom data")}
+                </label>
+              </div>
+              <div class="form-row form-row-checkbox">
+                {radio_button(f, :custom_data, "replace",
+                  checked: @import_on_conflict == :replace,
+                  class: "appearance-none checked:bg-emerald-600"
+                )}
+                <label for={input_id(f, :custom_data, "replace")}>
+                  {gettext("Replace custom data")}
+                </label>
+              </div>
+            </fieldset>
+          <% end %>
+        </div>
+
+        <div>
+          <div class="form-row form-row-checkbox">
+            {checkbox(f, :allow_status_changes,
+              checked: @import_allow_status_changes,
+              class: "appearance-none checked:bg-emerald-600"
+            )}
+            {label(f, :allow_status_changes, gettext("Import contact status"))}
+          </div>
+          <p class="ml-6 mt-1 max-w-md text-sm text-gray-400">
+            {gettext(
+              "Set the status of contacts from the Status column and allow importing unsubscribed/unreachable contacts."
+            )}
+          </p>
         </div>
       </.form>
     <% @import_total > @import_progress -> %>

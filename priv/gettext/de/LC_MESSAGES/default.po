@@ -33,6 +33,8 @@ msgstr "%{remaining} / %{total} E-Mails verbleibend"
 msgid "(optional)"
 msgstr "(optional)"
 
+#: lib/keila_web/templates/sender/_ahasend_config.html.heex:11
+#: lib/keila_web/templates/sender/_ahasend_config.html.heex:23
 #: lib/keila_web/templates/sender/_mailgun_config.html.heex:25
 #: lib/keila_web/templates/sender/_mailgun_config.html.heex:37
 #: lib/keila_web/templates/sender/_postmark_config.html.heex:4
@@ -94,7 +96,7 @@ msgstr "Begrüßung mit Vornamen"
 msgid "You can get started by trying one of these examples:"
 msgstr "Hier sind einige Beispiele:"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:77
+#: lib/keila_web/templates/contact/import_live.html.heex:113
 #, elixir-autogen, elixir-format
 msgid "Back to Contacts overview"
 msgstr "Zurück zur Kontaktübersicht"
@@ -104,7 +106,7 @@ msgstr "Zurück zur Kontaktübersicht"
 msgid "Back to your project"
 msgstr "Zurück zum Projekt"
 
-#: lib/keila_web/views/template_view.ex:49
+#: lib/keila_web/views/template_view.ex:97
 #, elixir-autogen, elixir-format
 msgid "Background"
 msgstr "Hintergrund"
@@ -137,8 +139,8 @@ msgstr "Button-URL"
 msgid "Button label"
 msgstr "Button-Text"
 
-#: lib/keila_web/controllers/campaign_controller.ex:24
-#: lib/keila_web/templates/campaign/index.html.heex:4
+#: lib/keila_web/controllers/campaign_controller.ex:30
+#: lib/keila_web/templates/campaign/index_live.html.heex:4
 #: lib/keila_web/templates/layout/_menu.html.heex:122
 #: lib/keila_web/templates/project/show.html.heex:36
 #, elixir-autogen, elixir-format
@@ -184,6 +186,8 @@ msgstr "Kampagnen, die mit diesem Sender verknüpft sind, werden nicht gelöscht
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#: lib/keila_web/templates/sender/_ahasend_config.html.heex:26
+#: lib/keila_web/templates/sender/_ahasend_config.html.heex:55
 #: lib/keila_web/templates/sender/_mailgun_config.html.heex:40
 #: lib/keila_web/templates/sender/_postmark_config.html.heex:19
 #: lib/keila_web/templates/sender/_sendgrid_config.html.heex:19
@@ -203,19 +207,19 @@ msgstr "Passwort ändern"
 msgid "Click rate"
 msgstr "Klickrate"
 
-#: lib/keila_web/live/campaign_stats_live.ex:78
+#: lib/keila_web/live/campaign_stats_live.ex:84
 #: lib/keila_web/templates/campaign/stats_live.html.heex:381
 #, elixir-autogen, elixir-format
 msgid "Clicks"
 msgstr "Klicks"
 
-#: lib/keila_web/templates/campaign/index.html.heex:58
-#: lib/keila_web/templates/template/index.html.heex:35
+#: lib/keila_web/templates/campaign/index_live.html.heex:122
+#: lib/keila_web/templates/template/index.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "Clone"
 msgstr "Duplizieren"
 
-#: lib/keila_web/controllers/campaign_controller.ex:186
+#: lib/keila_web/controllers/campaign_controller.ex:198
 #: lib/keila_web/templates/campaign/clone.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Clone Campaign"
@@ -237,7 +241,7 @@ msgstr "Menü schließen"
 msgid "Close preview"
 msgstr "Vorschau schließen"
 
-#: lib/keila_web/templates/form/edit_live.html.heex:868
+#: lib/keila_web/templates/form/edit_live.html.heex:864
 #, elixir-autogen, elixir-format
 msgid "Code copied to clipboard."
 msgstr "Der Code wurde in die Zwischenablage kopiert."
@@ -247,12 +251,12 @@ msgstr "Der Code wurde in die Zwischenablage kopiert."
 msgid "Confirm Contact Deletion"
 msgstr "Löschung von Kontakten bestätigen"
 
-#: lib/keila_web/controllers/form_controller.ex:77
+#: lib/keila_web/controllers/form_controller.ex:61
 #, elixir-autogen, elixir-format
 msgid "Confirm Form Deletion"
 msgstr "Löschung von Formularen bestätigen"
 
-#: lib/keila_web/controllers/template_controller.ex:163
+#: lib/keila_web/controllers/template_controller.ex:142
 #, elixir-autogen, elixir-format
 msgid "Confirm Template Deletion"
 msgstr "Löschung von Templates bestätigen"
@@ -262,7 +266,7 @@ msgstr "Löschung von Templates bestätigen"
 msgid "Confirm User Deletion"
 msgstr "Löschung des Nutzers bestätigen"
 
-#: lib/keila_web/controllers/campaign_controller.ex:295
+#: lib/keila_web/controllers/campaign_controller.ex:309
 #, elixir-autogen, elixir-format
 msgid "Confirm campaign Deletion"
 msgstr "Löschung von Kampagnen bestätigen"
@@ -360,7 +364,7 @@ msgstr "Erstelle dein erstes Template"
 msgid "Date"
 msgstr "Datum"
 
-#: lib/keila_web/views/template_view.ex:55
+#: lib/keila_web/views/template_view.ex:103
 #, elixir-autogen, elixir-format
 msgid "Decoration"
 msgstr "Dekoration"
@@ -368,7 +372,7 @@ msgstr "Dekoration"
 #: lib/keila_web/templates/campaign/_settings_dialog.html.heex:106
 #: lib/keila_web/templates/campaign/new.html.heex:169
 #: lib/keila_web/views/email_dialog_view.ex:31
-#: lib/keila_web/views/template_view.ex:81
+#: lib/keila_web/views/template_view.ex:129
 #, elixir-autogen, elixir-format
 msgid "Default"
 msgstr "Standard"
@@ -522,19 +526,19 @@ msgstr "Mustermann"
 msgid "Don’t have an account?"
 msgstr "Noch keinen Account?"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:142
-#: lib/keila_web/templates/contact/import_live.html.heex:163
-#: lib/keila_web/templates/contact/import_live.html.heex:182
+#: lib/keila_web/templates/contact/import_live.html.heex:178
+#: lib/keila_web/templates/contact/import_live.html.heex:199
+#: lib/keila_web/templates/contact/import_live.html.heex:218
 #, elixir-autogen, elixir-format
 msgid "Download template"
 msgstr "Vorlage herunterladen"
 
-#: lib/keila_web/templates/campaign/index.html.heex:66
+#: lib/keila_web/templates/campaign/index_live.html.heex:106
 #: lib/keila_web/templates/email_editor/_block_editor.html.heex:66
 #: lib/keila_web/templates/form/edit_live.html.heex:266
 #: lib/keila_web/templates/form/index.html.heex:41
 #: lib/keila_web/templates/segment/index.html.heex:32
-#: lib/keila_web/templates/template/index.html.heex:42
+#: lib/keila_web/templates/template/index.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -576,8 +580,8 @@ msgstr "Diese Kampagne bearbeiten"
 
 #: extra/keila_cloud_web/templates/cloud_partner/new.html.heex:31
 #: extra/keila_cloud_web/templates/cloud_sender/create_live.html.heex:42
-#: lib/keila/contacts/contacts.ex:317
-#: lib/keila_web/live/segment_edit_live.ex:9
+#: lib/keila/contacts/contacts.ex:325
+#: lib/keila_web/live/segment_edit_live.ex:12
 #: lib/keila_web/templates/account/edit.html.heex:48
 #: lib/keila_web/templates/auth/register.html.heex:17
 #: lib/keila_web/templates/auth/reset.html.heex:15
@@ -592,7 +596,9 @@ msgstr "Diese Kampagne bearbeiten"
 msgid "Email"
 msgstr "E-Mail"
 
-#: lib/keila/contacts/import.ex:223
+#: lib/keila/contacts/import_error.ex:18
+#: lib/keila/contacts/import_error.ex:27
+#: lib/keila/contacts/import_error.ex:75
 #, elixir-autogen, elixir-format
 msgid "Field %{field}: %{message}"
 msgstr "Feld %{field}: %{message}"
@@ -608,8 +614,8 @@ msgid "Fine print"
 msgstr "Kleingedrucktes"
 
 #: extra/keila_cloud_web/templates/cloud_account/_user_name.html.heex:24
-#: lib/keila/contacts/contacts.ex:325
-#: lib/keila_web/live/segment_edit_live.ex:10
+#: lib/keila/contacts/contacts.ex:333
+#: lib/keila_web/live/segment_edit_live.ex:13
 #: lib/keila_web/templates/contact/_list.html.heex:32
 #: lib/keila_web/templates/contact/delete.html.heex:25
 #: lib/keila_web/templates/contact/edit.html.heex:77
@@ -619,17 +625,17 @@ msgstr "Kleingedrucktes"
 msgid "First name"
 msgstr "Vorname"
 
-#: lib/keila_web/views/template_view.ex:51
+#: lib/keila_web/views/template_view.ex:99
 #, elixir-autogen, elixir-format
 msgid "Font"
 msgstr "Schriftart"
 
-#: lib/keila_web/views/template_view.ex:53
+#: lib/keila_web/views/template_view.ex:101
 #, elixir-autogen, elixir-format
 msgid "Font style"
 msgstr "Schrift-Stil"
 
-#: lib/keila_web/views/template_view.ex:54
+#: lib/keila_web/views/template_view.ex:102
 #, elixir-autogen, elixir-format
 msgid "Font weight"
 msgstr "Schriftstärke"
@@ -639,7 +645,7 @@ msgstr "Schriftstärke"
 msgid "For best results, choose an image that is 600px wide."
 msgstr "Idealerweise sollte ein 600px breites Bild ausgewählt werden."
 
-#: lib/keila_web/controllers/form_controller.ex:15
+#: lib/keila_web/controllers/form_controller.ex:14
 #: lib/keila_web/templates/form/index.html.heex:4
 #: lib/keila_web/templates/layout/_menu.html.heex:95
 #: lib/keila_web/templates/project/show.html.heex:69
@@ -686,7 +692,7 @@ msgstr "Wenn du dein Passwort vergessen hast, kannst du eine E-Mail zur Zurücks
 #: lib/keila_web/templates/email_editor/_block_editor.html.heex:63
 #: lib/keila_web/templates/email_editor/_markdown_editor.html.heex:12
 #: lib/keila_web/templates/email_editor/_wysiwyg_editor.html.heex:74
-#: lib/keila_web/views/template_view.ex:50
+#: lib/keila_web/views/template_view.ex:98
 #, elixir-autogen, elixir-format
 msgid "Image"
 msgstr "Bild"
@@ -728,7 +734,7 @@ msgstr "Bild einfügen"
 msgid "Insert Link"
 msgstr "Link einfügen"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:92
+#: lib/keila_web/templates/contact/import_live.html.heex:128
 #, elixir-autogen, elixir-format
 msgid "Instructions"
 msgstr "Anleitung"
@@ -761,8 +767,8 @@ msgid "Jane"
 msgstr "Erika"
 
 #: extra/keila_cloud_web/templates/cloud_account/_user_name.html.heex:30
-#: lib/keila/contacts/contacts.ex:333
-#: lib/keila_web/live/segment_edit_live.ex:11
+#: lib/keila/contacts/contacts.ex:341
+#: lib/keila_web/live/segment_edit_live.ex:14
 #: lib/keila_web/templates/contact/_list.html.heex:42
 #: lib/keila_web/templates/contact/delete.html.heex:26
 #: lib/keila_web/templates/contact/edit.html.heex:81
@@ -845,7 +851,7 @@ msgstr "Mein Kampagnen-Betreff"
 msgid "My Keila Project"
 msgstr "Mein Keila-Projekt"
 
-#: lib/keila/contacts/contacts.ex:309
+#: lib/keila/contacts/contacts.ex:317
 #, elixir-autogen, elixir-format
 msgid "My New Form"
 msgstr "Mein neues Formular"
@@ -878,7 +884,7 @@ msgstr "Mein neues Template"
 msgid "Name"
 msgstr "Name"
 
-#: lib/keila_web/controllers/campaign_controller.ex:81
+#: lib/keila_web/controllers/campaign_controller.ex:93
 #: lib/keila_web/templates/campaign/new.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "New Campaign"
@@ -1045,13 +1051,13 @@ msgstr "Speichern"
 msgid "Schedule"
 msgstr "Planen"
 
-#: lib/keila_web/templates/campaign/index.html.heex:38
+#: lib/keila_web/templates/campaign/index_live.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Scheduled for:"
 msgstr "Geplant für:"
 
 #: lib/keila_web/templates/component/file_manager_live.html.heex:12
-#: lib/keila_web/templates/contact/import_live.html.heex:29
+#: lib/keila_web/templates/contact/import_live.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "Select a file"
 msgstr "Datei auswählen"
@@ -1086,7 +1092,7 @@ msgstr "Sender"
 msgid "Sending Quota"
 msgstr "Sendekontingent"
 
-#: lib/keila_web/templates/campaign/index.html.heex:30
+#: lib/keila_web/templates/campaign/index_live.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Sent at:"
 msgstr "Gesendet:"
@@ -1141,12 +1147,12 @@ msgstr "Signatur"
 msgid "Signature links"
 msgstr "Signatur-Links"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:39
+#: lib/keila_web/templates/contact/import_live.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Start Import"
 msgstr "Jetzt importieren"
 
-#: lib/keila_web/templates/campaign/index.html.heex:74
+#: lib/keila_web/templates/campaign/index_live.html.heex:114
 #, elixir-autogen, elixir-format
 msgid "Stats"
 msgstr "Statistiken"
@@ -1178,7 +1184,7 @@ msgstr "Absenden"
 msgid "Templates"
 msgstr "Templates"
 
-#: lib/keila_web/views/template_view.ex:48
+#: lib/keila_web/views/template_view.ex:96
 #, elixir-autogen, elixir-format
 msgid "Text color"
 msgstr "Textfarbe"
@@ -1194,7 +1200,7 @@ msgstr "Kampagnen-Typ"
 msgid "Text only"
 msgstr "Nur Text"
 
-#: lib/keila/contacts/contacts.ex:312
+#: lib/keila/contacts/contacts.ex:320
 #, elixir-autogen, elixir-format
 msgid "Thank you for signing up!"
 msgstr "Danke für deine Anmeldung!"
@@ -1221,7 +1227,7 @@ msgstr "Danke!"
 msgid "Thanks for trying out Keila!"
 msgstr "Danke dass du Keila ausprobierst!"
 
-#: lib/keila/contacts/import.ex:42
+#: lib/keila/contacts/import.ex:52
 #, elixir-autogen, elixir-format
 msgid "The file you provided could not be processed."
 msgstr "Die hochgeladene Datei konnte nicht verarbeitet werden."
@@ -1231,7 +1237,7 @@ msgstr "Die hochgeladene Datei konnte nicht verarbeitet werden."
 msgid "The local sender adapter is useful for testing during development. Inspect its mailbox at: %{url}"
 msgstr "Der lokale Sender-Adapter ist für Entwicklungszwecke nützlich. Du kannst die Mailbox hier einsehen: %{url}"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:83
+#: lib/keila_web/templates/contact/import_live.html.heex:119
 #, elixir-autogen, elixir-format
 msgid "There was an error importing your contacts."
 msgstr "Beim Importieren der Kontakte ist ein Fehler aufgetreten."
@@ -1314,8 +1320,7 @@ msgstr "Nicht-numerierte Liste"
 msgid "Unschedule"
 msgstr "Versenden abbrechen"
 
-#: lib/keila_web/controllers/public_form_controller.ex:210
-#: lib/keila_web/controllers/public_form_controller.ex:231
+#: lib/keila_web/controllers/public_form_controller.ex:199
 #, elixir-autogen, elixir-format
 msgid "Unsubscribe"
 msgstr "Abmelden"
@@ -1325,10 +1330,10 @@ msgstr "Abmelden"
 msgid "Update password"
 msgstr "Passwort aktualisieren"
 
-#: lib/keila_web/templates/campaign/index.html.heex:45
+#: lib/keila_web/templates/campaign/index_live.html.heex:96
 #: lib/keila_web/templates/form/index.html.heex:26
 #: lib/keila_web/templates/segment/index.html.heex:26
-#: lib/keila_web/templates/template/index.html.heex:26
+#: lib/keila_web/templates/template/index.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Updated at:"
 msgstr "Aktualisiert:"
@@ -1348,7 +1353,7 @@ msgstr "Willkommen bei Keila!"
 msgid "You have been unsubscribed from this list."
 msgstr "Du hast dich von dieser Liste abgemeldet."
 
-#: lib/keila_web/templates/contact/import_live.html.heex:71
+#: lib/keila_web/templates/contact/import_live.html.heex:107
 #, elixir-autogen, elixir-format
 msgid "You have successfully imported %{number} contacts!"
 msgstr "Import von %{number} Kontakten erfolgreich!"
@@ -1379,7 +1384,7 @@ msgstr "Passwort erfolgreich geändert!"
 msgid "hello@example.org"
 msgstr "hallo@example.org"
 
-#: lib/keila_web/views/template_view.ex:122
+#: lib/keila_web/views/template_view.ex:170
 #, elixir-autogen, elixir-format
 msgid "italic"
 msgstr "kursiv"
@@ -1394,12 +1399,12 @@ msgstr "mail.example.org"
 msgid "newsletter@example.org"
 msgstr "newsletter@example.org"
 
-#: lib/keila_web/views/template_view.ex:136
+#: lib/keila_web/views/template_view.ex:184
 #, elixir-autogen, elixir-format
 msgid "none"
 msgstr "nicht ausgewählt"
 
-#: lib/keila_web/views/template_view.ex:121
+#: lib/keila_web/views/template_view.ex:169
 #, elixir-autogen, elixir-format
 msgid "normal"
 msgstr "normal"
@@ -1409,12 +1414,12 @@ msgstr "normal"
 msgid "subscriber@example.com"
 msgstr "subscriber@example.com"
 
-#: lib/keila_web/views/template_view.ex:137
+#: lib/keila_web/views/template_view.ex:185
 #, elixir-autogen, elixir-format
 msgid "underlined"
 msgstr "unterstrichen"
 
-#: lib/keila/contacts/import.ex:226
+#: lib/keila/contacts/import_error.ex:77
 #, elixir-autogen, elixir-format
 msgid "unknown data error"
 msgstr "Unbekannter Datenfehler"
@@ -1429,7 +1434,7 @@ msgstr "Unbekannter Datenfehler"
 msgid "you@keila.io"
 msgstr "du@keila.io"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:130
+#: lib/keila_web/templates/contact/import_live.html.heex:166
 #, elixir-autogen, elixir-format
 msgid "1. Download the template.\n2. Fill in the template in the same way that the sample data is filled in.\n3. Click on *File*, then *Save as*.\n    Select _CSV UTF-8 (comma delimited) (*.csv)_ and save the file.\n"
 msgstr ""
@@ -1438,7 +1443,7 @@ msgstr ""
 "3. Klicke auf *Datei*, dann *Speichern unter*.\n"
 "   Wähle _CSV UTF-8 (kommagetrennt) (*.csv)_ und speichere die Datei.\n"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:169
+#: lib/keila_web/templates/contact/import_live.html.heex:205
 #, elixir-autogen, elixir-format
 msgid "1. Download the template.\n2. Fill in the template in the same way that the sample data is filled in.\n3. In order to successfully import contacts, your CSV file needs be RFC 4180 compliant:\n    - Comma-separated\n    - UTF-8 encoding\n"
 msgstr ""
@@ -1527,7 +1532,7 @@ msgstr "Erstelle ansprechende Designs und Kampagnen!"
 msgid "Create form"
 msgstr "Neues Formular"
 
-#: lib/keila_web/templates/campaign/index.html.heex:9
+#: lib/keila_web/templates/campaign/index_live.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Create new campaign"
 msgstr "Neue Kampagne"
@@ -1563,7 +1568,6 @@ msgstr ""
 "Wenn du erst etwas herumprobieren möchtest, kannst du neue Kontakte auch manuell erstellen.\n"
 "\n"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:11
 #: lib/keila_web/templates/contact/index.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Import"
@@ -1607,7 +1611,7 @@ msgstr "Neuen Kontakt erstellen"
 msgid "Must have at least 10 characters."
 msgstr "Muss mindestens 10 Zeichen haben."
 
-#: lib/keila_web/templates/contact/import_live.html.heex:97
+#: lib/keila_web/templates/contact/import_live.html.heex:133
 #, elixir-autogen, elixir-format
 msgid "Please follow the **exact** instructions on this page.\nIncorrectly formatted files can not be imported.\n"
 msgstr ""
@@ -1761,12 +1765,12 @@ msgstr "Neues Segment"
 msgid "Create your first segment"
 msgstr "Erstelle dein erstes Segment"
 
-#: lib/keila_web/live/segment_edit_live.ex:13
+#: lib/keila_web/live/segment_edit_live.ex:16
 #, elixir-autogen, elixir-format
 msgid "Custom data"
 msgstr "Benutzerdefinierte Daten"
 
-#: lib/keila_web/live/segment_edit_live.ex:8
+#: lib/keila_web/live/segment_edit_live.ex:11
 #, elixir-autogen, elixir-format
 msgid "Date added"
 msgstr "Anmeldedatum"
@@ -1866,47 +1870,47 @@ msgstr ""
 msgid "edit"
 msgstr "Bearbeiten"
 
-#: lib/keila_web/live/segment_edit_live.ex:23
-#: lib/keila_web/live/segment_edit_live.ex:39
-#: lib/keila_web/live/segment_edit_live.ex:47
+#: lib/keila_web/live/segment_edit_live.ex:26
+#: lib/keila_web/live/segment_edit_live.ex:42
+#: lib/keila_web/live/segment_edit_live.ex:50
 #, elixir-autogen, elixir-format
 msgid "ends with"
 msgstr "endet auf"
+
+#: lib/keila_web/live/segment_edit_live.ex:27
+#: lib/keila_web/live/segment_edit_live.ex:43
+#: lib/keila_web/live/segment_edit_live.ex:51
+#, elixir-autogen, elixir-format
+msgid "includes"
+msgstr "beinhaltet"
+
+#: lib/keila_web/live/segment_edit_live.ex:31
+#: lib/keila_web/live/segment_edit_live.ex:35
+#, elixir-autogen, elixir-format
+msgid "is after"
+msgstr "ist nach"
+
+#: lib/keila_web/live/segment_edit_live.ex:30
+#: lib/keila_web/live/segment_edit_live.ex:34
+#, elixir-autogen, elixir-format
+msgid "is before"
+msgstr "ist vor"
 
 #: lib/keila_web/live/segment_edit_live.ex:24
 #: lib/keila_web/live/segment_edit_live.ex:40
 #: lib/keila_web/live/segment_edit_live.ex:48
 #, elixir-autogen, elixir-format
-msgid "includes"
-msgstr "beinhaltet"
-
-#: lib/keila_web/live/segment_edit_live.ex:28
-#: lib/keila_web/live/segment_edit_live.ex:32
-#, elixir-autogen, elixir-format
-msgid "is after"
-msgstr "ist nach"
-
-#: lib/keila_web/live/segment_edit_live.ex:27
-#: lib/keila_web/live/segment_edit_live.ex:31
-#, elixir-autogen, elixir-format
-msgid "is before"
-msgstr "ist vor"
-
-#: lib/keila_web/live/segment_edit_live.ex:21
-#: lib/keila_web/live/segment_edit_live.ex:37
-#: lib/keila_web/live/segment_edit_live.ex:45
-#, elixir-autogen, elixir-format
 msgid "is equal"
 msgstr "ist gleich"
 
-#: lib/keila_web/live/segment_edit_live.ex:53
+#: lib/keila_web/live/segment_edit_live.ex:56
 #, elixir-autogen, elixir-format
 msgid "matches"
 msgstr "stimmt überein mit"
 
-#: lib/keila_web/live/segment_edit_live.ex:22
-#: lib/keila_web/live/segment_edit_live.ex:38
-#: lib/keila_web/live/segment_edit_live.ex:46
+#: lib/keila_web/live/segment_edit_live.ex:25
+#: lib/keila_web/live/segment_edit_live.ex:41
+#: lib/keila_web/live/segment_edit_live.ex:49
 #, elixir-autogen, elixir-format
 msgid "starts with"
 msgstr "beginnt mit"
@@ -1916,7 +1920,7 @@ msgstr "beginnt mit"
 msgid "use filter editor"
 msgstr "Filter-Editor verwenden"
 
-#: lib/keila/contacts/import.ex:231
+#: lib/keila/contacts/import_error.ex:81
 #, elixir-autogen, elixir-format
 msgid "Error importing contact in line %{line} (email: %{email}): %{message}"
 msgstr "Kontakt in Zeile %{line} konnte nicht importiert werden (E-Mail: %{email}): %{message}"
@@ -1976,11 +1980,6 @@ msgstr "Neuer API-Schlüssel erstellt:"
 #, elixir-autogen, elixir-format
 msgid "Please select a sender"
 msgstr "Bitte wähle einen Sender"
-
-#: lib/keila_web/templates/contact/import_live.html.heex:48
-#, elixir-autogen, elixir-format
-msgid "Replace duplicates"
-msgstr "Duplikate ersetzen"
 
 #: lib/keila_web/templates/api_key/index.html.heex:96
 #, elixir-autogen, elixir-format
@@ -2083,12 +2082,12 @@ msgstr "Sprache"
 msgid "Update language settings"
 msgstr "Spracheinstellungen ändern"
 
-#: lib/keila_web/views/template_view.ex:57
+#: lib/keila_web/views/template_view.ex:105
 #, elixir-autogen, elixir-format
 msgid "Border color"
 msgstr "Linienfarbe"
 
-#: lib/keila_web/views/template_view.ex:56
+#: lib/keila_web/views/template_view.ex:104
 #, elixir-autogen, elixir-format
 msgid "Border style"
 msgstr "Linienstil"
@@ -2104,7 +2103,7 @@ msgstr "Klick-Tracking aktivieren"
 msgid "Here you can change the language for the Keila interface."
 msgstr "Hier kannst du die Sprache für die Keila-Oberfläche ändern."
 
-#: lib/keila_web/views/template_view.ex:59
+#: lib/keila_web/views/template_view.ex:107
 #, elixir-autogen, elixir-format
 msgid "Margin"
 msgstr "Abstand"
@@ -2119,7 +2118,7 @@ msgstr "Mein Template-Name"
 msgid "No configuration is required for this sender."
 msgstr "Dieser Sender benötigt keine weitere Konfiguration."
 
-#: lib/keila_web/views/template_view.ex:58
+#: lib/keila_web/views/template_view.ex:106
 #, elixir-autogen, elixir-format
 msgid "Opacity"
 msgstr "Transparenz"
@@ -2136,7 +2135,7 @@ msgstr "Abstandshalter"
 msgid "Start Upload"
 msgstr "Upload starten"
 
-#: lib/keila_web/views/template_view.ex:60
+#: lib/keila_web/views/template_view.ex:108
 #, elixir-autogen, elixir-format
 msgid "Text alignment"
 msgstr "Satz"
@@ -2163,52 +2162,52 @@ msgstr ""
 "Mit API-Schlüsseln kannst du die API von Keila nutzen,\n"
 "um Kampagnen und Kontakte automatisiert zu verwalten.\n"
 
-#: lib/keila_web/views/template_view.ex:204
+#: lib/keila_web/views/template_view.ex:252
 #, elixir-autogen, elixir-format
 msgid "centered"
 msgstr "zentriert"
 
-#: lib/keila_web/views/template_view.ex:172
+#: lib/keila_web/views/template_view.ex:220
 #, elixir-autogen, elixir-format
 msgid "dashed"
 msgstr "gestrichelt"
 
-#: lib/keila_web/views/template_view.ex:171
+#: lib/keila_web/views/template_view.ex:219
 #, elixir-autogen, elixir-format
 msgid "dotted"
 msgstr "gepunktet"
 
-#: lib/keila_web/views/template_view.ex:202
+#: lib/keila_web/views/template_view.ex:250
 #, elixir-autogen, elixir-format
 msgid "flush left"
 msgstr "linksbündig"
 
-#: lib/keila_web/views/template_view.ex:203
+#: lib/keila_web/views/template_view.ex:251
 #, elixir-autogen, elixir-format
 msgid "flush right"
 msgstr "rechtsbündig"
 
-#: lib/keila_web/views/template_view.ex:205
+#: lib/keila_web/views/template_view.ex:253
 #, elixir-autogen, elixir-format
 msgid "justified"
 msgstr "Blocksatz"
 
-#: lib/keila_web/views/template_view.ex:188
+#: lib/keila_web/views/template_view.ex:236
 #, elixir-autogen, elixir-format
 msgid "large"
 msgstr "groß"
 
-#: lib/keila_web/views/template_view.ex:187
+#: lib/keila_web/views/template_view.ex:235
 #, elixir-autogen, elixir-format
 msgid "medium"
 msgstr "mittel"
 
-#: lib/keila_web/views/template_view.ex:186
+#: lib/keila_web/views/template_view.ex:234
 #, elixir-autogen, elixir-format
 msgid "small"
 msgstr "klein"
 
-#: lib/keila_web/views/template_view.ex:170
+#: lib/keila_web/views/template_view.ex:218
 #, elixir-autogen, elixir-format
 msgid "solid"
 msgstr "durchgezogen"
@@ -2312,7 +2311,7 @@ msgstr "Zentrieren"
 msgid "Make full width"
 msgstr "Volle Breite"
 
-#: lib/keila_web/live/campaign_stats_live.ex:73
+#: lib/keila_web/live/campaign_stats_live.ex:79
 #, elixir-autogen, elixir-format
 msgid "Opens"
 msgstr "Geöffnet"
@@ -2354,7 +2353,7 @@ msgstr "Trenner"
 msgid "Start creating your newsletter here …"
 msgstr "Beginne mit deinem Newsletter hier …"
 
-#: lib/keila_web/views/template_view.ex:82
+#: lib/keila_web/views/template_view.ex:130
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "System"
@@ -2468,7 +2467,7 @@ msgstr "STARTTLS"
 msgid "Double Opt-in"
 msgstr "Double Opt-In"
 
-#: lib/keila_web/live/segment_edit_live.ex:12
+#: lib/keila_web/live/segment_edit_live.ex:15
 #, elixir-autogen, elixir-format
 msgid "Double opt-in date"
 msgstr "Double-Opt-In-Datum"
@@ -2594,7 +2593,7 @@ msgstr "Bild einfügen"
 #: lib/keila_web/templates/campaign/new.html.heex:127
 #: lib/keila_web/templates/template/new.html.heex:68
 #: lib/keila_web/views/email_dialog_view.ex:9
-#: lib/keila_web/views/template_view.ex:10
+#: lib/keila_web/views/template_view.ex:15
 #, elixir-autogen, elixir-format
 msgid "MJML"
 msgstr "MJML"
@@ -2605,7 +2604,7 @@ msgstr "MJML"
 msgid "Mobile preview"
 msgstr "Mobile Vorschau"
 
-#: lib/keila_web/live/form_edit_live.ex:136
+#: lib/keila_web/live/form_edit_live.ex:156
 #, elixir-autogen, elixir-format
 msgid "My Custom Option"
 msgstr "Meine Option"
@@ -2915,55 +2914,55 @@ msgstr "Nach der Erstellung dieses Senders erhältst du eine E-Mail, um die ange
 msgid "Region"
 msgstr "Region"
 
-#: lib/keila_web/views/template_view.ex:106
+#: lib/keila_web/views/template_view.ex:154
 #, elixir-autogen, elixir-format
 msgctxt "font"
 msgid "bold"
 msgstr "fett"
 
-#: lib/keila_web/views/template_view.ex:107
+#: lib/keila_web/views/template_view.ex:155
 #, elixir-autogen, elixir-format
 msgctxt "font"
 msgid "light"
 msgstr "leicht"
 
-#: lib/keila_web/views/template_view.ex:105
+#: lib/keila_web/views/template_view.ex:153
 #, elixir-autogen, elixir-format
 msgctxt "font"
 msgid "normal"
 msgstr "normal"
 
-#: lib/keila_web/views/template_view.ex:155
+#: lib/keila_web/views/template_view.ex:203
 #, elixir-autogen, elixir-format
 msgctxt "opacity"
 msgid "almost opaque"
 msgstr "leicht durchsichtig"
 
-#: lib/keila_web/views/template_view.ex:151
+#: lib/keila_web/views/template_view.ex:199
 #, elixir-autogen, elixir-format
 msgctxt "opacity"
 msgid "invisible"
 msgstr "unsichtbar"
 
-#: lib/keila_web/views/template_view.ex:153
+#: lib/keila_web/views/template_view.ex:201
 #, elixir-autogen, elixir-format
 msgctxt "opacity"
 msgid "light"
 msgstr "leicht"
 
-#: lib/keila_web/views/template_view.ex:154
+#: lib/keila_web/views/template_view.ex:202
 #, elixir-autogen, elixir-format
 msgctxt "opacity"
 msgid "medium"
 msgstr "mittel"
 
-#: lib/keila_web/views/template_view.ex:156
+#: lib/keila_web/views/template_view.ex:204
 #, elixir-autogen, elixir-format
 msgctxt "opacity"
 msgid "opaque"
 msgstr "undurchsichtig"
 
-#: lib/keila_web/views/template_view.ex:152
+#: lib/keila_web/views/template_view.ex:200
 #, elixir-autogen, elixir-format
 msgctxt "opacity"
 msgid "very light"
@@ -3009,28 +3008,28 @@ msgstr "Zum Versenden der Vorschau können kommagetrennt bis zu fünf E-Mail-Adr
 msgid "External ID"
 msgstr "Externe ID"
 
-#: lib/keila_web/live/campaign_edit_live.ex:238
-#: lib/keila_web/live/campaign_edit_live.ex:251
+#: lib/keila_web/live/campaign_edit_live.ex:246
+#: lib/keila_web/live/campaign_edit_live.ex:259
 #, elixir-autogen, elixir-format
 msgid "Insufficient credits."
 msgstr "Unzureichendes E-Mail-Kontingent."
 
-#: lib/keila_web/live/campaign_edit_live.ex:196
+#: lib/keila_web/live/campaign_edit_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "Invalid campaign settings."
 msgstr "Fehlerhafte Kampagnen-Einstellungen."
 
-#: lib/keila_web/live/campaign_edit_live.ex:187
+#: lib/keila_web/live/campaign_edit_live.ex:195
 #, elixir-autogen, elixir-format
 msgid "No valid email addresses entered."
 msgstr "Keine valide E-Mail-Adressen."
 
-#: lib/keila_web/live/campaign_edit_live.ex:188
+#: lib/keila_web/live/campaign_edit_live.ex:196
 #, elixir-autogen, elixir-format
 msgid "Please enter no more than five addresses."
 msgstr "Höchstanzahl von fünf Adressen überschritten."
 
-#: lib/keila_web/live/campaign_edit_live.ex:258
+#: lib/keila_web/live/campaign_edit_live.ex:266
 #, elixir-autogen, elixir-format
 msgid "[Preview] %{subject}"
 msgstr "[Vorschau] %{subject}"
@@ -3071,12 +3070,12 @@ msgstr "Die externe ID erlaubt es, den Kontakt von einer externen Quelle zu aktu
 msgid "There was an error sending the preview campaign."
 msgstr "Beim Senden der Kampagnen-Vorschau ist ein Fehler aufgetreten."
 
-#: lib/keila_web/live/campaign_edit_live.ex:202
+#: lib/keila_web/live/campaign_edit_live.ex:210
 #, elixir-autogen, elixir-format
 msgid "You must select a sender first."
 msgstr "Erst muss ein Sender ausgewählt werden."
 
-#: lib/keila/contacts/import.ex:220
+#: lib/keila/contacts/import_error.ex:70
 #, elixir-autogen, elixir-format
 msgid "duplicate entry"
 msgstr "Doppelter Eintrag"
@@ -3297,7 +3296,7 @@ msgstr "E-Mail bestätigt"
 msgid "If you want replies to your newsletters to go to a different address than the one specified above, you can configure an alternative email address and name here."
 msgstr "Wenn Antworten auf deine Newsletter zu einer anderen Adresse gehen sollen als oben angegeben, kannst du hier eine alternative Antwort-Adresse konfiguriert werden."
 
-#: lib/keila_web/live/segment_edit_live.ex:14
+#: lib/keila_web/live/segment_edit_live.ex:17
 #: lib/keila_web/templates/contact/edit.html.heex:244
 #, elixir-autogen, elixir-format
 msgid "Messages"
@@ -3333,73 +3332,73 @@ msgstr "Dies ist der interne Name des Senderes. Der Name wird Empfängern nicht 
 msgid "This is the name that will show up in the inbox of your recipients."
 msgstr "Dieser Name wird deinen Empfängern angezeigt werden."
 
-#: lib/keila_web/live/segment_edit_live.ex:64
+#: lib/keila_web/live/segment_edit_live.ex:67
 #, elixir-autogen, elixir-format
 msgid "bounced"
 msgstr "unzustellbar"
 
-#: lib/keila_web/live/segment_edit_live.ex:62
+#: lib/keila_web/live/segment_edit_live.ex:65
 #, elixir-autogen, elixir-format
 msgid "clicked"
 msgstr "geklickt"
 
-#: lib/keila_web/live/segment_edit_live.ex:66
+#: lib/keila_web/live/segment_edit_live.ex:69
 #, elixir-autogen, elixir-format
 msgid "complaint received"
 msgstr "Beschwerde erhalten"
 
-#: lib/keila_web/live/segment_edit_live.ex:33
-#: lib/keila_web/live/segment_edit_live.ex:41
-#: lib/keila_web/live/segment_edit_live.ex:49
-#: lib/keila_web/live/segment_edit_live.ex:54
+#: lib/keila_web/live/segment_edit_live.ex:36
+#: lib/keila_web/live/segment_edit_live.ex:44
+#: lib/keila_web/live/segment_edit_live.ex:52
+#: lib/keila_web/live/segment_edit_live.ex:57
 #, elixir-autogen, elixir-format
 msgid "is empty"
 msgstr "ist leer"
 
-#: lib/keila_web/live/segment_edit_live.ex:34
-#: lib/keila_web/live/segment_edit_live.ex:42
-#: lib/keila_web/live/segment_edit_live.ex:50
-#: lib/keila_web/live/segment_edit_live.ex:55
+#: lib/keila_web/live/segment_edit_live.ex:37
+#: lib/keila_web/live/segment_edit_live.ex:45
+#: lib/keila_web/live/segment_edit_live.ex:53
+#: lib/keila_web/live/segment_edit_live.ex:58
 #, elixir-autogen, elixir-format
 msgid "is not empty"
 msgstr "ist nicht leer"
 
-#: lib/keila_web/live/segment_edit_live.ex:67
+#: lib/keila_web/live/segment_edit_live.ex:70
 #, elixir-autogen, elixir-format
 msgid "no complaint received"
 msgstr "keine Beschwerde erhalten"
 
-#: lib/keila_web/live/segment_edit_live.ex:65
+#: lib/keila_web/live/segment_edit_live.ex:68
 #, elixir-autogen, elixir-format
 msgid "not bounced"
 msgstr "nicht unzustellbar"
 
-#: lib/keila_web/live/segment_edit_live.ex:63
+#: lib/keila_web/live/segment_edit_live.ex:66
 #, elixir-autogen, elixir-format
 msgid "not clicked"
 msgstr "nicht geklickt"
 
-#: lib/keila_web/live/segment_edit_live.ex:61
+#: lib/keila_web/live/segment_edit_live.ex:64
 #, elixir-autogen, elixir-format
 msgid "not opened"
 msgstr "nicht geöffnet"
 
-#: lib/keila_web/live/segment_edit_live.ex:59
+#: lib/keila_web/live/segment_edit_live.ex:62
 #, elixir-autogen, elixir-format
 msgid "not received"
 msgstr "nicht erhalten"
 
-#: lib/keila_web/live/segment_edit_live.ex:60
+#: lib/keila_web/live/segment_edit_live.ex:63
 #, elixir-autogen, elixir-format
 msgid "opened"
 msgstr "geöffnet"
 
-#: lib/keila_web/live/segment_edit_live.ex:58
+#: lib/keila_web/live/segment_edit_live.ex:61
 #, elixir-autogen, elixir-format
 msgid "received"
 msgstr "empfangen"
 
-#: lib/keila_web/templates/contact/import_live.html.heex:148
+#: lib/keila_web/templates/contact/import_live.html.heex:184
 #, elixir-autogen, elixir-format
 msgid "1. Download the template.\n2. Fill in the template in the same way that the sample data is filled in.\n3. Click on *File*, then *Save as*. Select *Text CSV (.csv)* and save the file.\n    In the following dialogue pick:\n    - **Character set:** *Unicode (UTF-8)*\n    - **Field delimiter:** *, (Comma)*\n    - **String delimiter:** *\" (Double Quote)*\n"
 msgstr ""
@@ -3458,7 +3457,7 @@ msgid "This will allow anyone who has the public link to access your campaign af
 msgstr "Dadurch kann jeder, der den öffentlichen Link hat, auf deine Kampagne zugreifen, nachdem sie versendet wurde."
 
 #: lib/keila_web/templates/form/edit_live.html.heex:91
-#: lib/keila_web/templates/form/edit_live.html.heex:876
+#: lib/keila_web/templates/form/edit_live.html.heex:872
 #, elixir-autogen, elixir-format
 msgid "Welcome Email"
 msgstr "Willkommens-E-Mail"
@@ -3496,18 +3495,18 @@ msgstr ""
 "Eigene Nachricht, die nach dem Absenden des Formulars angezeigt wird,\n"
 "wenn Double-Opt-In aktiviert ist.\n"
 
-#: lib/keila_web/controllers/public_form_controller.ex:171
+#: lib/keila_web/controllers/public_form_controller.ex:164
 #, elixir-autogen, elixir-format
 msgid "Cancel Subscription"
 msgstr "Abbestellen"
 
-#: lib/keila_web/controllers/public_form_controller.ex:87
+#: lib/keila_web/controllers/public_form_controller.ex:90
 #, elixir-autogen, elixir-format
 msgid "Confirm Subscription"
 msgstr "Bestätigen"
 
-#: lib/keila_web/controllers/public_form_controller.ex:85
 #: lib/keila_web/controllers/public_form_controller.ex:88
+#: lib/keila_web/controllers/public_form_controller.ex:91
 #, elixir-autogen, elixir-format
 msgid "Confirming ..."
 msgstr "Bestätigen …"
@@ -3517,26 +3516,22 @@ msgstr "Bestätigen …"
 msgid "Open"
 msgstr "Öffnen"
 
-#: lib/keila_web/controllers/public_form_controller.ex:169
-#: lib/keila_web/controllers/public_form_controller.ex:208
-#: lib/keila_web/controllers/public_form_controller.ex:229
+#: lib/keila_web/controllers/public_form_controller.ex:162
+#: lib/keila_web/controllers/public_form_controller.ex:197
 #, elixir-autogen, elixir-format
 msgid "Please confirm that you want to unsubscribe."
 msgstr "Bitte bestätige, dass du den Newsletter abbestellen willst."
 
-#: lib/keila_web/controllers/public_form_controller.ex:86
+#: lib/keila_web/controllers/public_form_controller.ex:89
 #, elixir-autogen, elixir-format
 msgid "Please confirm your subscription."
 msgstr "Bitte bestätige dein Abo."
 
-#: lib/keila_web/controllers/public_form_controller.ex:166
-#: lib/keila_web/controllers/public_form_controller.ex:172
-#: lib/keila_web/controllers/public_form_controller.ex:205
-#: lib/keila_web/controllers/public_form_controller.ex:211
-#: lib/keila_web/controllers/public_form_controller.ex:226
-#: lib/keila_web/controllers/public_form_controller.ex:232
-#: lib/keila_web/controllers/public_form_controller.ex:246
-#: lib/keila_web/controllers/public_form_controller.ex:262
+#: lib/keila_web/controllers/public_form_controller.ex:159
+#: lib/keila_web/controllers/public_form_controller.ex:165
+#: lib/keila_web/controllers/public_form_controller.ex:194
+#: lib/keila_web/controllers/public_form_controller.ex:200
+#: lib/keila_web/controllers/public_form_controller.ex:218
 #, elixir-autogen, elixir-format
 msgid "Unsubscribing ..."
 msgstr "Abmelden …"
@@ -3597,7 +3592,7 @@ msgstr "Monatlich zugewiesenes Kontingent"
 msgid "emails failed"
 msgstr "Fehlgeschlagene E-Mails"
 
-#: lib/keila_web/templates/form/edit_live.html.heex:907
+#: lib/keila_web/templates/form/edit_live.html.heex:903
 #, elixir-autogen, elixir-format
 msgid "Add a link or button to `{{ double_opt_in_link }}` so that contacts can confirm their subscription.\n"
 msgstr "Füge einen Link oder Button zu `{{ double_opt_in_link }}` ein, damit Kontakte ihre Anmeldung bestätigen können.\n"
@@ -3636,7 +3631,7 @@ msgid "Can you summarize your email in 50 characters?"
 msgstr "Kannst du deine E-Mail in 50 Zeichen zusammenfassen?"
 
 #: lib/keila_web/templates/template/new.html.heex:47
-#: lib/keila_web/views/template_view.ex:9
+#: lib/keila_web/views/template_view.ex:14
 #, elixir-autogen, elixir-format
 msgid "Classic"
 msgstr "Klassisch"
@@ -3651,7 +3646,7 @@ msgstr "Inhalt:"
 msgid "Create custom email designs from scratch with HTML."
 msgstr "Erstelle individuelle E-Mail-Designs von Grund auf mit HTML."
 
-#: lib/keila_web/live/form_edit_live.ex:104
+#: lib/keila_web/live/form_edit_live.ex:124
 #, elixir-autogen, elixir-format
 msgid "Custom Field"
 msgstr "Eigenes Feld"
@@ -3661,7 +3656,7 @@ msgstr "Eigenes Feld"
 msgid "Data key:"
 msgstr "Daten-Schlüssel:"
 
-#: lib/keila_web/templates/form/edit_live.html.heex:892
+#: lib/keila_web/templates/form/edit_live.html.heex:888
 #, elixir-autogen, elixir-format
 msgid "Double Opt-in Email"
 msgstr "Double-Opt-In-E-Mail"
@@ -3699,12 +3694,12 @@ msgstr "Feldtyp"
 #: lib/keila_web/templates/campaign/new.html.heex:141
 #: lib/keila_web/templates/template/new.html.heex:83
 #: lib/keila_web/views/email_dialog_view.ex:10
-#: lib/keila_web/views/template_view.ex:11
+#: lib/keila_web/views/template_view.ex:16
 #, elixir-autogen, elixir-format
 msgid "HTML"
 msgstr "HTML"
 
-#: lib/keila_web/views/template_view.ex:52
+#: lib/keila_web/views/template_view.ex:100
 #, elixir-autogen, elixir-format
 msgid "Line height"
 msgstr "Zeilenhöhe"
@@ -3727,7 +3722,7 @@ msgid "No template"
 msgstr "Kein Template"
 
 #: lib/keila_web/templates/template/new.html.heex:98
-#: lib/keila_web/views/template_view.ex:12
+#: lib/keila_web/views/template_view.ex:17
 #, elixir-autogen, elixir-format
 msgid "Plain text"
 msgstr "Nur Text"
@@ -3835,3 +3830,109 @@ msgstr "Sendekontingent überprüfen"
 #, elixir-autogen, elixir-format
 msgid "Your email quota is not sufficient for sending this campaign."
 msgstr "Dein E-Mail-Kontingent reicht für den Versand dieser Kampagne nicht aus."
+
+#: lib/keila_web/templates/sender/_ahasend_config.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Account ID"
+msgstr "Account-ID"
+
+#: lib/keila_web/templates/campaign/index_live.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Drafts"
+msgstr "Entwürfe"
+
+#: lib/keila_web/components/preview_iframe.ex:25
+#, elixir-autogen, elixir-format
+msgid "Email preview"
+msgstr "E-Mail-Vorschau"
+
+#: lib/keila/contacts/import_error.ex:46
+#, elixir-autogen, elixir-format
+msgid "Error importing contact in line %{line}: %{message}"
+msgstr "Kontakt in Zeile %{line} konnte nicht importiert werden: %{message}"
+
+#: lib/keila/contacts/import_error.ex:60
+#, elixir-autogen, elixir-format
+msgid "Error importing contacts in lines %{first} to %{last}: %{message}"
+msgstr "Kontakte in den Zeilen %{first} bis %{last} konnten nicht importiert werden: %{message}"
+
+#: lib/keila_web/templates/contact/import_live.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "Import contact status"
+msgstr "Kontaktstatus importieren"
+
+#: lib/keila_web/templates/error/500.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Internal Server Error"
+msgstr "Interner Serverfehler"
+
+#: lib/keila_web/templates/contact/import_live.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "Merge custom data"
+msgstr "Benutzerdefinierte Daten zusammenführen"
+
+#: lib/keila_web/templates/campaign/index_live.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "No campaigns found."
+msgstr "Keine Kampagnen gefunden."
+
+#: lib/keila_web/templates/error/404.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Not Found"
+msgstr "Nicht gefunden"
+
+#: lib/keila_web/templates/contact/import_live.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Replace custom data"
+msgstr "Benutzerdefinierte Daten ersetzen"
+
+#: lib/keila_web/templates/campaign/index_live.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: lib/keila_web/templates/campaign/index_live.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "Search subject and content"
+msgstr "Betreff und Inhalt durchsuchen"
+
+#: lib/keila_web/templates/campaign/index_live.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Sent"
+msgstr "Gesendet"
+
+#: lib/keila_web/templates/contact/import_live.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "Set the status of contacts from the Status column and allow importing unsubscribed/unreachable contacts."
+msgstr "Den Status der Kontakte aus der Status-Spalte übernehmen und den Import von abgemeldeten/nicht erreichbaren Kontakten erlauben."
+
+#: lib/keila_web/templates/error/404.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "The page you’re trying to access does not exist."
+msgstr "Die Seite, die du aufrufen möchtest, existiert nicht."
+
+#: lib/keila_web/templates/contact/import_live.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "Update existing contacts"
+msgstr "Bestehende Kontakte aktualisieren"
+
+#: lib/keila_web/templates/sender/_ahasend_config.html.heex:40
+#: lib/keila_web/templates/sender/_ahasend_config.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Webhook Secret"
+msgstr "Webhook-Secret"
+
+#: lib/keila/contacts/import_error.ex:37
+#, elixir-autogen, elixir-format
+msgid "same contact as line %{line}"
+msgstr "derselbe Kontakt wie in Zeile %{line}"
+
+#: lib/keila/contacts/import_error.ex:48
+#, elixir-autogen, elixir-format
+msgid "the file must be UTF-8 encoded"
+msgstr "die Datei muss UTF-8-codiert sein"
+
+#: lib/keila_web/templates/error/500.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Sorry, this shouldn’t have happened. Please contact your administrator or check the logs."
+msgstr "Entschuldigung, das hätte nicht passieren dürfen. Bitte wende dich an deinen Administrator oder prüfe die Logs."

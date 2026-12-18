@@ -30,36 +30,36 @@ msgid "To prevent abuse by spammers, the double opt-in feature is currently only
 msgstr ""
 
 #: lib/keila_web/templates/form/edit_live.html.heex:688
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "To prevent abuse by spammers, the welcome email feature is currently only available if you have a subscription. Sorry for the inconvenience!"
 msgstr ""
 
 #: lib/keila_web/templates/campaign/_send_dialogs.html.heex:249
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "To prevent abuse by spammers, sending emails is only possible once your onboarding has been completed."
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:250
+#: extra/keila_cloud_web/components/subscription_status.ex:267
 #, elixir-autogen, elixir-format
 msgid "%{monthly_emails} emails"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:264
+#: extra/keila_cloud_web/components/subscription_status.ex:287
 #, elixir-autogen, elixir-format
 msgid "%{monthly_emails} emails/month"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:230
+#: extra/keila_cloud_web/components/subscription_status.ex:245
 #, elixir-autogen, elixir-format
 msgid "%{price} / month"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:221
+#: extra/keila_cloud_web/components/subscription_status.ex:236
 #, elixir-autogen, elixir-format
 msgid "%{price} one time"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:239
+#: extra/keila_cloud_web/components/subscription_status.ex:254
 #, elixir-autogen, elixir-format
 msgid "(%{price} incl. tax)"
 msgstr ""
@@ -124,7 +124,7 @@ msgstr ""
 msgid "By creating an account, you agree to our [terms of service](%{tos_link}). Please also acknowledge our [privacy policy](%{pp_link})."
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:283
+#: extra/keila_cloud_web/components/subscription_status.ex:309
 #, elixir-autogen, elixir-format
 msgid "Cancel subscription"
 msgstr ""
@@ -205,7 +205,7 @@ msgstr ""
 msgid "First name"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:296
+#: extra/keila_cloud_web/components/subscription_status.ex:322
 #, elixir-autogen, elixir-format
 msgid "Get started"
 msgstr ""
@@ -236,7 +236,7 @@ msgid "Island"
 msgstr ""
 
 #: lib/keila_web/templates/campaign/stats_live.html.heex:90
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "It looks like you've already used up the email quota from your subscription."
 msgstr ""
 
@@ -351,7 +351,7 @@ msgstr ""
 msgid "Select plan"
 msgstr ""
 
-#: lib/keila_web/views/sender_view.ex:33
+#: lib/keila_web/views/sender_view.ex:34
 #, elixir-autogen, elixir-format
 msgid "Send With Keila"
 msgstr ""
@@ -366,7 +366,7 @@ msgstr ""
 msgid "Show DNS Records"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:94
+#: extra/keila_cloud_web/components/subscription_status.ex:97
 #, elixir-autogen, elixir-format
 msgid "Start new subscription"
 msgstr ""
@@ -391,22 +391,22 @@ msgstr ""
 msgid "Subdomain"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:136
+#: extra/keila_cloud_web/components/subscription_status.ex:146
 #, elixir-autogen, elixir-format
 msgid "Subscribe for a year and get one month for free!"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:121
+#: extra/keila_cloud_web/components/subscription_status.ex:124
 #, elixir-autogen, elixir-format
 msgid "Subscribe now and start sending emails!"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:39
-#, elixir-autogen, elixir-format, fuzzy
+#: extra/keila_cloud_web/components/subscription_status.ex:42
+#, elixir-autogen, elixir-format
 msgid "Subscription"
 msgstr ""
 
-#: extra/keila_cloud_web/controllers/cloud_account_controller.ex:34
+#: extra/keila_cloud_web/controllers/cloud_account_controller.ex:30
 #, elixir-autogen, elixir-format
 msgid "Subscription still active"
 msgstr ""
@@ -416,7 +416,7 @@ msgstr ""
 msgid "Thank you for subscribing to Keila!"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:69
+#: extra/keila_cloud_web/components/subscription_status.ex:72
 #, elixir-autogen, elixir-format
 msgid "There was an error processing your payment. Please update your payment method to continue using Keila."
 msgstr ""
@@ -477,7 +477,7 @@ msgstr ""
 msgid "Update account information"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:278
+#: extra/keila_cloud_web/components/subscription_status.ex:304
 #, elixir-autogen, elixir-format
 msgid "Update payment method"
 msgstr ""
@@ -513,7 +513,7 @@ msgid "We're currently finalizing the setup of your sender. This may take a few 
 msgstr ""
 
 #: extra/keila_cloud_web/templates/cloud_account/await_subscription_live.html.heex:26
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "We're currently processing your subscription. This shouldn't take longer than a minute …"
 msgstr ""
 
@@ -532,12 +532,12 @@ msgstr ""
 msgid "You are currently using legacy email settings. We recommend updating to the new settings for better performance and reliability."
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:83
+#: extra/keila_cloud_web/components/subscription_status.ex:86
 #, elixir-autogen, elixir-format
 msgid "You can continue using your subscription until:"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:49
+#: extra/keila_cloud_web/components/subscription_status.ex:52
 #, elixir-autogen, elixir-format
 msgid "You currently have an active subscription. Thanks for supporting Keila!"
 msgstr ""
@@ -552,12 +552,12 @@ msgstr ""
 msgid "Your account is currently under review. Sending emails will be enabled once the review has been completed."
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:79
+#: extra/keila_cloud_web/components/subscription_status.ex:82
 #, elixir-autogen, elixir-format
 msgid "Your subscription has been cancelled."
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:59
+#: extra/keila_cloud_web/components/subscription_status.ex:62
 #, elixir-autogen, elixir-format
 msgid "Your subscription is currently suspended. Please update your payment method to continue using Keila."
 msgstr ""
@@ -567,7 +567,7 @@ msgstr ""
 msgid "You’re using a shared domain. Emails will be sent from *%{fallback_email}*. Replies will go to *%{from_email}*. [Read more](https://www.keila.io/docs/shared-domains){:target=\"_blank\"}"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:214
+#: extra/keila_cloud_web/components/subscription_status.ex:229
 #, elixir-autogen, elixir-format
 msgid "billed annually"
 msgstr ""
@@ -597,17 +597,17 @@ msgstr ""
 msgid "newsletter@example.com"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:258
-#, elixir-autogen, elixir-format, fuzzy
+#: extra/keila_cloud_web/components/subscription_status.ex:280
+#, elixir-autogen, elixir-format
 msgid "no subscription"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:271
+#: extra/keila_cloud_web/components/subscription_status.ex:297
 #, elixir-autogen, elixir-format
 msgid "unlimited contacts"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:254
+#: extra/keila_cloud_web/components/subscription_status.ex:276
 #, elixir-autogen, elixir-format
 msgid "valid for one year"
 msgstr ""
@@ -672,7 +672,7 @@ msgstr ""
 msgid "Could not load invoices."
 msgstr ""
 
-#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:158
+#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:160
 #, elixir-autogen, elixir-format
 msgid "Could not transfer credits."
 msgstr ""
@@ -702,7 +702,7 @@ msgstr ""
 msgid "Credits per cycle"
 msgstr ""
 
-#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:156
+#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:158
 #, elixir-autogen, elixir-format
 msgid "Credits transferred."
 msgstr ""
@@ -769,12 +769,12 @@ msgstr ""
 msgid "New password"
 msgstr ""
 
-#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:157
+#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:159
 #, elixir-autogen, elixir-format
 msgid "Not enough credits."
 msgstr ""
 
-#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:128
+#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:129
 #, elixir-autogen, elixir-format
 msgid "Not found."
 msgstr ""
@@ -795,12 +795,12 @@ msgstr ""
 msgid "Partner mode"
 msgstr ""
 
-#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:133
+#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:134
 #, elixir-autogen, elixir-format
 msgid "Password change not accepted."
 msgstr ""
 
-#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:123
+#: extra/keila_cloud_web/controllers/cloud_partner_controller.ex:124
 #, elixir-autogen, elixir-format
 msgid "Password updated."
 msgstr ""
@@ -851,7 +851,7 @@ msgid "Transfer credits now"
 msgstr ""
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:78
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Update partner mode"
 msgstr ""
 
@@ -865,7 +865,7 @@ msgstr ""
 msgid "View invoice"
 msgstr ""
 
-#: extra/keila_cloud_web/components/subscription_status.ex:116
+#: extra/keila_cloud_web/components/subscription_status.ex:119
 #, elixir-autogen, elixir-format
 msgid "View invoices"
 msgstr ""
@@ -878,4 +878,64 @@ msgstr ""
 #: extra/keila_cloud_web/templates/cloud_partner/show_credits.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Your balance: %{remaining} / %{total}"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:94
+#, elixir-autogen, elixir-format
+msgid "A plan that is only available to this account. Create the plan in Paddle first."
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:149
+#, elixir-autogen, elixir-format
+msgid "Annually"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:132
+#, elixir-autogen, elixir-format
+msgid "Billing interval"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:91
+#, elixir-autogen, elixir-format
+msgid "Custom plan"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:120
+#, elixir-autogen, elixir-format
+msgid "Emails per month"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:143
+#, elixir-autogen, elixir-format
+msgid "Monthly"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:110
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Paddle plan ID"
+msgstr ""
+
+#: extra/keila_cloud_web/controllers/cloud_admin_controller.ex:55
+#, elixir-autogen, elixir-format
+msgid "Please enter a valid custom plan."
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:167
+#, elixir-autogen, elixir-format
+msgid "Remove custom plan"
+msgstr ""
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:154
+#, elixir-autogen, elixir-format
+msgid "Save custom plan"
+msgstr ""
+
+#: lib/keila_web/templates/error/500.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "Sorry, this shouldn’t have happened! Please reach out to our support at [%{support_email}](mailto:%{support_email})."
 msgstr ""

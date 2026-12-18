@@ -176,6 +176,19 @@ defmodule Keila.Tracking do
   end
 
   @doc """
+  Logs multiple Events with a single query.
+  """
+  @spec log_events([
+          %{type: atom(), contact_id: Keila.Contacts.Contact.id(), data: map()}
+        ]) :: {non_neg_integer(), nil}
+  def log_events(events) do
+    now = DateTime.utc_now(:second)
+    entries = Enum.map(events, &Map.put(&1, :inserted_at, now))
+
+    Repo.insert_all(Event, entries)
+  end
+
+  @doc """
   Returns list of all Events for given `contact_id`.
   Events are sorted from latest to oldest.
   """

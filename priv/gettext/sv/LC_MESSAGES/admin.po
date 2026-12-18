@@ -119,7 +119,7 @@ msgstr "Registrering"
 msgid "Type in the shared sender name to confirm its deletion:"
 msgstr "Skriv namnet på den delade avsändaren för att bekräfta raderingen:"
 
-#: lib/keila_web/templates/user_admin/index.html.heex:77
+#: lib/keila_web/templates/user_admin/index.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Login as"
 msgstr "Logga in som"
