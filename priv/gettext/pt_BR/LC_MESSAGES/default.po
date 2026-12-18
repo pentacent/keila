@@ -3744,107 +3744,107 @@ msgid "Your email quota is not sufficient for sending this campaign."
 msgstr "Sua cota de e-mails não é suficiente para enviar esta campanha."
 
 #: lib/keila_web/templates/sender/_ahasend_config.html.heex:3
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Account ID"
-msgstr "Conta"
+msgstr "ID da conta"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:20
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Drafts"
-msgstr "rascunho"
+msgstr "Rascunhos"
 
 #: lib/keila_web/components/preview_iframe.ex:25
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Email preview"
-msgstr "E-mail verificado"
+msgstr "Visualização do e-mail"
 
 #: lib/keila/contacts/import_error.ex:46
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Error importing contact in line %{line}: %{message}"
-msgstr "Erro ao importar contato na linha %{line} (e-mail: %{email}): %{message}"
+msgstr "Erro ao importar contato na linha %{line}: %{message}"
 
 #: lib/keila/contacts/import_error.ex:60
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Error importing contacts in lines %{first} to %{last}: %{message}"
-msgstr "Erro ao importar contato na linha %{line} (e-mail: %{email}): %{message}"
+msgstr "Erro ao importar contatos nas linhas %{first} a %{last}: %{message}"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:78
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Import contact status"
-msgstr "Importar contatos"
+msgstr "Importar status dos contatos"
 
 #: lib/keila_web/templates/error/500.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "Internal Server Error"
-msgstr ""
+msgstr "Erro interno do servidor"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Merge custom data"
-msgstr ""
+msgstr "Mesclar dados personalizados"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "No campaigns found."
-msgstr ""
+msgstr "Nenhuma campanha encontrada."
 
 #: lib/keila_web/templates/error/404.html.heex:3
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Not Found"
-msgstr "não rejeitado"
+msgstr "Página não encontrada"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Replace custom data"
-msgstr ""
+msgstr "Substituir dados personalizados"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:20
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Scheduled"
-msgstr "Agendar"
+msgstr "Agendadas"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Search subject and content"
-msgstr ""
+msgstr "Pesquisar assunto e conteúdo"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:20
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Sent"
-msgstr "Enviado em:"
+msgstr "Enviadas"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Set the status of contacts from the Status column and allow importing unsubscribed/unreachable contacts."
-msgstr ""
+msgstr "Define o status dos contatos a partir da coluna Status e permite importar contatos descadastrados/inacessíveis."
 
 #: lib/keila_web/templates/error/404.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "The page you’re trying to access does not exist."
-msgstr ""
+msgstr "A página que você está tentando acessar não existe."
 
 #: lib/keila_web/templates/contact/import_live.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Update existing contacts"
-msgstr ""
+msgstr "Atualizar contatos existentes"
 
 #: lib/keila_web/templates/sender/_ahasend_config.html.heex:40
 #: lib/keila_web/templates/sender/_ahasend_config.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Webhook Secret"
-msgstr ""
+msgstr "Segredo do webhook"
 
 #: lib/keila/contacts/import_error.ex:37
 #, elixir-autogen, elixir-format
 msgid "same contact as line %{line}"
-msgstr ""
+msgstr "mesmo contato da linha %{line}"
 
 #: lib/keila/contacts/import_error.ex:48
 #, elixir-autogen, elixir-format
 msgid "the file must be UTF-8 encoded"
-msgstr ""
+msgstr "o arquivo deve estar codificado em UTF-8"
 
 #: lib/keila_web/templates/error/500.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Sorry, this shouldn’t have happened. Please contact your administrator or check the logs."
-msgstr ""
+msgstr "Desculpe, isso não deveria ter acontecido. Entre em contato com seu administrador ou verifique os logs."

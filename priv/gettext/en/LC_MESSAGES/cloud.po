@@ -30,12 +30,12 @@ msgid "To prevent abuse by spammers, the double opt-in feature is currently only
 msgstr ""
 
 #: lib/keila_web/templates/form/edit_live.html.heex:688
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "To prevent abuse by spammers, the welcome email feature is currently only available if you have a subscription. Sorry for the inconvenience!"
 msgstr ""
 
 #: lib/keila_web/templates/campaign/_send_dialogs.html.heex:249
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "To prevent abuse by spammers, sending emails is only possible once your onboarding has been completed."
 msgstr ""
 
@@ -236,7 +236,7 @@ msgid "Island"
 msgstr ""
 
 #: lib/keila_web/templates/campaign/stats_live.html.heex:90
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "It looks like you've already used up the email quota from your subscription."
 msgstr ""
 
@@ -402,7 +402,7 @@ msgid "Subscribe now and start sending emails!"
 msgstr ""
 
 #: extra/keila_cloud_web/components/subscription_status.ex:42
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Subscription"
 msgstr ""
 
@@ -513,7 +513,7 @@ msgid "We're currently finalizing the setup of your sender. This may take a few 
 msgstr ""
 
 #: extra/keila_cloud_web/templates/cloud_account/await_subscription_live.html.heex:26
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "We're currently processing your subscription. This shouldn't take longer than a minute …"
 msgstr ""
 
@@ -598,7 +598,7 @@ msgid "newsletter@example.com"
 msgstr ""
 
 #: extra/keila_cloud_web/components/subscription_status.ex:280
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "no subscription"
 msgstr ""
 
@@ -851,7 +851,7 @@ msgid "Transfer credits now"
 msgstr ""
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:78
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Update partner mode"
 msgstr ""
 
@@ -891,12 +891,12 @@ msgid "Annually"
 msgstr ""
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:132
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Billing interval"
 msgstr ""
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:91
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Custom plan"
 msgstr ""
 
@@ -921,7 +921,7 @@ msgid "Paddle plan ID"
 msgstr ""
 
 #: extra/keila_cloud_web/controllers/cloud_admin_controller.ex:55
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Please enter a valid custom plan."
 msgstr ""
 

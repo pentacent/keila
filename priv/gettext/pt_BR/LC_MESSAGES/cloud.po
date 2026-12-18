@@ -882,59 +882,59 @@ msgstr "Seu saldo: %{remaining} / %{total}"
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "A plan that is only available to this account. Create the plan in Paddle first."
-msgstr ""
+msgstr "Um plano disponível apenas para esta conta. Crie o plano no Paddle primeiro."
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:149
 #, elixir-autogen, elixir-format
 msgid "Annually"
-msgstr ""
+msgstr "Anual"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:132
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Billing interval"
-msgstr "Cobrança"
+msgstr "Intervalo de cobrança"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:91
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Custom plan"
-msgstr "Personalizado"
+msgstr "Plano personalizado"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "Emails per month"
-msgstr ""
+msgstr "E-mails por mês"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:143
 #, elixir-autogen, elixir-format
 msgid "Monthly"
-msgstr ""
+msgstr "Mensal"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:110
 #, elixir-autogen, elixir-format
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "Paddle plan ID"
-msgstr ""
+msgstr "ID do plano no Paddle"
 
 #: extra/keila_cloud_web/controllers/cloud_admin_controller.ex:55
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Please enter a valid custom plan."
-msgstr "Por favor, insira um valor válido."
+msgstr "Por favor, insira um plano personalizado válido."
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "Remove custom plan"
-msgstr ""
+msgstr "Remover plano personalizado"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:154
 #, elixir-autogen, elixir-format
 msgid "Save custom plan"
-msgstr ""
+msgstr "Salvar plano personalizado"
 
 #: lib/keila_web/templates/error/500.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Sorry, this shouldn’t have happened! Please reach out to our support at [%{support_email}](mailto:%{support_email})."
-msgstr ""
+msgstr "Desculpe, isso não deveria ter acontecido! Entre em contato com nosso suporte em [%{support_email}](mailto:%{support_email})."

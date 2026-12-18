@@ -953,58 +953,62 @@ msgstr "Az Ön egyenlege: %{remaining} / %{total}"
 #, elixir-autogen, elixir-format
 msgid "A plan that is only available to this account. Create the plan in Paddle first."
 msgstr ""
+"Csak ehhez a fiókhoz elérhető csomag. Először hozza létre a csomagot a "
+"Paddle-ben."
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:149
 #, elixir-autogen, elixir-format
 msgid "Annually"
-msgstr ""
+msgstr "Éves"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:132
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Billing interval"
-msgstr "Számlázás"
+msgstr "Számlázási időszak"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:91
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Custom plan"
-msgstr "Egyéni"
+msgstr "Egyéni csomag"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:120
 #, elixir-autogen, elixir-format
 msgid "Emails per month"
-msgstr ""
+msgstr "E-mailek száma havonta"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:143
 #, elixir-autogen, elixir-format
 msgid "Monthly"
-msgstr ""
+msgstr "Havi"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:110
 #, elixir-autogen, elixir-format
 msgid "Name"
-msgstr ""
+msgstr "Név"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:100
 #, elixir-autogen, elixir-format
 msgid "Paddle plan ID"
-msgstr ""
+msgstr "Paddle-csomagazonosító"
 
 #: extra/keila_cloud_web/controllers/cloud_admin_controller.ex:55
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Please enter a valid custom plan."
-msgstr "Kérjük, adjon meg egy érvényes összeget."
+msgstr "Kérjük, adjon meg érvényes egyéni csomagot."
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "Remove custom plan"
-msgstr ""
+msgstr "Egyéni csomag eltávolítása"
 
 #: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:154
 #, elixir-autogen, elixir-format
 msgid "Save custom plan"
-msgstr ""
+msgstr "Egyéni csomag mentése"
 
 #: lib/keila_web/templates/error/500.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Sorry, this shouldn’t have happened! Please reach out to our support at [%{support_email}](mailto:%{support_email})."
 msgstr ""
+"Elnézést, ennek nem lett volna szabad megtörténnie! Kérjük, forduljon "
+"ügyfélszolgálatunkhoz a [%{support_email}](mailto:%{support_email}) címen."

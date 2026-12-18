@@ -219,6 +219,6 @@ msgid "Hey there,\n\nplease verify your sender email address by visiting the fol
 msgstr ""
 
 #: lib/keila/auth/emails.ex:148
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Please Verify Your Email for Keila"
 msgstr ""

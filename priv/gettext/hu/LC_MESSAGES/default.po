@@ -1940,7 +1940,7 @@ msgstr "szűrőszerkesztő használata"
 #, elixir-autogen, elixir-format
 msgid "Error importing contact in line %{line} (email: %{email}): %{message}"
 msgstr ""
-"Hiba a kapcsolat importálásakor a %{line}. sorban (email: %{email}): "
+"Hiba a kapcsolat importálásakor a(z) %{line}. sorban (email: %{email}): "
 "%{message}"
 
 #: lib/keila_web/templates/project/show.html.heex:63
@@ -3929,111 +3929,113 @@ msgid "Your email quota is not sufficient for sending this campaign."
 msgstr "Az e-mail kvótája nem elegendő a kampány elküldéséhez."
 
 #: lib/keila_web/templates/sender/_ahasend_config.html.heex:3
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Account ID"
-msgstr "Fiók"
+msgstr "Fiókazonosító"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:20
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Drafts"
-msgstr "piszkozat"
+msgstr "Piszkozatok"
 
 #: lib/keila_web/components/preview_iframe.ex:25
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Email preview"
-msgstr "E-mail cím ellenőrizve"
+msgstr "E-mail-előnézet"
 
 #: lib/keila/contacts/import_error.ex:46
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Error importing contact in line %{line}: %{message}"
-msgstr ""
-"Hiba a kapcsolat importálásakor a %{line}. sorban (email: %{email}): "
-"%{message}"
+msgstr "Hiba a kapcsolat importálásakor a(z) %{line}. sorban: %{message}"
 
 #: lib/keila/contacts/import_error.ex:60
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Error importing contacts in lines %{first} to %{last}: %{message}"
 msgstr ""
-"Hiba a kapcsolat importálásakor a %{line}. sorban (email: %{email}): "
+"Hiba a kapcsolatok importálásakor a(z) %{first}–%{last}. sorban: "
 "%{message}"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:78
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Import contact status"
-msgstr "Kapcsolatok importálása"
+msgstr "Kapcsolatok állapotának importálása"
 
 #: lib/keila_web/templates/error/500.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "Internal Server Error"
-msgstr ""
+msgstr "Belső szerverhiba"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Merge custom data"
-msgstr ""
+msgstr "Egyéni adatok egyesítése"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "No campaigns found."
-msgstr ""
+msgstr "Nem található kampány."
 
 #: lib/keila_web/templates/error/404.html.heex:3
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Not Found"
-msgstr "nem pattant vissza"
+msgstr "Nem található"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Replace custom data"
-msgstr ""
+msgstr "Egyéni adatok cseréje"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:20
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Scheduled"
-msgstr "Ütemezés"
+msgstr "Ütemezett"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Search subject and content"
-msgstr ""
+msgstr "Keresés a tárgyban és a tartalomban"
 
 #: lib/keila_web/templates/campaign/index_live.html.heex:20
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Sent"
-msgstr "Elküldve ekkor:"
+msgstr "Elküldött"
 
 #: lib/keila_web/templates/contact/import_live.html.heex:81
 #, elixir-autogen, elixir-format
 msgid "Set the status of contacts from the Status column and allow importing unsubscribed/unreachable contacts."
 msgstr ""
+"A kapcsolatok állapotának beállítása a Status oszlop alapján, valamint a "
+"leiratkozott/elérhetetlen kapcsolatok importálásának engedélyezése."
 
 #: lib/keila_web/templates/error/404.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "The page you’re trying to access does not exist."
-msgstr ""
+msgstr "A megnyitni kívánt oldal nem létezik."
 
 #: lib/keila_web/templates/contact/import_live.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Update existing contacts"
-msgstr ""
+msgstr "Meglévő kapcsolatok frissítése"
 
 #: lib/keila_web/templates/sender/_ahasend_config.html.heex:40
 #: lib/keila_web/templates/sender/_ahasend_config.html.heex:52
 #, elixir-autogen, elixir-format
 msgid "Webhook Secret"
-msgstr ""
+msgstr "Webhook titkos kulcs"
 
 #: lib/keila/contacts/import_error.ex:37
 #, elixir-autogen, elixir-format
 msgid "same contact as line %{line}"
-msgstr ""
+msgstr "ugyanaz a kapcsolat, mint a(z) %{line}. sorban"
 
 #: lib/keila/contacts/import_error.ex:48
 #, elixir-autogen, elixir-format
 msgid "the file must be UTF-8 encoded"
-msgstr ""
+msgstr "a fájlnak UTF-8 kódolásúnak kell lennie"
 
 #: lib/keila_web/templates/error/500.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Sorry, this shouldn’t have happened. Please contact your administrator or check the logs."
 msgstr ""
+"Elnézést, ennek nem lett volna szabad megtörténnie. Kérjük, forduljon a "
+"rendszergazdához, vagy ellenőrizze a naplókat."
