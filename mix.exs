@@ -56,17 +56,17 @@ defmodule Keila.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:phoenix, "~> 1.7.24"},
+      {:phoenix, "~> 1.7.26"},
       {:phoenix_ecto, "~> 4.7"},
       {:ecto, "~> 3.14"},
       {:ecto_sql, "~> 3.14"},
-      {:postgrex, "~> 0.22.4"},
+      {:postgrex, "~> 0.23.1"},
       {:floki, "~> 0.38.0"},
       {:fast_html, "~> 2.5", only: :prod},
       {:phoenix_html, "~> 4.0"},
       {:phoenix_html_helpers, "~> 1.0"},
       {:phoenix_view, "~> 2.0"},
-      {:phoenix_live_view, "~> 1.1.35"},
+      {:phoenix_live_view, "~> 1.1.36"},
       {:phoenix_live_reload, "~> 1.6", only: :dev},
       {:phoenix_live_dashboard, "~> 0.8.7"},
       {:telemetry_metrics, "~> 1.1"},
