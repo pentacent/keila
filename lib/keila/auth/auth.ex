@@ -711,14 +711,20 @@ defmodule Keila.Auth do
   end
 
   @doc """
-  Deletes given API key.
+  Deletes given API key owned by given User in given Project.
 
   This function is idempotent and always returns `:ok`.
   """
-  @spec delete_project_api_key(Keila.Projects.Project.id(), Token.id()) :: :ok
-  def delete_project_api_key(project_id, token_id) do
+  @spec delete_project_api_key(
+          Keila.Auth.User.id(),
+          Keila.Projects.Project.id(),
+          Token.id()
+        ) :: :ok
+  def delete_project_api_key(user_id, project_id, token_id) do
     from(t in Token,
-      where: t.id == ^token_id and fragment("?->>?", t.data, "project_id") == ^project_id
+      where:
+        t.id == ^token_id and t.user_id == ^user_id and
+          fragment("?->>?", t.data, "project_id") == ^project_id
     )
     |> Keila.Repo.delete_all()
 
