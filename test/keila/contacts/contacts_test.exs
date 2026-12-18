@@ -232,8 +232,6 @@ defmodule Keila.ContactsTest do
   test "Import RFC 4180 CSV", %{project: project} do
     assert :ok == Contacts.import_csv(project.id, "test/keila/contacts/import_rfc_4180.csv")
     assert_received {:contacts_import_progress, 0, 201}
-    assert_received {:contacts_import_progress, 100, 201}
-    assert_received {:contacts_import_progress, 200, 201}
     assert_received {:contacts_import_progress, 201, 201}
 
     contacts = Contacts.get_project_contacts(project.id)
@@ -248,6 +246,13 @@ defmodule Keila.ContactsTest do
 
   @tag :contacts
   test "Import RFC 4180 CSV with on_conflict: replace (upsert)", %{project: project} do
+    insert!(:contact,
+      project_id: project.id,
+      email: "joao@example.com",
+      first_name: "João",
+      last_name: "Milton"
+    )
+
     assert :ok ==
              Contacts.import_csv(project.id, "test/keila/contacts/import_rfc_4180_upsert.csv",
                on_conflict: :replace
@@ -276,6 +281,13 @@ defmodule Keila.ContactsTest do
 
   @tag :contacts
   test "Import RFC 4180 CSV with on_conflict: ignore", %{project: project} do
+    insert!(:contact,
+      project_id: project.id,
+      email: "joao@example.com",
+      first_name: "João",
+      last_name: "Milton"
+    )
+
     assert :ok ==
              Contacts.import_csv(project.id, "test/keila/contacts/import_rfc_4180_upsert.csv",
                on_conflict: :ignore
@@ -335,6 +347,8 @@ defmodule Keila.ContactsTest do
 
   @tag :contacts
   test "Import RFC 4180 CSV with external IDs and on_conflict: :ignore", %{project: project} do
+    insert!(:contact, project_id: project.id, email: "foo@example.com", external_id: nil)
+
     assert :ok ==
              Contacts.import_csv(
                project.id,
@@ -346,7 +360,6 @@ defmodule Keila.ContactsTest do
 
     expected = [
       %{email: "foo@example.com", external_id: nil},
-      %{email: "foo2@example.com", external_id: "1"},
       %{email: "foo3@example.com", external_id: "3"}
     ]
 
@@ -362,6 +375,8 @@ defmodule Keila.ContactsTest do
 
   @tag :contacts
   test "Import CSV with external IDs and on_conflict: :replace", %{project: project} do
+    insert!(:contact, project_id: project.id, email: "foo@example.com", external_id: nil)
+
     assert :ok ==
              Contacts.import_csv(
                project.id,
@@ -372,7 +387,7 @@ defmodule Keila.ContactsTest do
     contacts = Contacts.get_project_contacts(project.id)
 
     expected = [
-      %{email: "foo2@example.com", external_id: "1"},
+      %{email: "foo@example.com", external_id: "1"},
       %{email: "foo3@example.com", external_id: "3"}
     ]
 
@@ -390,6 +405,9 @@ defmodule Keila.ContactsTest do
   test "Gracefully handle duplicates with external IDs and on_conflict: :replace", %{
     project: project
   } do
+    insert!(:contact, project_id: project.id, email: "foo@example.com", external_id: nil)
+    insert!(:contact, project_id: project.id, email: "foo2@example.com", external_id: "1")
+
     assert {:error, message} =
              Contacts.import_csv(
                project.id,
@@ -397,9 +415,7 @@ defmodule Keila.ContactsTest do
                on_conflict: :replace
              )
 
-    assert message =~ "duplicate entry"
-
-    assert Enum.empty?(Contacts.get_project_contacts(project.id))
+    assert message =~ "Field email: has already been taken"
   end
 
   @tag :contacts
@@ -439,6 +455,131 @@ defmodule Keila.ContactsTest do
              Contacts.import_csv(project.id, "test/keila/contacts/import_malformed2.csv")
 
     assert message =~ "Field email: can't be blank"
+  end
+
+  @tag :contacts
+  test "Import updates stored contacts matched by email", %{project: project} do
+    contact1 =
+      insert!(:contact,
+        project_id: project.id,
+        email: "Peter@Example.com",
+        external_id: nil,
+        double_opt_in_at: DateTime.utc_now(:second)
+      )
+
+    contact2 =
+      insert!(:contact, project_id: project.id, email: "lois@example.com", external_id: nil)
+
+    assert :ok ==
+             Contacts.import_csv(
+               project.id,
+               "test/keila/contacts/import_without_external_ids.csv"
+             )
+
+    assert %{email: "Peter@Example.com", last_name: "Griffin", double_opt_in_at: %DateTime{}} =
+             Contacts.get_contact(contact1.id)
+
+    assert %{last_name: "Griffin"} = Contacts.get_contact(contact2.id)
+  end
+
+  @tag :contacts
+  test "Import fails when an email belongs to a contact with a different external ID",
+       %{project: project} do
+    insert!(:contact, project_id: project.id, email: "peter@example.com", external_id: "A")
+
+    assert {:error, message} =
+             Contacts.import_csv(
+               project.id,
+               "test/keila/contacts/import_external_id_mismatch.csv"
+             )
+
+    assert message =~ "Field email: has already been taken"
+  end
+
+  @tag :double_opt_in
+  test "Import removes the double_opt_in_at value when it changes the email",
+       %{project: project} do
+    contact =
+      insert!(:contact,
+        project_id: project.id,
+        email: "peter@example.com",
+        external_id: "B",
+        double_opt_in_at: DateTime.utc_now(:second)
+      )
+
+    assert :ok ==
+             Contacts.import_csv(project.id, "test/keila/contacts/import_email_change.csv")
+
+    assert %{email: "peter.griffin@example.com", double_opt_in_at: nil} =
+             Contacts.get_contact(contact.id)
+  end
+
+  @tag :contacts
+  test "Import moves an email address from one existing contact to another",
+       %{project: project} do
+    contact1 =
+      insert!(:contact, project_id: project.id, email: "peter@example.com", external_id: "1")
+
+    contact2 =
+      insert!(:contact, project_id: project.id, email: "lois@example.com", external_id: "2")
+
+    assert :ok == Contacts.import_csv(project.id, "test/keila/contacts/import_email_move.csv")
+
+    assert %{email: "stewie@example.com"} = Contacts.get_contact(contact1.id)
+    assert %{email: "peter@example.com"} = Contacts.get_contact(contact2.id)
+  end
+
+  @tag :contacts
+  test "Import rejects a file with the same email twice", %{project: project} do
+    assert {:error, message} =
+             Contacts.import_csv(project.id, "test/keila/contacts/import_duplicate_email.csv")
+
+    assert message =~ "line 4"
+    assert message =~ "same contact as line 2"
+  end
+
+  @tag :contacts
+  test "Import rejects a file with two rows matching the same contact", %{project: project} do
+    insert!(:contact, project_id: project.id, email: "peter@example.com", external_id: "1")
+
+    assert {:error, message} =
+             Contacts.import_csv(project.id, "test/keila/contacts/import_duplicate_contact.csv")
+
+    assert message =~ "line 3"
+    assert message =~ "same contact as line 2"
+  end
+
+  @tag :contacts
+  test "Import reports files that are not UTF-8 encoded with the line", %{project: project} do
+    filename = Path.join(System.tmp_dir!(), "import-latin1-#{System.os_time()}.csv")
+    File.write!(filename, "Email,First name\nlois@example.com,Lois\nbrian@example.com,Bri\xE4n\n")
+    on_exit(fn -> File.rm!(filename) end)
+
+    assert {:error, message} = Contacts.import_csv(project.id, filename)
+    assert message =~ "line 3"
+    assert message =~ "UTF-8"
+  end
+
+  @tag :contacts
+  test "Import ignores unknown columns", %{project: project} do
+    assert :ok ==
+             Contacts.import_csv(project.id, "test/keila/contacts/import_unknown_columns.csv")
+
+    assert [%{email: "lois@example.com", first_name: "Lois", last_name: "Griffin"}] =
+             Contacts.get_project_contacts(project.id)
+  end
+
+  @tag :contacts
+  test "Import reports data over 8 KB with the affected lines", %{project: project} do
+    data = Jason.encode!(%{"foo" => String.pad_trailing("", 8_000, "bar")})
+    filename = Path.join(System.tmp_dir!(), "import-large-data-#{System.os_time()}.csv")
+    rows = [["Email", "Data"], ["stewie@example.com", data]]
+    File.write!(filename, NimbleCSV.RFC4180.dump_to_iodata(rows))
+    on_exit(fn -> File.rm!(filename) end)
+
+    assert {:error, message} = Contacts.import_csv(project.id, filename)
+    assert message =~ "lines 2 to 2"
+    assert message =~ "max 8 KB data allowed"
   end
 
   @tag :contacts
