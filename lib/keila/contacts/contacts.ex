@@ -253,6 +253,7 @@ defmodule Keila.Contacts do
   - `:notify` - PID of the process that is going to be sent progress notifications. Defaults to `self()`.
   - `:on_conflict` - What happens to Contacts that already exist. Defaults to `:replace`.
     - `:replace` - Fields with a value in the CSV file are replaced.
+    - `:merge` - Like `:replace`, but the keys of the `data` field are merged into the existing `data`.
     - `:ignore` - Existing Contacts are not changed.
   """
   @spec import_csv(Keila.Projects.Project.id(), String.t(), Keyword.t()) ::

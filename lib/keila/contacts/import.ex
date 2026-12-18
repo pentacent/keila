@@ -21,6 +21,7 @@ defmodule Keila.Contacts.Import do
     - `:notify` - pid used to send messages about upload progress
     - `:on_conflict`:
       - `:replace`: replace fields of existing contacts with non-empty cells from the CSV
+      - `:merge`: like `:replace`, but the keys of the `data` field are merged into the existing `data`
       - `:ignore`: ignore contacts that already exists on database and will do nothing
   """
   @spec import_csv(Keila.Projects.Project.id(), String.t(), Keyword.t()) ::
@@ -265,6 +266,7 @@ defmodule Keila.Contacts.Import do
     case Keyword.fetch!(opts, :on_conflict) do
       :ignore -> {:skip, contact}
       :replace -> get_replace_action!(contact, params, line)
+      :merge -> get_merge_action!(contact, params, line)
     end
   end
 
@@ -296,6 +298,16 @@ defmodule Keila.Contacts.Import do
       params
     end
   end
+
+  defp get_merge_action!(contact, params, line) do
+    get_replace_action!(contact, merge_data(params, contact), line)
+  end
+
+  defp merge_data(params = %{data: data}, %Contact{data: existing_data})
+       when is_map(data) and is_map(existing_data),
+       do: %{params | data: Map.merge(existing_data, data)}
+
+  defp merge_data(params, _contact), do: params
 
   # This function raises an error if a row has the email or external ID of an earlier row,
   # if two rows match the same existing contact, or if a row would be written with
@@ -371,7 +383,7 @@ defmodule Keila.Contacts.Import do
       reraise ImportError.database_error(e, first_line, last_line), __STACKTRACE__
   end
 
-  # Sets the email of stored contacts whose email changes to a random string first, so that
+  # Sets the email of existing contacts whose email changes to a random string first, so that
   # another row of the same batch can reuse their old address without violating the
   # unique constraint.
   defp release_emails([]), do: :ok

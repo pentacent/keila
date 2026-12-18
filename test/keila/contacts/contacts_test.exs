@@ -583,6 +583,47 @@ defmodule Keila.ContactsTest do
   end
 
   @tag :contacts
+  test "Import with on_conflict: :merge merges data", %{project: project} do
+    contact =
+      insert!(:contact,
+        project_id: project.id,
+        email: "peter@example.com",
+        first_name: "Peter",
+        data: %{"pet" => "Brian", "city" => "Quahog"}
+      )
+
+    assert :ok ==
+             Contacts.import_csv(project.id, "test/keila/contacts/import_merge.csv",
+               on_conflict: :merge
+             )
+
+    assert %{
+             first_name: "Peter",
+             last_name: "Griffin",
+             data: %{"pet" => "Brian", "city" => "Providence", "job" => "Brewery"}
+           } = Contacts.get_contact(contact.id)
+  end
+
+  @tag :contacts
+  test "Import with on_conflict: :merge rejects data that is not a JSON object",
+       %{project: project} do
+    insert!(:contact,
+      project_id: project.id,
+      email: "peter@example.com",
+      data: %{"pet" => "Brian"}
+    )
+
+    assert {:error, message} =
+             Contacts.import_csv(
+               project.id,
+               "test/keila/contacts/import_merge_invalid_data.csv",
+               on_conflict: :merge
+             )
+
+    assert message =~ "Field data: must be a JSON object"
+  end
+
+  @tag :contacts
   test "custom data is limited to 8 KB", %{project: project} do
     params = params(:contact)
     data = %{"foo" => String.pad_trailing("", 7_000, "bar")}

@@ -24,7 +24,7 @@ defmodule KeilaWeb.ContactImportLive do
 
   @impl true
   def handle_event("validate", %{"import" => import_options}, socket) do
-    {:noreply, assign(socket, :import_replace, import_options["replace"] == "true")}
+    {:noreply, assign(socket, :import_on_conflict, on_conflict(import_options))}
   end
 
   def handle_event("import", %{"import" => import_options}, socket) do
@@ -39,13 +39,11 @@ defmodule KeilaWeb.ContactImportLive do
         csv_filename = Path.join(System.tmp_dir!(), csv_basename)
         File.cp!(upload_path, csv_filename)
 
-        on_conflict = if import_options["replace"] == "true", do: :replace, else: :ignore
-
         task =
           Task.async(fn ->
             Keila.Contacts.import_csv(socket.assigns.current_project.id, csv_filename,
               notify: pid,
-              on_conflict: on_conflict
+              on_conflict: on_conflict(import_options)
             )
           end)
 
@@ -101,6 +99,12 @@ defmodule KeilaWeb.ContactImportLive do
     |> assign(:import_progress, 0)
     |> assign(:import_total, 0)
     |> assign(:import_error, nil)
-    |> assign(:import_replace, true)
+    |> assign(:import_on_conflict, :merge)
   end
+
+  # The custom data choice is only shown while "Update existing contacts" is checked.
+  # Without it, custom data is merged.
+  defp on_conflict(%{"update" => "false"}), do: :ignore
+  defp on_conflict(%{"custom_data" => "replace"}), do: :replace
+  defp on_conflict(_import_options), do: :merge
 end
