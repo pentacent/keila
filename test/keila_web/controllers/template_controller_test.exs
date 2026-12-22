@@ -60,6 +60,28 @@ defmodule KeilaWeb.TemplateControllerTest do
     end
 
     @tag :template_controller
+    test "creates a plain-text template with a working unsubscribe link", %{conn: conn} do
+      {conn, project} = with_login_and_project(conn)
+
+      params = %{"name" => "My Text Template", "type" => "text"}
+      conn = post(conn, Routes.template_path(conn, :post_new, project.id, template: params))
+
+      [_, template_id] = Regex.run(~r{/templates/(ntpl_[^/]+)}, redirected_to(conn, 302))
+      template = Templates.get_template(template_id)
+
+      campaign =
+        build(:mailings_campaign,
+          project_id: project.id,
+          settings: %{type: :text},
+          text_body: nil,
+          template: template
+        )
+
+      output = Keila.Mailings.CampaignRenderer.render_preview(campaign)
+      assert output.text_body =~ "Unsubscribe: #unsubscribe-preview-link"
+    end
+
+    @tag :template_controller
     test "validates params", %{conn: conn} do
       {conn, project} = with_login_and_project(conn)
       params = %{"name" => ""}

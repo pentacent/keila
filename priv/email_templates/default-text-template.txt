@@ -9,6 +9,6 @@ In a plain-text template, you can:
 </keila-content>
 
 --
-Unsubscribe: {{ unsubscribe_url }}
+Unsubscribe: {{ unsubscribe_link }}
 
 This newsletter is powered by Keila: https://www.keila.io
