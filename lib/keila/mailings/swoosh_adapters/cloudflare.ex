@@ -117,7 +117,7 @@ defmodule Keila.Mailings.SwooshAdapters.Cloudflare do
 
   defp prepare_body(email) do
     %{
-      "from" => address(email.from),
+      "from" => mailbox(email.from),
       "to" => recipient_field(email.to),
       "subject" => email.subject,
       "text" => email.text_body,
@@ -131,8 +131,8 @@ defmodule Keila.Mailings.SwooshAdapters.Cloudflare do
 
   defp reply_to(nil), do: nil
   defp reply_to([]), do: nil
-  defp reply_to([single | _]), do: address(single)
-  defp reply_to(single), do: address(single)
+  defp reply_to([single | _]), do: mailbox(single)
+  defp reply_to(single), do: mailbox(single)
 
   defp headers(headers) when map_size(headers) == 0, do: nil
 
@@ -177,6 +177,12 @@ defmodule Keila.Mailings.SwooshAdapters.Cloudflare do
   defp recipient_field(recipients), do: Enum.map(recipients, &address/1)
 
   defp recipients(recipients), do: Enum.map(recipients, &address/1)
+
+  # Cloudflare takes a display name only in the object form.
+  defp mailbox({name, address}) when is_binary(name) and name != "",
+    do: %{"address" => address, "name" => name}
+
+  defp mailbox(mailbox), do: address(mailbox)
 
   # Swoosh keeps a single sender as a {name, address} tuple and recipients as
   # lists of those tuples.

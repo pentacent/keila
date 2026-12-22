@@ -82,7 +82,7 @@ defmodule Keila.Mailings.SwooshAdapters.CloudflareTest do
     Cloudflare.deliver(email(), @config)
 
     assert decode(post_request()) == %{
-             "from" => "news@news.example.com",
+             "from" => %{"address" => "news@news.example.com", "name" => "Keila"},
              "to" => "recipient@example.com",
              "subject" => "Hello",
              "text" => "Plain",
@@ -108,7 +108,23 @@ defmodule Keila.Mailings.SwooshAdapters.CloudflareTest do
 
     Cloudflare.deliver(email, @config)
 
-    assert decode(post_request())["reply_to"] == "rico@example.com"
+    assert decode(post_request())["reply_to"] == %{
+             "address" => "rico@example.com",
+             "name" => "Rico"
+           }
+  end
+
+  test "sends plain addresses when from and reply-to have no display name" do
+    for name <- [nil, ""] do
+      email()
+      |> Map.put(:from, {name, "news@news.example.com"})
+      |> Map.put(:reply_to, {name, "rico@example.com"})
+      |> Cloudflare.deliver(@config)
+
+      body = decode(post_request())
+      assert body["from"] == "news@news.example.com"
+      assert body["reply_to"] == "rico@example.com"
+    end
   end
 
   test "forwards list and X- headers, lowercases Precedence, and drops disallowed headers" do
