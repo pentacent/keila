@@ -90,6 +90,18 @@ defmodule Keila.Mailings.SwooshAdapters.CloudflareTest do
            }
   end
 
+  test "omits a missing html or text body, which Cloudflare rejects as null" do
+    email() |> Map.put(:html_body, nil) |> Cloudflare.deliver(@config)
+    body = decode(post_request())
+    assert body["text"] == "Plain"
+    refute Map.has_key?(body, "html")
+
+    email() |> Map.put(:text_body, nil) |> Cloudflare.deliver(@config)
+    body = decode(post_request())
+    assert body["html"] == "<p>Plain</p>"
+    refute Map.has_key?(body, "text")
+  end
+
   test "sends cc and bcc as lists, and omits them when empty" do
     email =
       email()

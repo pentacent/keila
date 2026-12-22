@@ -119,10 +119,10 @@ defmodule Keila.Mailings.SwooshAdapters.Cloudflare do
     %{
       "from" => mailbox(email.from),
       "to" => recipient_field(email.to),
-      "subject" => email.subject,
-      "text" => email.text_body,
-      "html" => email.html_body
+      "subject" => email.subject
     }
+    |> put_if_present("text", email.text_body)
+    |> put_if_present("html", email.html_body)
     |> put_if_present("cc", recipient_field(email.cc))
     |> put_if_present("bcc", recipient_field(email.bcc))
     |> put_if_present("reply_to", reply_to(email.reply_to))
