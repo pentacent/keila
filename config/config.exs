@@ -76,6 +76,7 @@ config :keila, Keila.Mailings.SenderAdapters,
   adapters: [
     Keila.Mailings.SenderAdapters.SMTP,
     Keila.Mailings.SenderAdapters.AhaSend,
+    Keila.Mailings.SenderAdapters.Cloudflare,
     Keila.Mailings.SenderAdapters.Mailgun,
     Keila.Mailings.SenderAdapters.Postmark,
     Keila.Mailings.SenderAdapters.Sendgrid,
