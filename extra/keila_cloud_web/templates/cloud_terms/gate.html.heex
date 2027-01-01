@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang={Gettext.get_locale()}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{dgettext("cloud", "Terms of Service")} · Keila</title>
+    <link rel="stylesheet" href={Routes.static_path(@conn, "/css/app.css")} />
+  </head>
+  <body class="min-h-screen flex flex-col items-center justify-center gap-12 p-8 text-center text-white">
+    <div class="inline-flex items-start text-emerald-500">
+      <span class="flex h-11 w-11 -mr-1">
+        {render_icon(:logo)}
+      </span>
+      <span class="text-3xl font-light">Keila</span>
+    </div>
+
+    <main class="max-w-4xl flex flex-col gap-4 p-4 sm:p-8 bg-gray-800">
+      <h1 class="text-4xl font-bold">
+        {dgettext("cloud", "We've updated our terms")}
+      </h1>
+
+      <div class="grid md:grid-cols-[1fr_auto] gap-8 text-left">
+        <div class="flex flex-col gap-4">
+          <div class="prose-sm prose-invert [&_a]:underline">
+            {dgettext_md(
+              "cloud",
+              """
+              We are introducing new Terms of Service for Keila Cloud. Please take a moment to review them.
+
+              The new terms automatically include our Data Processing Agreement (DPA). The DPA covers how we process the data of your contacts on your behalf under the GDPR (and US privacy laws such as CCPA). Signing it separately is no longer necessary.
+
+              We are also adding Friendly Captcha GmbH (Germany) and AhaSend B.V. (Netherlands) to the list of approved subprocessors. This is an important step for us towards a more sovereign European tech stack. The most important change for you: Starting on January 15, we will deprecate hCaptcha and you will be able to create signup forms without tracking cookies or data transfer outside of the EEA. Your existing forms will continue to work as before.
+
+              If you have any questions, please don't hesitate to reach out to us at [%{support_email}](mailto:%{support_email}).
+              """,
+              support_email: "hello@keila.io"
+            )}
+          </div>
+          <div class="prose-sm prose-invert text-xs">
+            {dgettext_md(
+              "cloud",
+              "**Please note:** The updated subprocessor list will apply automatically to your account unless you object before January 15, 2027. The new Terms of Service will apply automatically unless you object before February 1, 2027. If you object to the new subprocessors, you may terminate your contract before they apply. If you object to the new Terms of Service, the previous terms continue to apply, and either side may terminate the contract as of February 1, 2027."
+            )}
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 pt-4 md:pt-0 md:pl-8 border-t md:border-t-0 md:border-l border-gray-700">
+          <.document title={dgettext("cloud", "Terms of Service")} urls={@version.terms} />
+          <hr class="border-gray-500" />
+          <.document title={dgettext("cloud", "Data Processing Agreement")} urls={@version.dpa} />
+          <.document
+            title={dgettext("cloud", "Technical and Organizational Measures")}
+            urls={@version.tom}
+          />
+          <.document title={dgettext("cloud", "Subprocessors")} urls={@version.subprocessors} />
+          <hr class="border-gray-500" />
+          <.document title={dgettext("cloud", "Privacy Policy")} urls={@version.privacy_policy} />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 mt-4">
+        <.form for={%{}} action={~p"/account/terms"} method="post">
+          <input type="hidden" name="version" value={@version.date} />
+          <input type="hidden" name="return_to" value={@return_to} />
+          <button type="submit" class="button button--large button--cta">
+            {dgettext("cloud", "Accept new terms")}
+          </button>
+        </.form>
+
+        <%= if @status == :optional do %>
+          <.form for={%{}} action={~p"/account/terms/dismiss"} method="post">
+            <input type="hidden" name="return_to" value={@return_to} />
+            <button type="submit" class="button button--text button--large">
+              {dgettext("cloud", "Remind me later")}
+            </button>
+          </.form>
+        <% end %>
+      </div>
+
+      <p class="text-sm text-gray-400 text-justify">
+        {dgettext(
+          "cloud",
+          "By accepting, you confirm that you are authorized to do so on behalf of the account holder."
+        )}
+      </p>
+    </main>
+
+    <div class="flex gap-6 text-sm text-gray-400 [&_a]:underline">
+      <a href={~p"/account"}>{gettext("Account")}</a>
+      <a href={Routes.auth_path(@conn, :logout)}>{gettext("Sign out")}</a>
+    </div>
+  </body>
+</html>

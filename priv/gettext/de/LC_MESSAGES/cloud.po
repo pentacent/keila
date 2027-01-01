@@ -128,11 +128,6 @@ msgstr "Bevor du E-Mails versenden kannst, benötigen wir noch einige Informatio
 msgid "Business/organization name"
 msgstr "Name der Firma/Organisation"
 
-#: extra/keila_cloud_web/components/cloud_registration.ex:11
-#, elixir-autogen, elixir-format
-msgid "By creating an account, you agree to our [terms of service](%{tos_link}). Please also acknowledge our [privacy policy](%{pp_link})."
-msgstr "Mit dem Erstellen eines Kontos stimmst du unseren [AGB](%{tos_link}) zu. Bitte beachte auch unsere [Datenschutzerkllärung](%{pp_link})."
-
 #: extra/keila_cloud_web/components/subscription_status.ex:309
 #, elixir-autogen, elixir-format
 msgid "Cancel subscription"
@@ -960,3 +955,108 @@ msgstr "Individuellen Plan speichern"
 #, elixir-autogen, elixir-format
 msgid "Sorry, this shouldn’t have happened! Please reach out to our support at [%{support_email}](mailto:%{support_email})."
 msgstr "Entschuldigung, das hätte nicht passieren dürfen! Bitte wende dich an unseren Support unter [%{support_email}](mailto:%{support_email})."
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "**Please note:** The updated subprocessor list will apply automatically to your account unless you object before January 15, 2027. The new Terms of Service will apply automatically unless you object before February 1, 2027. If you object to the new subprocessors, you may terminate your contract before they apply. If you object to the new Terms of Service, the previous terms continue to apply, and either side may terminate the contract as of February 1, 2027."
+msgstr "**Bitte beachte:** Die aktualisierte Liste der Unterauftragsverarbeiter gilt automatisch für dein Konto, sofern du nicht vor dem 15. Januar 2027 widersprichst. Die neuen AGB gelten automatisch, sofern du nicht vor dem 1. Februar 2027 widersprichst. Wenn du den neuen Unterauftragsverarbeitern widersprichst, kannst du deinen Vertrag kündigen, bevor sie zur Anwendung kommen. Wenn du den neuen AGB widersprichst, gelten die bisherigen Bedingungen weiter und beide Seiten können den Vertrag zum 1. Februar 2027 kündigen."
+
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:51
+#, elixir-autogen, elixir-format
+msgid "Accept"
+msgstr "Akzeptieren"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "Accept new terms"
+msgstr "Neue Bedingungen akzeptieren"
+
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:63
+#, elixir-autogen, elixir-format
+msgid "Accepted"
+msgstr "Akzeptiert"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:81
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:55
+#, elixir-autogen, elixir-format
+msgid "By accepting, you confirm that you are authorized to do so on behalf of the account holder."
+msgstr "Mit deiner Zustimmung bestätigst du, dass du dazu im Namen des Kontoinhabers berechtigt bist."
+
+#: extra/keila_cloud_web/components/cloud_registration.ex:13
+#, elixir-autogen, elixir-format
+msgid "By signing up, you accept our [Terms of Service](%{terms_url}) and [Data Processing Agreement](%{dpa_url}). More on data protection in our [privacy policy](%{privacy_policy_url})."
+msgstr "Mit der Registrierung akzeptierst du unsere [AGB](%{terms_url}) und die [AVV](%{dpa_url}). Mehr zum Datenschutz in unserer [Datenschutzerklärung](%{privacy_policy_url})."
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:50
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:75
+#, elixir-autogen, elixir-format
+msgid "Data Processing Agreement"
+msgstr "Auftragsverarbeitungsvertrag"
+
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "Documents"
+msgstr "Dokumente"
+
+#: lib/keila_web/templates/account/edit.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Here you can find the Terms of Service and the Data Processing Agreement for your account."
+msgstr "Hier findest du die AGB und die AVV für dein Konto."
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:57
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:70
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Datenschutzerklärung"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "Remind me later"
+msgstr "Später erinnern"
+
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Status"
+msgstr "Status"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:55
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:80
+#, elixir-autogen, elixir-format
+msgid "Subprocessors"
+msgstr "Unterauftragsverarbeiter"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:52
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:77
+#, elixir-autogen, elixir-format
+msgid "Technical and Organizational Measures"
+msgstr "Technische und organisatorische Maßnahmen"
+
+#: extra/keila_cloud_web/controllers/cloud_terms_controller.ex:15
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:6
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:48
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:4
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:69
+#: lib/keila_web/templates/account/edit.html.heex:97
+#, elixir-autogen, elixir-format
+msgid "Terms of Service"
+msgstr "Allgemeine Geschäftsbedingungen"
+
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Version"
+msgstr "Version"
+
+#: lib/keila_web/templates/account/edit.html.heex:108
+#, elixir-autogen, elixir-format
+msgid "View Terms of Service"
+msgstr "AGB ansehen"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "We are introducing new Terms of Service for Keila Cloud. Please take a moment to review them.\n\nThe new terms automatically include our Data Processing Agreement (DPA). The DPA covers how we process the data of your contacts on your behalf under the GDPR (and US privacy laws such as CCPA). Signing it separately is no longer necessary.\n\nWe are also adding Friendly Captcha GmbH (Germany) and AhaSend B.V. (Netherlands) to the list of approved subprocessors. This is an important step for us towards a more sovereign European tech stack. The most important change for you: Starting on January 15, we will deprecate hCaptcha and you will be able to create signup forms without tracking cookies or data transfer outside of the EEA. Your existing forms will continue to work as before.\n\nIf you have any questions, please don't hesitate to reach out to us at [%{support_email}](mailto:%{support_email}).\n"
+msgstr "Wir führen neue Allgemeine Geschäftsbedingungen für Keila Cloud ein. Bitte nimm dir einen Moment Zeit, sie durchzulesen.\n\nDie neuen AGB enthalten automatisch unsere Vereinbarung zur Auftragsverarbeitung (AVV). Die AVV regelt, wie wir die Daten deiner Kontakte in deinem Auftrag nach der DSGVO verarbeiten. Eine separate Unterschrift ist nun nicht mehr nötig.\n\nAußerdem nehmen wir die Friendly Captcha GmbH (Deutschland) und die AhaSend B.V. (Niederlande) in die Liste der genehmigten Unterauftragsverarbeiter auf. Das ist für uns ein wichtiger Schritt hin zu einem souveräneren europäischen Tech-Stack. Die wichtigste Änderung für dich: Ab dem 15. Januar werden neue Formulare nicht mehr hCaptcha verwenden und du kannst dann Anmeldeformulare ohne Tracking-Cookies und ohne Datenübermittlung außerhalb des EWR erstellen. Deine bestehenden Formulare funktionieren weiterhin wie bisher.\n\nWenn du Fragen hast, melde dich gerne bei uns unter [%{support_email}](mailto:%{support_email}).\n"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "We've updated our terms"
+msgstr "Wir haben unsere Bedingungen aktualisiert"

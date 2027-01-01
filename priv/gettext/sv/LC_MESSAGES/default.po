@@ -36,6 +36,7 @@ msgstr "(valfritt)"
 msgid "API Key"
 msgstr "API-nyckel"
 
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:89
 #: lib/keila_web/templates/layout/_menu.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "Account"
@@ -1112,6 +1113,7 @@ msgstr "Inställningar"
 msgid "Sign in."
 msgstr "Logga in."
 
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:90
 #: lib/keila_web/templates/layout/_menu.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "Sign out"

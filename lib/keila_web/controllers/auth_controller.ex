@@ -28,6 +28,7 @@ defmodule KeilaWeb.AuthController do
       case Auth.create_user(user_params, url_fn: &Routes.auth_url(conn, :activate, &1)) do
         {:ok, user} ->
           maybe_set_cloud_data(user, params["account"])
+          maybe_record_cloud_terms_acceptance(user)
 
           conn
           |> log_auth_event(:register, user.id)
@@ -69,6 +70,17 @@ defmodule KeilaWeb.AuthController do
   end
 
   defp maybe_set_cloud_data(_user, _params), do: :ok
+
+  Keila.if_cloud do
+    defp maybe_record_cloud_terms_acceptance(user) do
+      if version = KeilaCloud.Terms.get_current_version() do
+        account = Keila.Accounts.get_user_account(user.id)
+        {:ok, _acceptance} = KeilaCloud.Terms.record_acceptance(account.id, user.id, version.date)
+      end
+    end
+  else
+    defp maybe_record_cloud_terms_acceptance(_user), do: :ok
+  end
 
   @spec activate(Plug.Conn.t(), map()) :: Plug.Conn.t()
   def activate(conn, %{"token" => token}) do

@@ -12,12 +12,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: lib/keila_web/controllers/auth_controller.ex:91
+#: lib/keila_web/controllers/auth_controller.ex:103
 #, elixir-autogen, elixir-format
 msgid "Activation required"
 msgstr "Aktivering krävs"
 
-#: lib/keila_web/controllers/auth_controller.ex:79
+#: lib/keila_web/controllers/auth_controller.ex:91
 #, elixir-autogen, elixir-format
 msgid "Activation successful"
 msgstr "Aktiveringen lyckades"
@@ -102,19 +102,19 @@ msgstr "Hantera konto"
 msgid "New password saved."
 msgstr "Det nya lösenordet har sparats."
 
-#: lib/keila_web/controllers/auth_controller.ex:246
+#: lib/keila_web/controllers/auth_controller.ex:258
 #, elixir-autogen, elixir-format
 msgid "Not found"
 msgstr "Hittades inte"
 
-#: lib/keila_web/controllers/auth_controller.ex:137
-#: lib/keila_web/controllers/auth_controller.ex:164
-#: lib/keila_web/controllers/auth_controller.ex:195
+#: lib/keila_web/controllers/auth_controller.ex:149
+#: lib/keila_web/controllers/auth_controller.ex:176
+#: lib/keila_web/controllers/auth_controller.ex:207
 #, elixir-autogen, elixir-format
 msgid "Password reset"
 msgstr "Återställ lösenord"
 
-#: lib/keila_web/controllers/auth_controller.ex:182
+#: lib/keila_web/controllers/auth_controller.ex:194
 #, elixir-autogen, elixir-format
 msgid "Password reset successful"
 msgstr "Lösenordet har återställts"
@@ -134,8 +134,8 @@ msgstr "Bekräfta din e-postadress"
 msgid "Please activate your account first."
 msgstr "Aktivera ditt konto först."
 
-#: lib/keila_web/controllers/auth_controller.ex:46
-#: lib/keila_web/controllers/auth_controller.ex:154
+#: lib/keila_web/controllers/auth_controller.ex:47
+#: lib/keila_web/controllers/auth_controller.ex:166
 #: lib/keila_web/controllers/public_form_controller.ex:67
 #, elixir-autogen, elixir-format
 msgid "Please complete the captcha."
@@ -151,7 +151,7 @@ msgstr "Skicka aktiveringslänken igen"
 msgid "Reset your password."
 msgstr "Återställ ditt lösenord."
 
-#: lib/keila_web/controllers/auth_controller.ex:225
+#: lib/keila_web/controllers/auth_controller.ex:237
 #: lib/keila_web/templates/auth/login.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Sign in"
@@ -167,12 +167,12 @@ msgstr "Logga in här med din e-postadress och ditt lösenord."
 msgid "Sign in."
 msgstr "Logga in."
 
-#: lib/keila_web/controllers/auth_controller.ex:60
+#: lib/keila_web/controllers/auth_controller.ex:61
 #, elixir-autogen, elixir-format
 msgid "Sign up"
 msgstr "Registrera dig"
 
-#: lib/keila_web/controllers/auth_controller.ex:35
+#: lib/keila_web/controllers/auth_controller.ex:36
 #, elixir-autogen, elixir-format
 msgid "Sign up successful"
 msgstr "Registreringen lyckades"

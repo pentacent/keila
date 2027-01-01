@@ -44,11 +44,17 @@ defmodule KeilaWeb.Router do
     post "/auth/reset/:token", AuthController, :post_reset_change_password
   end
 
-  # Authenticated Routes without activation requirement
   pipeline :activation_not_required do
     plug KeilaWeb.AuthSession.RequireAuthPlug, allow_not_activated: true
   end
 
+  pipeline :require_cloud_terms_acceptance do
+    Keila.if_cloud do
+      plug KeilaCloudWeb.RequireTermsAcceptancePlug
+    end
+  end
+
+  # Authenticated Routes without activation requirement
   scope "/", KeilaWeb do
     pipe_through [:browser, :activation_not_required]
 
@@ -56,7 +62,7 @@ defmodule KeilaWeb.Router do
     post "/auth/activate", AuthController, :post_activate_resend
   end
 
-  # Authenticated Routes without a Project context
+  # Authenticated Routes without a Project context that don't require Cloud ToS acceptance
   scope "/", KeilaWeb do
     pipe_through [:browser, KeilaWeb.AuthSession.RequireAuthPlug]
 
@@ -66,11 +72,22 @@ defmodule KeilaWeb.Router do
     put "/account", AccountController, :post_edit
 
     Keila.if_cloud do
+      get "/account/terms", CloudTermsController, :index
+      post "/account/terms", CloudTermsController, :accept
+      post "/account/terms/dismiss", CloudTermsController, :dismiss
+
+      delete "/account/subscription", CloudAccountController, :delete_subscription
+      get "/account/billing", CloudBillingController, :index
+    end
+  end
+
+  # Authenticated Routes without a Project context
+  scope "/", KeilaWeb do
+    pipe_through [:browser, KeilaWeb.AuthSession.RequireAuthPlug, :require_cloud_terms_acceptance]
+
+    Keila.if_cloud do
       get "/account/onboarding", CloudAccountController, :onboarding
       get "/account/await-subscription", CloudAccountController, :await_subscription
-      delete "/account/subscription", CloudAccountController, :delete_subscription
-
-      get "/account/billing", CloudBillingController, :index
     end
 
     get "/", ProjectController, :index
@@ -113,7 +130,12 @@ defmodule KeilaWeb.Router do
 
   # Authenticated Routes within a Project context
   scope "/", KeilaWeb do
-    pipe_through [:browser, KeilaWeb.AuthSession.RequireAuthPlug, KeilaWeb.ProjectPlug]
+    pipe_through [
+      :browser,
+      KeilaWeb.AuthSession.RequireAuthPlug,
+      :require_cloud_terms_acceptance,
+      KeilaWeb.ProjectPlug
+    ]
 
     get "/projects/:project_id", ProjectController, :show
     get "/projects/:project_id/edit", ProjectController, :edit

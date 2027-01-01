@@ -2,18 +2,9 @@ require Keila
 
 Keila.if_cloud do
   defmodule KeilaWeb.CloudAccountView do
-    use Phoenix.View,
-      root: "extra/keila_cloud_web/templates",
-      namespace: KeilaWeb
-
-    use PhoenixHTMLHelpers
-    use Phoenix.LiveView
-    use KeilaWeb.Gettext
-    import Phoenix.Component
-    import KeilaWeb.ErrorHelpers
-    import Ecto.Changeset
+    use KeilaCloudWeb, :view
+    import Ecto.Changeset, only: [get_field: 2]
     alias KeilaCloud.Countries
-    alias Phoenix.LiveView.JS
 
     def country(changeset), do: get_field(changeset, :country)
 

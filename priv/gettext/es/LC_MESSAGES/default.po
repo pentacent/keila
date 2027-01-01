@@ -34,6 +34,7 @@ msgstr "(opcional)"
 msgid "API Key"
 msgstr "Clave API"
 
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:89
 #: lib/keila_web/templates/layout/_menu.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "Account"
@@ -1110,6 +1111,7 @@ msgstr "Ajustes"
 msgid "Sign in."
 msgstr "Iniciar sesión."
 
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:90
 #: lib/keila_web/templates/layout/_menu.html.heex:167
 #, elixir-autogen, elixir-format
 msgid "Sign out"

@@ -10,12 +10,12 @@
 msgid ""
 msgstr ""
 
-#: lib/keila_web/controllers/auth_controller.ex:91
+#: lib/keila_web/controllers/auth_controller.ex:103
 #, elixir-autogen, elixir-format
 msgid "Activation required"
 msgstr "Ativação necessária"
 
-#: lib/keila_web/controllers/auth_controller.ex:79
+#: lib/keila_web/controllers/auth_controller.ex:91
 #, elixir-autogen, elixir-format
 msgid "Activation successful"
 msgstr "Ativação bem-sucedida"
@@ -77,19 +77,19 @@ msgstr "Gerenciar Conta"
 msgid "New password saved."
 msgstr "Nova senha salva."
 
-#: lib/keila_web/controllers/auth_controller.ex:246
+#: lib/keila_web/controllers/auth_controller.ex:258
 #, elixir-autogen, elixir-format
 msgid "Not found"
 msgstr "Não encontrado"
 
-#: lib/keila_web/controllers/auth_controller.ex:137
-#: lib/keila_web/controllers/auth_controller.ex:164
-#: lib/keila_web/controllers/auth_controller.ex:195
+#: lib/keila_web/controllers/auth_controller.ex:149
+#: lib/keila_web/controllers/auth_controller.ex:176
+#: lib/keila_web/controllers/auth_controller.ex:207
 #, elixir-autogen, elixir-format
 msgid "Password reset"
 msgstr "Redefinição de senha"
 
-#: lib/keila_web/controllers/auth_controller.ex:182
+#: lib/keila_web/controllers/auth_controller.ex:194
 #, elixir-autogen, elixir-format
 msgid "Password reset successful"
 msgstr "Redefinição de senha bem-sucedida"
@@ -109,8 +109,8 @@ msgstr "Por favor, verifique seu e-mail"
 msgid "Please activate your account first."
 msgstr "Por favor, ative sua conta primeiro."
 
-#: lib/keila_web/controllers/auth_controller.ex:46
-#: lib/keila_web/controllers/auth_controller.ex:154
+#: lib/keila_web/controllers/auth_controller.ex:47
+#: lib/keila_web/controllers/auth_controller.ex:166
 #: lib/keila_web/controllers/public_form_controller.ex:67
 #, elixir-autogen, elixir-format
 msgid "Please complete the captcha."
@@ -126,7 +126,7 @@ msgstr "Reenviar link de ativação"
 msgid "Reset your password."
 msgstr "Redefina sua senha."
 
-#: lib/keila_web/controllers/auth_controller.ex:225
+#: lib/keila_web/controllers/auth_controller.ex:237
 #: lib/keila_web/templates/auth/login.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Sign in"
@@ -142,12 +142,12 @@ msgstr "Entre com seu endereço de e-mail e senha aqui."
 msgid "Sign in."
 msgstr "Entrar."
 
-#: lib/keila_web/controllers/auth_controller.ex:60
+#: lib/keila_web/controllers/auth_controller.ex:61
 #, elixir-autogen, elixir-format
 msgid "Sign up"
 msgstr "Cadastrar-se"
 
-#: lib/keila_web/controllers/auth_controller.ex:35
+#: lib/keila_web/controllers/auth_controller.ex:36
 #, elixir-autogen, elixir-format
 msgid "Sign up successful"
 msgstr "Cadastro realizado com sucesso"
