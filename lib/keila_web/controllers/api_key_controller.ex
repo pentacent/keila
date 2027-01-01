@@ -30,7 +30,7 @@ defmodule KeilaWeb.ApiKeyController do
   end
 
   def delete(conn, %{"id" => id}) do
-    Auth.delete_project_api_key(current_project(conn).id, id)
+    Auth.delete_project_api_key(current_user(conn).id, current_project(conn).id, id)
 
     conn
     |> log_auth_event(:delete_api_key, current_user(conn).id,

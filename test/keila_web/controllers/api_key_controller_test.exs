@@ -53,5 +53,23 @@ defmodule KeilaWeb.ApiKeyControllerTest do
       assert redirected_to(conn, 302) =~ Routes.api_key_path(conn, :index, project.id)
       assert nil == Auth.find_api_key(token.key)
     end
+
+    @tag :api_controller_test
+    test "does not delete API key owned by another project member", %{conn: conn} do
+      {conn, project} = with_login_and_project(conn)
+      owner = conn.assigns.current_user
+      {:ok, token} = Auth.create_api_key(owner.id, project.id, "Owner's Key")
+
+      other_user = insert!(:activated_user)
+      :ok = Auth.add_user_to_group(other_user.id, project.group_id)
+
+      conn = with_login(conn, user: other_user)
+      conn = delete(conn, Routes.api_key_path(conn, :delete, project.id, token.id))
+
+      assert redirected_to(conn, 302) =~ Routes.api_key_path(conn, :index, project.id)
+      assert %Auth.Token{} = Auth.find_api_key(token.key)
+      assert [%Auth.Token{id: token_id}] = Auth.get_user_project_api_keys(owner.id, project.id)
+      assert token_id == token.id
+    end
   end
 end
