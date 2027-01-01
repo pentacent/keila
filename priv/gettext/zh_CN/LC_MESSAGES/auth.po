@@ -1,0 +1,224 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/keila_web/controllers/auth_controller.ex:90
+#, elixir-autogen, elixir-format
+msgid "Activation required"
+msgstr "请激活账号"
+
+#: lib/keila_web/controllers/auth_controller.ex:78
+#, elixir-autogen, elixir-format
+msgid "Activation successful"
+msgstr "账号激活成功"
+
+#: lib/keila_web/templates/auth/activate_resend_success.html.heex:4
+#: lib/keila_web/templates/auth/register_success.html.heex:4
+#: lib/keila_web/templates/auth/reset_success.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Check your inbox!"
+msgstr "请查收邮件！"
+
+#: lib/keila_web/templates/auth/login.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Don’t have an account?"
+msgstr "还没有账号？"
+
+#: lib/keila_web/templates/auth/login.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Forgot your password?"
+msgstr "忘记密码？"
+
+#: lib/keila_web/templates/auth/activate_success.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Get started!"
+msgstr "开始使用！"
+
+#: lib/keila/auth/emails.ex:81
+#, elixir-autogen, elixir-format
+msgid "Hey there,\n\nplease confirm your new email address by visiting the following link:\n\n%{url}\n\nIf you weren’t trying to change your email address, simply ignore this message.\n"
+msgstr "你好，\n\n请打开以下链接确认你的新邮箱地址：\n\n%{url}\n\n如果这不是你本人的操作，直接忽略此邮件即可。\n"
+
+#: lib/keila/auth/emails.ex:128
+#, elixir-autogen, elixir-format
+msgid "Hey there,\n\nyou can login to Keila with the following link:\n\n%{url}\n\nIf you haven’t requested a login, simply ignore this message.\n"
+msgstr "你好，\n\n点击以下链接即可登录 Keila：\n\n%{url}\n\n如果你没有请求登录，直接忽略此邮件即可。\n"
+
+#: lib/keila/auth/emails.ex:104
+#, elixir-autogen, elixir-format
+msgid "Hey there,\n\nyou have requested a password reset for your Keila account.\n\nYou can set a new password by visiting the following link:\n\n%{url}\n\nIf you weren’t trying to reset your password, simply ignore this message.\n"
+msgstr "你好，\n\n我们收到了你重置 Keila 账号密码的请求。\n\n请访问以下链接设置新密码：\n\n%{url}\n\n如果这不是你本人的操作，直接忽略此邮件即可。\n"
+
+#: lib/keila_web/templates/auth/reset_success.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "If you have an account, we’ve sent you a verification link to %{email}."
+msgstr "如果该邮箱已注册，验证链接已发送至 %{email}。"
+
+#: lib/keila_web/templates/auth/404.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "It seems like your link has expired or is invalid."
+msgstr "该链接已过期或无效。"
+
+#: lib/keila_web/controllers/account_controller.ex:42
+#, elixir-autogen, elixir-format
+msgid "Manage Account"
+msgstr "账号设置"
+
+#: lib/keila_web/controllers/account_controller.ex:18
+#, elixir-autogen, elixir-format
+msgid "New password saved."
+msgstr "新密码已保存。"
+
+#: lib/keila_web/controllers/auth_controller.ex:235
+#, elixir-autogen, elixir-format
+msgid "Not found"
+msgstr "页面不存在"
+
+#: lib/keila_web/controllers/auth_controller.ex:132
+#: lib/keila_web/controllers/auth_controller.ex:159
+#: lib/keila_web/controllers/auth_controller.ex:192
+#, elixir-autogen, elixir-format
+msgid "Password reset"
+msgstr "重置密码"
+
+#: lib/keila_web/controllers/auth_controller.ex:179
+#, elixir-autogen, elixir-format
+msgid "Password reset successful"
+msgstr "密码已重置"
+
+#: lib/keila/auth/emails.ex:55
+#, elixir-autogen, elixir-format
+msgid "Please Verify Your Account"
+msgstr "请验证你的账号"
+
+#: lib/keila/auth/emails.ex:78
+#, elixir-autogen, elixir-format
+msgid "Please Verify Your Email"
+msgstr "请验证你的邮箱"
+
+#: lib/keila_web/templates/auth/activate_required.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Please activate your account first."
+msgstr "请先激活账号。"
+
+#: lib/keila_web/controllers/auth_controller.ex:45
+#: lib/keila_web/controllers/auth_controller.ex:149
+#: lib/keila_web/controllers/public_form_controller.ex:64
+#, elixir-autogen, elixir-format
+msgid "Please complete the captcha."
+msgstr "请先完成验证码验证。"
+
+#: lib/keila_web/templates/auth/activate_required.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "Resend activation link"
+msgstr "重发激活邮件"
+
+#: lib/keila_web/templates/auth/login.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "Reset your password."
+msgstr "重置密码"
+
+#: lib/keila_web/controllers/auth_controller.ex:215
+#: lib/keila_web/templates/auth/login.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登录"
+
+#: lib/keila_web/templates/auth/login.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Sign in with your email address and password here."
+msgstr "输入邮箱和密码登录。"
+
+#: lib/keila_web/templates/auth/login.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Sign in."
+msgstr "登录"
+
+#: lib/keila_web/controllers/auth_controller.ex:59
+#, elixir-autogen, elixir-format
+msgid "Sign up"
+msgstr "注册"
+
+#: lib/keila_web/controllers/auth_controller.ex:34
+#, elixir-autogen, elixir-format
+msgid "Sign up successful"
+msgstr "注册成功"
+
+#: lib/keila_web/templates/auth/login.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "Sign up."
+msgstr "立即注册"
+
+#: lib/keila_web/templates/auth/activate_success.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "Thanks for verifying your email."
+msgstr "邮箱验证成功。"
+
+#: lib/keila_web/templates/auth/404.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "That didn’t work :-("
+msgstr "出错了 :-("
+
+#: lib/keila_web/templates/auth/activate_success.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Welcome to Keila!"
+msgstr "欢迎使用 Keila！"
+
+#: lib/keila/auth/emails.ex:58
+#, elixir-autogen, elixir-format
+msgid "Welcome to Keila,\n\nplease confirm your new account by visiting the following link:\n\n%{url}\n\nIf you weren’t trying to create an account, simply ignore this message.\n"
+msgstr "欢迎加入 Keila！\n\n请访问以下链接激活你的新账号：\n\n%{url}\n\n如果你没有注册过 Keila，直接忽略此邮件即可。\n"
+
+#: lib/keila_web/templates/auth/activate_resend_success.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "We’ve resent your verification link to %{email}."
+msgstr "已重新发送验证链接至 %{email}。"
+
+#: lib/keila_web/templates/auth/register_success.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "We’ve sent you a verification link to %{email}."
+msgstr "验证链接已发送至 %{email}。"
+
+#: lib/keila_web/templates/auth/reset_change_password_success.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "You can now continue using Keila."
+msgstr "现在可以继续使用 Keila 了。"
+
+#: lib/keila_web/templates/auth/activate_required.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "You need to verify your email before you can use Keila. Please check your inbox."
+msgstr "使用 Keila 前需先验证邮箱，请查看收件箱。"
+
+#: lib/keila/auth/emails.ex:101
+#, elixir-autogen, elixir-format
+msgid "Your Account Reset Link"
+msgstr "Keila 密码重置链接"
+
+#: lib/keila/auth/emails.ex:125
+#, elixir-autogen, elixir-format
+msgid "Your Login Link"
+msgstr "Keila 登录链接"
+
+#: lib/keila_web/templates/auth/reset_change_password_success.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Log in with your new password"
+msgstr "使用新密码登录"
+
+#: lib/keila/auth/emails.ex:151
+#, elixir-autogen, elixir-format
+msgid "Hey there,\n\nplease verify your sender email address by visiting the following link:\n\n%{url}\n\nIf you didn't request this verification, please ignore this message and\ndo not click on the link.\n"
+msgstr "你好，\n\n请访问以下链接验证你的发件人邮箱：\n\n%{url}\n\n如果这不是你本人的操作，请直接忽略此邮件，\n不要点击链接。\n"
+
+#: lib/keila/auth/emails.ex:148
+#, elixir-autogen, elixir-format
+msgid "Please Verify Your Email for Keila"
+msgstr "请验证你的 Keila 发件人邮箱"
