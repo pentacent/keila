@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Asia Pacific (Auckland) `ap-southeast-6` in the SES sender's region list
+
 ## Version 0.40.2
 
 > 🔒 Updated dependencies to address security advisories. Updating is recommended for all instances.
