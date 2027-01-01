@@ -62,7 +62,7 @@ defmodule KeilaWeb.PutLocalePlug do
         [language] ->
           {language, 1.0}
 
-        [language, quality] ->
+        [language, quality | _] ->
           case Float.parse(quality) do
             {quality, _} -> {language, quality}
             :error -> {language, 1.0}
