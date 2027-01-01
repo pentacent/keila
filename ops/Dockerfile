@@ -15,7 +15,7 @@ RUN mix local.hex --force && \
     mix deps.get && \
     mix deps.compile
 
-COPY assets/package.json assets/package-lock.json ./assets/
+COPY assets/package.json assets/package-lock.json assets/.npmrc ./assets/
 RUN npm ci --prefix ./assets
 
 COPY . .
