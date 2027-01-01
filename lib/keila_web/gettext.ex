@@ -21,7 +21,8 @@ defmodule KeilaWeb.Gettext do
       {"Magyar", "hu"},
       {"Português (Brasil)", "pt_BR"},
       {"Svenska", "sv"},
-      {"Български", "bg"}
+      {"Български", "bg"},
+      {"日本語", "ja"}
     ]
   end
 end

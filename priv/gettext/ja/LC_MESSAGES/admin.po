@@ -1,0 +1,178 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new translations manually only if they're dynamic
+#  translations that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here as no
+#  effect: edit them in PO (.po) files instead.
+msgid ""
+msgstr ""
+"Project-Id-Version: Keila 0.40.2\n"
+"POT-Creation-Date: 2026-09-08 00:00+0000\n"
+"PO-Revision-Date: 2026-12-27 19:45+0900\n"
+"Last-Translator: Yuki Kondo <yukilab.m@gmail.com>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/keila_web/templates/user_admin/show_credits.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "%{remaining} / %{total} credits"
+msgstr "%{remaining} / %{total} クレジット"
+
+#: lib/keila_web/templates/user_admin/index.html.heex:26
+#, elixir-autogen, elixir-format
+msgid "Activation"
+msgstr "有効化"
+
+#: lib/keila_web/templates/user_admin/index.html.heex:54
+#: lib/keila_web/templates/user_admin/show_credits.html.heex:26
+#: lib/keila_web/templates/user_admin/show_credits.html.heex:85
+#, elixir-autogen, elixir-format
+msgid "Add credits"
+msgstr "クレジットを追加"
+
+#: lib/keila_web/templates/user_admin/show_credits.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Administer Credits for %{email}"
+msgstr "%{email} のクレジット管理"
+
+#: lib/keila_web/controllers/user_admin_controller.ex:25
+#, elixir-autogen, elixir-format
+msgid "Administrate Users"
+msgstr "ユーザー管理"
+
+#: lib/keila_web/templates/user_admin/show_credits.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Amount"
+msgstr "数量"
+
+#: lib/keila_web/templates/shared_sender_admin/delete.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Campaigns associated with this sender will not be deleted."
+msgstr "この送信者に関連付けられたキャンペーンは削除されません。"
+
+#: lib/keila_web/templates/shared_sender_admin/index.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Create a new Shared Sender"
+msgstr "共有送信者を新規作成"
+
+#: lib/keila_web/templates/user_admin/index.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "Credits"
+msgstr "クレジット"
+
+#: lib/keila_web/templates/user_admin/show_credits.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Credits for account %{account}"
+msgstr "アカウント %{account} のクレジット"
+
+#: lib/keila_web/templates/shared_sender_admin/delete.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Delete Shared Sender %{sender}?"
+msgstr "共有送信者 %{sender} を削除しますか?"
+
+#: lib/keila_web/templates/shared_sender_admin/delete.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Deleting a shared sender cannot be undone."
+msgstr "共有送信者の削除は取り消せません。"
+
+#: lib/keila_web/templates/user_admin/index.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Email"
+msgstr "メールアドレス"
+
+#: lib/keila_web/templates/user_admin/index.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Here you can manage other users on your Keila instance."
+msgstr "ここでは、この Keila インスタンスの他のユーザーを管理できます。"
+
+#: lib/keila_web/templates/shared_sender_admin/edit.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "New Shared Sender"
+msgstr "新しい共有送信者"
+
+#: lib/keila_web/templates/shared_sender_admin/edit.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "Shared Sender Name"
+msgstr "共有送信者の名前"
+
+#: lib/keila_web/templates/shared_sender_admin/edit.html.heex:54
+#, elixir-autogen, elixir-format
+msgid "My Shared Sender"
+msgstr "自分の共有送信者"
+
+#: lib/keila_web/templates/shared_sender_admin/index.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Shared Senders"
+msgstr "共有送信者"
+
+#: lib/keila_web/templates/shared_sender_admin/index.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Shared Senders are available to all users on this instance of Keila."
+msgstr "共有送信者は、この Keila インスタンスのすべてのユーザーが利用できます。"
+
+#: lib/keila_web/templates/user_admin/index.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Sign-up"
+msgstr "登録日"
+
+#: lib/keila_web/templates/shared_sender_admin/delete.html.heex:26
+#, elixir-autogen, elixir-format
+msgid "Type in the shared sender name to confirm its deletion:"
+msgstr "削除を確認するには、共有送信者の名前を入力してください:"
+
+#: lib/keila_web/templates/user_admin/index.html.heex:83
+#, elixir-autogen, elixir-format
+msgid "Login as"
+msgstr "次のユーザーとしてログイン"
+
+#: lib/keila_web/templates/layout/app.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "A new version of Keila is available."
+msgstr "Keila の新しいバージョンが利用可能です。"
+
+#: lib/keila_web/templates/layout/app.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Read more"
+msgstr "詳しく見る"
+
+#: lib/keila_web/templates/layout/_menu.html.heex:163
+#, elixir-autogen, elixir-format
+msgid "System Info"
+msgstr "システム情報"
+
+#: lib/keila_web/templates/instance_admin/show.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "You are currently running Keila %{version} on %{host}."
+msgstr "現在、%{host} で Keila %{version} を実行しています。"
+
+#: lib/keila_web/templates/instance_admin/show.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "There are updates available for your Keila instance!"
+msgstr "この Keila インスタンスに利用可能な更新があります!"
+
+#: lib/keila_web/templates/instance_admin/show.html.heex:42
+#, elixir-autogen, elixir-format
+msgid "Update checks are disabled."
+msgstr "更新チェックは無効になっています。"
+
+#: lib/keila_web/templates/instance_admin/show.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "You seem to be running the most recent version of Keila!"
+msgstr "最新バージョンの Keila を実行しています!"
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "Status"
+msgstr "ステータス"
+
+#: extra/keila_cloud_web/templates/cloud_admin/user_account_status.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Update status"
+msgstr "ステータスを更新"
