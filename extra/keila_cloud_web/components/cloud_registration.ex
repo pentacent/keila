@@ -6,14 +6,17 @@ Keila.if_cloud do
     use KeilaWeb.Gettext
 
     def cloud_registration(assigns) do
+      assigns = assign(assigns, :version, KeilaCloud.Terms.get_current_version())
+
       ~H"""
-      <div class="text-sm -mb-8 prose-a:underline">
+      <div :if={@version} class="text-sm -mb-8 prose-a:underline">
         {dgettext_md(
           "cloud",
-          "By creating an account, you agree to our [terms of service](%{tos_link}). Please also acknowledge our [privacy policy](%{pp_link}).",
+          "By signing up, you accept our [Terms of Service](%{terms_url}) and [Data Processing Agreement](%{dpa_url}). More on data protection in our [privacy policy](%{privacy_policy_url}).",
           %{
-            tos_link: "https://www.keila.io/legal/terms",
-            pp_link: "https://www.keila.io/legal/privacy"
+            terms_url: document_url(@version.terms),
+            dpa_url: document_url(@version.dpa),
+            privacy_policy_url: document_url(@version.privacy_policy)
           }
         )}
       </div>
@@ -33,6 +36,13 @@ Keila.if_cloud do
         })()
       </script>
       """
+    end
+
+    defp document_url(urls) do
+      case Gettext.get_locale() do
+        "de" -> urls.de
+        _locale -> urls.en
+      end
     end
   end
 end

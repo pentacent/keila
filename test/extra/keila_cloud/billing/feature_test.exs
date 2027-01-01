@@ -14,12 +14,12 @@ Keila.if_cloud do
 
       account = Keila.Accounts.get_project_account(project.id)
 
-      billing_enabled? =
-        Application.get_env(:keila, Billing, [])
-        |> Keyword.get(:enabled)
+      billing_config = Application.get_env(:keila, Billing)
+      accounts_config = Application.get_env(:keila, Accounts)
 
       on_exit(fn ->
-        enable_billing(billing_enabled?)
+        Application.put_env(:keila, Billing, billing_config)
+        Application.put_env(:keila, Accounts, accounts_config)
       end)
 
       %{project: project, account: account}

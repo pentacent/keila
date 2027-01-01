@@ -120,11 +120,6 @@ msgstr "Innan du kan börja skicka e-post behöver vi lite mer information om di
 msgid "Business/organization name"
 msgstr "Företagets/organisationens namn"
 
-#: extra/keila_cloud_web/components/cloud_registration.ex:11
-#, elixir-autogen, elixir-format
-msgid "By creating an account, you agree to our [terms of service](%{tos_link}). Please also acknowledge our [privacy policy](%{pp_link})."
-msgstr "Genom att skapa ett konto godkänner du våra [användarvillkor](%{tos_link}). Läs även vår [integritetspolicy](%{pp_link})."
-
 #: extra/keila_cloud_web/components/subscription_status.ex:309
 #, elixir-autogen, elixir-format
 msgid "Cancel subscription"
@@ -952,3 +947,115 @@ msgstr "Spara anpassad prenumeration"
 #, elixir-autogen, elixir-format
 msgid "Sorry, this shouldn’t have happened! Please reach out to our support at [%{support_email}](mailto:%{support_email})."
 msgstr "Tyvärr, det här borde inte ha hänt! Kontakta vår support på [%{support_email}](mailto:%{support_email})."
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "**Please note:** The updated subprocessor list will apply automatically to your account unless you object before January 15, 2027. The new Terms of Service will apply automatically unless you object before February 1, 2027. If you object to the new subprocessors, you may terminate your contract before they apply. If you object to the new Terms of Service, the previous terms continue to apply, and either side may terminate the contract as of February 1, 2027."
+msgstr "**Observera:** Den uppdaterade listan över underbiträden gäller automatiskt för ditt konto om du inte invänder före den 15 januari 2027. De nya användarvillkoren gäller automatiskt om du inte invänder före den 1 februari 2027. Om du invänder mot de nya underbiträdena kan du säga upp avtalet innan de börjar gälla. Om du invänder mot de nya användarvillkoren fortsätter de tidigare villkoren att gälla, och endera part kan säga upp avtalet med verkan från och med den 1 februari 2027."
+
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:51
+#, elixir-autogen, elixir-format
+msgid "Accept"
+msgstr "Godkänn"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "Accept new terms"
+msgstr "Godkänn de nya villkoren"
+
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:63
+#, elixir-autogen, elixir-format
+msgid "Accepted"
+msgstr "Godkänd"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:81
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:55
+#, elixir-autogen, elixir-format
+msgid "By accepting, you confirm that you are authorized to do so on behalf of the account holder."
+msgstr "Genom att godkänna bekräftar du att du har behörighet att göra det för kontoinnehavarens räkning."
+
+#: extra/keila_cloud_web/components/cloud_registration.ex:13
+#, elixir-autogen, elixir-format
+msgid "By signing up, you accept our [Terms of Service](%{terms_url}) and [Data Processing Agreement](%{dpa_url}). More on data protection in our [privacy policy](%{privacy_policy_url})."
+msgstr "Genom att registrera dig godkänner du våra [användarvillkor](%{terms_url}) och vårt [personuppgiftsbiträdesavtal](%{dpa_url}). Mer om dataskydd finns i vår [integritetspolicy](%{privacy_policy_url})."
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:50
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:75
+#, elixir-autogen, elixir-format
+msgid "Data Processing Agreement"
+msgstr "Personuppgiftsbiträdesavtal"
+
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:14
+#, elixir-autogen, elixir-format
+msgid "Documents"
+msgstr "Dokument"
+
+#: lib/keila_web/templates/account/edit.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Here you can find the Terms of Service and the Data Processing Agreement for your account."
+msgstr "Här hittar du användarvillkoren och personuppgiftsbiträdesavtalet för ditt konto."
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:57
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:70
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Integritetspolicy"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "Remind me later"
+msgstr "Påminn mig senare"
+
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Status"
+msgstr "Status"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:55
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:80
+#, elixir-autogen, elixir-format
+msgid "Subprocessors"
+msgstr "Underbiträden"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:52
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:77
+#, elixir-autogen, elixir-format
+msgid "Technical and Organizational Measures"
+msgstr "Tekniska och organisatoriska åtgärder"
+
+#: extra/keila_cloud_web/controllers/cloud_terms_controller.ex:15
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:6
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:48
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:4
+#: extra/keila_cloud_web/views/cloud_terms_view.ex:69
+#: lib/keila_web/templates/account/edit.html.heex:97
+#, elixir-autogen, elixir-format
+msgid "Terms of Service"
+msgstr "Användarvillkor"
+
+#: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Version"
+msgstr "Version"
+
+#: lib/keila_web/templates/account/edit.html.heex:108
+#, elixir-autogen, elixir-format
+msgid "View Terms of Service"
+msgstr "Visa användarvillkor"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "We are introducing new Terms of Service for Keila Cloud. Please take a moment to review them.\n\nThe new terms automatically include our Data Processing Agreement (DPA). The DPA covers how we process the data of your contacts on your behalf under the GDPR (and US privacy laws such as CCPA). Signing it separately is no longer necessary.\n\nWe are also adding Friendly Captcha GmbH (Germany) and AhaSend B.V. (Netherlands) to the list of approved subprocessors. This is an important step for us towards a more sovereign European tech stack. The most important change for you: Starting on January 15, we will deprecate hCaptcha and you will be able to create signup forms without tracking cookies or data transfers to countries outside the EEA. Your existing forms will continue to work as before.\n\nIf you have any questions, please don't hesitate to reach out to us at [%{support_email}](mailto:%{support_email}).\n"
+msgstr ""
+"Vi inför nya användarvillkor för Keila Cloud. Ta en stund och läs igenom dem.\n"
+"\n"
+"De nya villkoren omfattar automatiskt vårt personuppgiftsbiträdesavtal. Avtalet reglerar hur vi behandlar dina kontakters uppgifter för din räkning enligt dataskyddsförordningen GDPR. Du behöver inte längre underteckna det separat.\n"
+"\n"
+"Vi lägger också till Friendly Captcha GmbH (Tyskland) och AhaSend B.V. (Nederländerna) i listan över godkända underbiträden. Det är ett viktigt steg för oss mot en mer suverän europeisk teknikstack. Den viktigaste förändringen för dig: Från och med den 15 januari fasar vi ut hCaptcha, och du kan skapa registreringsformulär utan spårningscookies eller dataöverföring till länder utanför EES. Dina befintliga formulär fortsätter att fungera som förut.\n"
+"\n"
+"Om du har några frågor är du välkommen att kontakta oss på [%{support_email}](mailto:%{support_email}).\n"
+
+#: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "We've updated our terms"
+msgstr "Vi har uppdaterat våra villkor"

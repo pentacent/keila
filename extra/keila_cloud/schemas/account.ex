@@ -31,6 +31,8 @@ Keila.if_cloud do
 
         field :is_partner, :boolean, default: false
 
+        field :accepted_terms_version, :date
+
         field :status, Ecto.Enum,
           values: [
             default: 0,

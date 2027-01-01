@@ -91,4 +91,23 @@
       </button>
     </div>
   </.form>
+  <%= Keila.if_cloud do %>
+    <div class="rounded shadow p-8 mt-8 max-w-5xl mx-auto flex flex-col gap-4 bg-gray-900 text-gray-50">
+      <h2 class="text-3xl font-bold">
+        {dgettext("cloud", "Terms of Service")}
+      </h2>
+      <p class="text-lg text-gray-200">
+        {dgettext(
+          "cloud",
+          "Here you can find the Terms of Service and the Data Processing Agreement for your account."
+        )}
+      </p>
+      <div class="flex justify-start">
+        <a href={~p"/account/terms"} class="button">
+          {render_icon(:document_text)}
+          {dgettext("cloud", "View Terms of Service")}
+        </a>
+      </div>
+    </div>
+  <% end %>
 </div>
