@@ -959,7 +959,7 @@ msgstr "Entschuldigung, das hätte nicht passieren dürfen! Bitte wende dich an 
 #: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "**Please note:** The updated subprocessor list will apply automatically to your account unless you object before January 15, 2027. The new Terms of Service will apply automatically unless you object before February 1, 2027. If you object to the new subprocessors, you may terminate your contract before they apply. If you object to the new Terms of Service, the previous terms continue to apply, and either side may terminate the contract as of February 1, 2027."
-msgstr "**Bitte beachte:** Die aktualisierte Liste der Unterauftragsverarbeiter gilt automatisch für dein Konto, sofern du nicht vor dem 15. Januar 2027 widersprichst. Die neuen AGB gelten automatisch, sofern du nicht vor dem 1. Februar 2027 widersprichst. Wenn du den neuen Unterauftragsverarbeitern widersprichst, kannst du deinen Vertrag kündigen, bevor sie zur Anwendung kommen. Wenn du den neuen AGB widersprichst, gelten die bisherigen Bedingungen weiter und beide Seiten können den Vertrag zum 1. Februar 2027 kündigen."
+msgstr "**Bitte beachte:** Die aktualisierte Liste der Subunternehmer gilt automatisch für dein Konto, sofern du nicht vor dem 15. Januar 2027 widersprichst. Die neuen AGB gelten automatisch, sofern du nicht vor dem 1. Februar 2027 widersprichst. Wenn du den neuen Subunternehmern widersprichst, kannst du deinen Vertrag kündigen, bevor sie zur Anwendung kommen. Wenn du den neuen AGB widersprichst, gelten die bisherigen Bedingungen weiter und beide Seiten können den Vertrag zum 1. Februar 2027 kündigen."
 
 #: extra/keila_cloud_web/views/cloud_terms_view.ex:51
 #, elixir-autogen, elixir-format
@@ -991,7 +991,7 @@ msgstr "Mit der Registrierung akzeptierst du unsere [AGB](%{terms_url}) und die 
 #: extra/keila_cloud_web/views/cloud_terms_view.ex:75
 #, elixir-autogen, elixir-format
 msgid "Data Processing Agreement"
-msgstr "Auftragsverarbeitungsvertrag"
+msgstr "Vereinbarung zur Auftragsverarbeitung"
 
 #: extra/keila_cloud_web/templates/cloud_terms/index.html.heex:14
 #, elixir-autogen, elixir-format
@@ -1023,7 +1023,7 @@ msgstr "Status"
 #: extra/keila_cloud_web/views/cloud_terms_view.ex:80
 #, elixir-autogen, elixir-format
 msgid "Subprocessors"
-msgstr "Unterauftragsverarbeiter"
+msgstr "Subunternehmer"
 
 #: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:52
 #: extra/keila_cloud_web/views/cloud_terms_view.ex:77
@@ -1053,8 +1053,8 @@ msgstr "AGB ansehen"
 
 #: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:25
 #, elixir-autogen, elixir-format
-msgid "We are introducing new Terms of Service for Keila Cloud. Please take a moment to review them.\n\nThe new terms automatically include our Data Processing Agreement (DPA). The DPA covers how we process the data of your contacts on your behalf under the GDPR (and US privacy laws such as CCPA). Signing it separately is no longer necessary.\n\nWe are also adding Friendly Captcha GmbH (Germany) and AhaSend B.V. (Netherlands) to the list of approved subprocessors. This is an important step for us towards a more sovereign European tech stack. The most important change for you: Starting on January 15, we will deprecate hCaptcha and you will be able to create signup forms without tracking cookies or data transfer outside of the EEA. Your existing forms will continue to work as before.\n\nIf you have any questions, please don't hesitate to reach out to us at [%{support_email}](mailto:%{support_email}).\n"
-msgstr "Wir führen neue Allgemeine Geschäftsbedingungen für Keila Cloud ein. Bitte nimm dir einen Moment Zeit, sie durchzulesen.\n\nDie neuen AGB enthalten automatisch unsere Vereinbarung zur Auftragsverarbeitung (AVV). Die AVV regelt, wie wir die Daten deiner Kontakte in deinem Auftrag nach der DSGVO verarbeiten. Eine separate Unterschrift ist nun nicht mehr nötig.\n\nAußerdem nehmen wir die Friendly Captcha GmbH (Deutschland) und die AhaSend B.V. (Niederlande) in die Liste der genehmigten Unterauftragsverarbeiter auf. Das ist für uns ein wichtiger Schritt hin zu einem souveräneren europäischen Tech-Stack. Die wichtigste Änderung für dich: Ab dem 15. Januar werden neue Formulare nicht mehr hCaptcha verwenden und du kannst dann Anmeldeformulare ohne Tracking-Cookies und ohne Datenübermittlung außerhalb des EWR erstellen. Deine bestehenden Formulare funktionieren weiterhin wie bisher.\n\nWenn du Fragen hast, melde dich gerne bei uns unter [%{support_email}](mailto:%{support_email}).\n"
+msgid "We are introducing new Terms of Service for Keila Cloud. Please take a moment to review them.\n\nThe new terms automatically include our Data Processing Agreement (DPA). The DPA covers how we process the data of your contacts on your behalf under the GDPR (and US privacy laws such as CCPA). Signing it separately is no longer necessary.\n\nWe are also adding Friendly Captcha GmbH (Germany) and AhaSend B.V. (Netherlands) to the list of approved subprocessors. This is an important step for us towards a more sovereign European tech stack. The most important change for you: Starting on January 15, we will deprecate hCaptcha and you will be able to create signup forms without tracking cookies or data transfers to countries outside the EEA. Your existing forms will continue to work as before.\n\nIf you have any questions, please don't hesitate to reach out to us at [%{support_email}](mailto:%{support_email}).\n"
+msgstr "Wir führen neue allgemeine Geschäftsbedingungen für Keila Cloud ein. Bitte nimm dir einen Moment Zeit, sie durchzulesen.\n\nDie neuen AGB enthalten automatisch unsere Vereinbarung zur Auftragsverarbeitung (AVV). Die AVV regelt, wie wir die Daten deiner Kontakte in deinem Auftrag nach der DSGVO verarbeiten. Eine separate Unterschrift ist nun nicht mehr nötig.\n\nAußerdem nehmen wir die Friendly Captcha GmbH (Deutschland) und die AhaSend B.V. (Niederlande) in die Liste der genehmigten Subunternehmer auf. Das ist für uns ein wichtiger Schritt hin zu einem souveräneren europäischen Tech-Stack. Die wichtigste Änderung für dich: Ab dem 15. Januar werden neue Formulare nicht mehr hCaptcha verwenden und du kannst dann Anmeldeformulare ohne Tracking-Cookies und ohne Datenübermittlung in Länder außerhalb des EWR erstellen. Deine bestehenden Formulare funktionieren weiterhin wie bisher.\n\nWenn du Fragen hast, melde dich gerne bei uns unter [%{support_email}](mailto:%{support_email}).\n"
 
 #: extra/keila_cloud_web/templates/cloud_terms/gate.html.heex:19
 #, elixir-autogen, elixir-format
