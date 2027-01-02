@@ -77,7 +77,7 @@ defmodule Keila.MixProject do
       {:jason, "~> 1.0"},
       {:bandit, "~> 1.14"},
       {:ex_doc, "~> 0.23", only: :dev, runtime: false},
-      {:swoosh, "~> 1.30.0"},
+      {:swoosh, "~> 1.32.1"},
       {:gen_smtp, "~> 1.3"},
       {:hackney, "~> 4.8"},
       {:hashids, "~> 2.1"},
